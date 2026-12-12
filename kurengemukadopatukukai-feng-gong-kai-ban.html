@@ -114,26 +114,60 @@ h1{font-size:clamp(22px,5vw,30px);margin:0;line-height:1.25;font-weight:800}
 .tcard.large .cname{font-size:19px}
 .tcard .cmaker{font-size:12px;font-weight:700;opacity:.9;margin-top:2px}
 .tcard .cnote{font-size:12px;font-weight:700;line-height:1.55;margin-top:6px;opacity:.95}
-.power{display:flex;align-items:center;gap:7px;margin-top:7px;font-size:11px;font-weight:800}
-.power .bar{flex:1;height:8px;border-radius:99px;background:rgba(255,255,255,.25);overflow:hidden}
-.power .bar i{display:block;height:100%;border-radius:99px}
 .holo{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;mix-blend-mode:color-dodge;
   background:
    radial-gradient(420px circle at var(--mx,50%) var(--my,50%), rgba(255,255,255,.5), transparent 45%),
    repeating-linear-gradient(115deg, rgba(255,0,128,.28) 0 14%, rgba(255,165,0,.28) 14% 28%, rgba(255,255,0,.28) 28% 42%, rgba(0,255,150,.28) 42% 56%, rgba(0,180,255,.28) 56% 70%, rgba(150,80,255,.28) 70% 84%, rgba(255,0,128,.28) 84% 100%)}
-.tcard.large{animation:cardSway 4.6s ease-in-out infinite}
+/* レアになるほどモーションがすごくなる（Cはほぼ静か、URは最大） */
+.tcard.large{--rx:3deg;--ry:6deg;--lift:5px;--pulse:1;--sway-dur:4.6s;--shine-dur:3.8s;--holo-o:.38;
+  animation:cardSway var(--sway-dur) ease-in-out infinite}
+.tcard.large.rarity-c{--rx:.8deg;--ry:1.6deg;--lift:1.5px;--sway-dur:6.5s;--shine-dur:7s;--holo-o:.10}
+.tcard.large.rarity-u{--rx:1.8deg;--ry:3.6deg;--lift:3px;--sway-dur:5.4s;--shine-dur:5.2s;--holo-o:.22}
+.tcard.large.rarity-r{--rx:3deg;--ry:6deg;--lift:5px;--sway-dur:4.6s;--shine-dur:3.8s;--holo-o:.38}
+.tcard.large.rarity-sr{--rx:4.6deg;--ry:9deg;--lift:7px;--pulse:1.016;--sway-dur:3.6s;--shine-dur:2.7s;--holo-o:.56;
+  animation:cardSway var(--sway-dur) ease-in-out infinite,srGlow 1.8s ease-in-out infinite}
+.tcard.large.rarity-ur{--rx:6.2deg;--ry:12deg;--lift:10px;--pulse:1.032;--sway-dur:2.8s;--shine-dur:1.9s;--holo-o:.78;
+  animation:cardSway var(--sway-dur) ease-in-out infinite,urGlow 1.3s ease-in-out infinite}
 .tcard.large.tilting{animation:none}
-.tcard.large .holo{opacity:.38}
+.tcard.large .holo{opacity:var(--holo-o)}
+.tcard.large.rarity-ur .holo{animation:holoShift 2.2s linear infinite;background-size:220% 220%}
 .tcard.large::after{content:"";position:absolute;inset:-25%;z-index:5;pointer-events:none;
   background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.30) 50%,transparent 58%);
-  transform:translateX(-75%);animation:shineSweep 3.8s ease-in-out infinite}
+  transform:translateX(-75%);animation:shineSweep var(--shine-dur) ease-in-out infinite}
+.tcard.large.rarity-c::after{display:none}
+.tcard.large.rarity-sr::after{background:linear-gradient(115deg,transparent 38%,rgba(255,214,234,.55) 50%,transparent 62%)}
+.tcard.large.rarity-ur::after{background:linear-gradient(115deg,transparent 34%,rgba(255,240,168,.75) 50%,transparent 66%)}
+/* SR・URだけキラキラが舞う。URのほうが多く速い */
+.tcard.large.rarity-sr::before,.tcard.large.rarity-ur::before{content:"";position:absolute;inset:0;z-index:6;pointer-events:none;
+  background:
+   radial-gradient(circle at 16% 18%,#fff 0 2.5px,transparent 4px),
+   radial-gradient(circle at 84% 14%,#ffd6ea 0 2px,transparent 3.5px),
+   radial-gradient(circle at 72% 82%,#fff 0 2.5px,transparent 4px),
+   radial-gradient(circle at 24% 88%,#ffd6ea 0 2px,transparent 3.5px),
+   radial-gradient(circle at 50% 8%,#fff 0 1.8px,transparent 3px);
+  animation:sparkleTwinkle 1.7s ease-in-out infinite}
+.tcard.large.rarity-ur::before{
+  background:
+   radial-gradient(circle at 12% 16%,#fff 0 3.5px,transparent 6px),
+   radial-gradient(circle at 88% 12%,#fff0a8 0 3px,transparent 5px),
+   radial-gradient(circle at 78% 46%,#fff 0 2.5px,transparent 4.5px),
+   radial-gradient(circle at 18% 58%,#fff0a8 0 2.5px,transparent 4.5px),
+   radial-gradient(circle at 68% 86%,#fff 0 3.5px,transparent 6px),
+   radial-gradient(circle at 30% 92%,#fff0a8 0 3px,transparent 5px),
+   radial-gradient(circle at 50% 6%,#fff 0 2.5px,transparent 4.5px),
+   radial-gradient(circle at 94% 72%,#fff0a8 0 2.5px,transparent 4.5px);
+  animation:sparkleTwinkle .95s ease-in-out infinite}
 @keyframes cardSway{
-  0%,100%{transform:rotateX(0deg) rotateY(0deg) translateY(0)}
-  25%{transform:rotateX(3deg) rotateY(-6deg) translateY(-3px)}
-  50%{transform:rotateX(0deg) rotateY(0deg) translateY(-5px)}
-  75%{transform:rotateX(-3deg) rotateY(6deg) translateY(-3px)}
+  0%,100%{transform:rotateX(0deg) rotateY(0deg) translateY(0) scale(1)}
+  25%{transform:rotateX(var(--rx)) rotateY(calc(var(--ry)*-1)) translateY(calc(var(--lift)*-.6)) scale(var(--pulse))}
+  50%{transform:rotateX(0deg) rotateY(0deg) translateY(calc(var(--lift)*-1)) scale(var(--pulse))}
+  75%{transform:rotateX(calc(var(--rx)*-1)) rotateY(var(--ry)) translateY(calc(var(--lift)*-.6)) scale(1)}
 }
 @keyframes shineSweep{0%,55%{transform:translateX(-75%)}88%,100%{transform:translateX(75%)}}
+@keyframes sparkleTwinkle{0%,100%{opacity:.15;transform:scale(.96) rotate(-1deg)}50%{opacity:1;transform:scale(1.04) rotate(1deg)}}
+@keyframes srGlow{0%,100%{box-shadow:0 14px 30px rgba(8,12,45,.4),0 0 18px rgba(255,79,163,.35)}50%{box-shadow:0 18px 38px rgba(8,12,45,.45),0 0 42px rgba(255,79,163,.75)}}
+@keyframes urGlow{0%,100%{box-shadow:0 14px 30px rgba(8,12,45,.4),0 0 26px rgba(255,210,63,.55)}50%{box-shadow:0 22px 46px rgba(8,12,45,.5),0 0 64px rgba(255,180,0,.95)}}
+@keyframes holoShift{from{background-position:0% 50%}to{background-position:220% 50%}}
 .tcard.holo-on .holo{opacity:.85}
 .tcard.dimmed{filter:grayscale(1) brightness(.55)}
 .card-back{position:absolute;inset:0;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;padding:16px;
@@ -190,6 +224,18 @@ h2{font-size:21px;margin:22px 0 0}
 .modal-info .note{color:var(--text)}
 .close-btn{width:100%;margin-top:12px;border:none;border-radius:999px;padding:13px;font-weight:800;color:#fff;background:linear-gradient(90deg,var(--accent),var(--accent2))}
 .foot-note{text-align:center;color:var(--dim);font-size:12px;font-weight:700;margin-top:26px;line-height:1.7}
+/* ---- 開封中はカードを引くだけの専用画面 ---- */
+body.opening-mode .head,
+body.opening-mode .progress,
+body.opening-mode .daily,
+body.opening-mode .form-link,
+body.opening-mode .tabs,
+body.opening-mode #notice{display:none!important}
+body.opening-mode main{max-width:760px;padding-top:14px}
+#openingView h2{margin-top:10px;text-align:center}
+#openingView .status{text-align:center}
+.opening-back{border:1.5px solid var(--border);background:var(--surface);color:var(--dim);
+  border-radius:999px;padding:8px 16px;font-weight:800;font-size:14px}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
@@ -207,7 +253,7 @@ h2{font-size:21px;margin:22px 0 0}
     <span class="chip coin-chip" id="coinChip">◎ 0 コイン</span>
     <button type="button" class="chip buy-chip" disabled aria-label="コイン購入は近日公開予定">コイン購入（近日）</button>
   </div>
-  <div class="progress" role="progressbar" aria-label="コンプリート進捗" aria-valuemin="0" aria-valuemax="66" aria-valuenow="0" id="progressBar"><div id="progressFill"></div></div>
+  <div class="progress" role="progressbar" aria-label="コンプリート進捗" aria-valuemin="0" aria-valuemax="140" aria-valuenow="0" id="progressBar"><div id="progressFill"></div></div>
 
   <section class="panel daily" aria-label="デイリーボーナス">
     <div class="daily-top">
@@ -244,6 +290,7 @@ h2{font-size:21px;margin:22px 0 0}
   </section>
 
   <section id="openingView" hidden>
+    <button type="button" class="opening-back" id="openingBack">← パック一覧にもどる</button>
     <h2 id="openingTitle"></h2>
     <p class="status" id="openingStatus" role="status"></p>
     <div id="openingBody"></div>
@@ -271,7 +318,7 @@ var PACKS = [
   {id:"two", name:"2本爪パック", short:"2本爪", desc:"実力機の世界。UFOキャッチャーとクレナ、カプリチオの歴代名機。", accent:"#3ddc84", accent2:"#22b8f0", claw:"2本爪", cover:"two-08"},
   {id:"kuji", name:"くじキャッチャーパック", short:"くじ", desc:"ジョニー（ソイヤ）、ファンタジーワールド、トイファミリー、トイアーミーなどプッシャー付きのくじ台だけ。", accent:"#f5b301", accent2:"#ff7a45", claw:"くじ", cover:"kuji-01"}
 ];
-var ROWS = {"jp3": [["UFOキャッチャートリプル", "セガ", "SR", "トリプル3本爪の代表格。大きな獲得口が目印。"], ["UFOキャッチャートリプルツイン", "セガ", "R", "2ブース並んだトリプル。並んで遊べる。"], ["UFOキャッチャートリプルツイン second", "セガ", "R", "トリプルツインの後継機。"], ["UFOキャッチャートリプルツイン コンパクト", "セガ", "U", "省スペース化したトリプルツイン。"], ["トリプルキャッチャーメガ", "アトラス", "U", "昔ながらのゲーセンでよく見る3本爪。"], ["トリプルキャッチャーメガダッシュ", "アトラス", "R", "大型景品向けのメガサイズ。"], ["ラッキークレーンDX II", "アトラス", "C", "アトラスのラッキークレーンシリーズ。"], ["デカクレ", "北日本通信工業", "U", "大型3本爪。KNTの代表機。"], ["ジェミニマルチ", "北日本通信工業", "U", "小型マルチブースのジェミニ系。"], ["ミニキャッチャーツインジェミニ", "北日本通信工業", "C", "小型2ブースの3本爪。"], ["ジェミニ80", "北日本通信工業", "C", "省スペースのジェミニ系小型機。"], ["トリプルクレーン・ミニ", "スタンバイ", "C", "小型3本爪の定番。"], ["トリプルクレーン・ミニ・クリスタル", "スタンバイ", "U", "透明感のあるクリスタル仕様。"], ["トリプルクレーン・クリスタルα", "スタンバイ", "R", "クリスタルシリーズの上位機。"], ["トリプルクレーン・ドルチェクリスタル", "スタンバイ", "U", "透明感のあるドルチェクリスタル。"], ["トリプルクレーン・シアター2", "スタンバイ", "R", "シアターの後継機。"], ["トリプルクレーン・シアター", "スタンバイ", "C", "演出に振ったシアター仕様。"], ["トリプルクレーン・ファイブ", "スタンバイ", "C", "5本のアームが並ぶトリプルクレーン・ファイブ。"], ["ハッピークレーン2", "ユーエス産業", "SR", "小型3本爪筐体。"], ["Qクレーン", "FDEK", "UR", "小型3本爪のQクレーン。"]], "overseas": [["Q Crane Plus WMH-395SN", "Paokai", "UR", "ぬいぐるみ側とキャンディ側を持つ2in1筐体。"], ["Shining Crane II WMH-280", "Paokai", "U", "光る筐体のシャイニング系。"], ["Crystal Train WMH-802", "Paokai", "R", "列車型のクリスタルトレイン。"], ["Toy Claw WMH-2802", "Paokai", "U", "Paokaiの定番トイクロー。"], ["Candy Crane WMH-202", "Paokai", "C", "Paokaiのキャンディクレーン。"], ["Amazing Mini WMH-158D", "Paokai", "C", "小型のアメージングミニ。"], ["Shining Cube WMH-808N", "Paokai", "R", "キューブ型に光るシャイニングキューブ。"], ["Fantasy Store WMH-208", "Paokai", "U", "お店みたいなファンタジーストア。"], ["Mini Window WMH-156S4N", "Paokai", "C", "4人で遊べるミニウィンドウ。"], ["Double Cute II WMH-103", "Paokai", "C", "ダブルブースのキュート系。"], ["TOY STORY", "Feiloli", "SR", "黄色い筐体が目印の台湾の3本爪。"], ["Giant House WMH-290G", "Feiloli", "R", "おうち型の大型ジャイアントハウス。"], ["KING KONG XL", "Feiloli", "R", "大型のキングコングXL。"], ["青LED 3本爪モデル", "Guangzhou Chuangke", "SR", "丸い景品口と青いLEDラインが特徴。"], ["Doctor Claw", "Tongru", "R", "Tongruのドクタークロー。"], ["E-Claw 900", "Elaut", "R", "ベルギーElautのE-Clawシリーズ。"], ["Cosmic XL", "Elaut", "SR", "大型のコズミックXL。"], ["The Big One X-treme", "Elaut", "UR", "世界最大級の巨大クレーン。"], ["Bear Claw", "Smart Industries", "U", "アメリカのベアクローシリーズ。"], ["Sweet Fun", "Wahlap", "C", "Wahlapのスイートファン。"]], "two": [["UFOキャッチャー（初代）", "セガ", "SR", "1985年、すべての始まり。"], ["NEW UFOキャッチャー", "セガ", "U", "ぬいぐるみブームを支えた名機。"], ["UFOキャッチャー7", "セガ", "R", "オンクレでも現役。BGMも人気。"], ["UFOキャッチャー8", "セガ", "U", "UFO KEYで設定が楽になった8。"], ["UFOキャッチャー9", "セガ", "SR", "今一番普及してる2本爪。"], ["UFOキャッチャー9 second", "セガ", "U", "9のマイナーチェンジ版。"], ["UFOキャッチャー9 third", "セガ", "R", "R形アームが使える9 third。"], ["UFOキャッチャー10", "セガ", "SR", "ブースごとに液晶が付いた最新機。"], ["UFOキャッチャーmini", "セガ", "C", "NEW UFOの半分の幅の小型機。"], ["BABY UFO", "セガ", "C", "小さい景品向けのベイビーUFO。"], ["UFOキャッチャー Duet", "セガ", "U", "上下2段ブースの小型機。"], ["UFOあらかると", "セガ", "C", "ハサミ形アームの変わり種。"], ["クレナフレックス", "バンダイナムコ", "SR", "ピンクの丸い筐体。押し技が強い。"], ["クレナハイブリッド", "バンダイナムコ", "R", "2本爪と3本爪を切り替えられる。"], ["クレナ2", "バンダイナムコ", "U", "クレナシリーズの2代目。"], ["クレナ3", "バンダイナムコ", "U", "クレナシリーズの3代目。"], ["クレナ3 ジャック", "バンダイナムコ", "R", "ジャックポット要素のあるクレナ3。"], ["クレナグラン", "バンダイナムコ", "R", "大型のクレナグラン。"], ["カプリチオG-one", "タイトー", "R", "回転するクレーンが武器。"], ["クラウン602", "タイトー", "UR", "1965年、国産初のクレーンゲーム機。伝説の一台。"]], "kuji": [["ジョニー（ソイヤ）", "kokado", "UR", "プレイ中に「ソイヤ！！」と叫ぶ、プッシャー付きくじキャッチャーの代表機。"], ["ジョージ", "kokado", "SR", "ジョニーと並ぶプッシャー付きくじキャッチャー。"], ["ファンタジーワールド", "ユーエス産業", "R", "プッシャー付き確率機。くじとカプセルを押し出して取る。"], ["ファンタジースリム", "ユーエス産業", "U", "ファンタジーワールドのスリム版プッシャー付き確率機。"], ["トイファミリー", "Paokai", "SR", "TOY FAMILY WMH-395。ぬいぐるみ側とキャンディ側を持つ2in1で、キャンディ側がプッシャー式。", "kuji-15"], ["トイアーミー", "くじキャッチャー", "R", "TOY ARMY。兵隊モチーフの緑の筐体で、くじを掴んでプッシャーで押し出す。", "kuji-16"]]};
+var ROWS = {"jp3": [["UFOキャッチャートリプル", "セガ", "SR", "トリプル3本爪の代表格。大きな獲得口が目印。"], ["UFOキャッチャートリプルツイン", "セガ", "R", "2ブース並んだトリプル。並んで遊べる。"], ["UFOキャッチャートリプルツイン second", "セガ", "R", "トリプルツインの後継機。"], ["UFOキャッチャートリプルツイン コンパクト", "セガ", "U", "省スペース化したトリプルツイン。"], ["トリプルキャッチャーメガ", "アトラス", "U", "昔ながらのゲーセンでよく見る3本爪。"], ["トリプルキャッチャーメガダッシュ", "アトラス", "R", "大型景品向けのメガサイズ。"], ["ラッキークレーンDX II", "アトラス", "C", "アトラスのラッキークレーンシリーズ。"], ["デカクレ", "北日本通信工業", "U", "大型3本爪。KNTの代表機。"], ["ジェミニマルチ", "北日本通信工業", "U", "小型マルチブースのジェミニ系。"], ["ミニキャッチャーツインジェミニ", "北日本通信工業", "C", "小型2ブースの3本爪。"], ["ジェミニ80", "北日本通信工業", "C", "省スペースのジェミニ系小型機。"], ["トリプルクレーン・ミニ", "スタンバイ", "C", "小型3本爪の定番。"], ["トリプルクレーン・ミニ・クリスタル", "スタンバイ", "U", "透明感のあるクリスタル仕様。"], ["トリプルクレーン・クリスタルα", "スタンバイ", "R", "クリスタルシリーズの上位機。"], ["トリプルクレーン・ドルチェクリスタル", "スタンバイ", "U", "透明感のあるドルチェクリスタル。"], ["トリプルクレーン・シアター2", "スタンバイ", "R", "シアターの後継機。"], ["トリプルクレーン・シアター", "スタンバイ", "C", "演出に振ったシアター仕様。"], ["トリプルクレーン・ファイブ", "スタンバイ", "C", "5本のアームが並ぶトリプルクレーン・ファイブ。"], ["ハッピークレーン2", "ユーエス産業", "SR", "小型3本爪筐体。"], ["Qクレーン", "FDEK", "UR", "小型3本爪のQクレーン。"], ["トリプルキャッチャー", "アトラス", "R", "2004年登場、トリプルキャッチャーシリーズの初代機。"], ["サブマリンキャッチャー", "ユーエス産業", "UR", "水槽の中の伊勢エビやカニを狙う伝説の3本爪。"], ["らくチャレキュート", "ユーエス産業", "U", "小型2段式4ブースの3本爪。"], ["トリプルキャッチャーアイス", "アトラス", "R", "-25℃の冷凍機能でアイス景品を狙える4人用。"], ["らくチャレW", "ユーエス産業", "U", "上下2段フロアの2段式クレーン。"], ["ジェミニ90", "北日本通信工業", "U", "省スペース化したジェミニシリーズ。"], ["トリプルクレーン・グランデ", "スタンバイ", "R", "大型のトリプルクレーン・グランデ。"], ["トリプルクレーン・ワイドクリスタル", "スタンバイ", "U", "横に広いワイドクリスタル。"], ["トリプルクレーン・ヴェルデクリスタル", "スタンバイ", "U", "ヴェルデクリスタル仕様のトリプルクレーン。"], ["もっとデカクレ", "北日本通信工業", "SR", "でっかい景品を狙うデカクレシリーズ。"], ["ジェミニアイス", "北日本通信工業", "R", "冷凍機能付きのジェミニ。アイス景品用。"]], "overseas": [["Q Crane Plus WMH-395SN", "Paokai", "UR", "ぬいぐるみ側とキャンディ側を持つ2in1筐体。"], ["Shining Crane II WMH-280", "Paokai", "U", "光る筐体のシャイニング系。"], ["Crystal Train WMH-802", "Paokai", "R", "列車型のクリスタルトレイン。"], ["Toy Claw WMH-2802", "Paokai", "U", "Paokaiの定番トイクロー。"], ["Candy Crane WMH-202", "Paokai", "C", "Paokaiのキャンディクレーン。"], ["Amazing Mini WMH-158D", "Paokai", "C", "小型のアメージングミニ。"], ["Shining Cube WMH-808N", "Paokai", "R", "キューブ型に光るシャイニングキューブ。"], ["Fantasy Store WMH-208", "Paokai", "U", "お店みたいなファンタジーストア。"], ["Mini Window WMH-156S4N", "Paokai", "C", "4人で遊べるミニウィンドウ。"], ["Double Cute II WMH-103", "Paokai", "C", "ダブルブースのキュート系。"], ["TOY STORY", "Feiloli", "SR", "黄色い筐体が目印の台湾の3本爪。"], ["Giant House WMH-290G", "Feiloli", "R", "おうち型の大型ジャイアントハウス。"], ["KING KONG XL", "Feiloli", "R", "大型のキングコングXL。"], ["青LED 3本爪モデル", "Guangzhou Chuangke", "SR", "丸い景品口と青いLEDラインが特徴。"], ["Doctor Claw", "Tongru", "R", "Tongruのドクタークロー。"], ["E-Claw 900", "Elaut", "R", "ベルギーElautのE-Clawシリーズ。"], ["Cosmic XL", "Elaut", "SR", "大型のコズミックXL。"], ["The Big One X-treme", "Elaut", "UR", "世界最大級の巨大クレーン。"], ["Bear Claw", "Smart Industries", "U", "アメリカのベアクローシリーズ。"], ["Sweet Fun", "Wahlap", "C", "Wahlapのスイートファン。"], ["Fancy Mini WMH-156SLN", "Paokai", "C", "小さくて目立つファンシーミニ。"], ["Mini Doll WMH-166", "Paokai", "C", "小型のミニドール。"], ["Shining Shop WMH-88SN", "Paokai", "U", "お店みたいなシャイニングショップ。"], ["Q Car WMH-800", "Paokai", "U", "車型のQカー。"], ["Fancy Claw WMH-89", "Paokai", "C", "Paokaiの定番ファンシークロー。"], ["Amazing World WMH-90", "Paokai", "R", "光るアメージングワールド。"], ["Shining Maxi II WMH-280K", "Paokai", "R", "大型のシャイニングマキシII。"], ["Toy Soldier WMH-288", "Paokai", "U", "兵隊モチーフのトイソルジャー。"], ["Shining Crane WMH-288B1L", "Paokai", "R", "青く光るシャイニングクレーン。"], ["Cute Go! WMH-88SII", "Paokai", "C", "キュートな小型機キュートゴー。"], ["DREAM MALL WMH-160", "Paokai", "U", "モールみたいなドリームモール。"], ["MULTI FUN WMH-398", "Paokai", "SR", "いろんな遊び方のマルチファン。"], ["Macaron WMH-288B", "Paokai", "R", "マカロン柄のジャンボクレーン。"], ["Black Tie Toys WMH-288B1", "Paokai", "U", "黒と赤のブラックタイ・トイズ。"], ["Toy Claw WMH-2801", "Paokai", "U", "1人用トイクロー。"], ["Fantasy Store Jumbo WMH-208B1", "Paokai", "R", "大型化したファンタジーストア・ジャンボ。"], ["Tickets Carnival WMH-291P", "Paokai", "R", "チケット向けティケッツカーニバル。"], ["Gift Planet WS21", "Paokai", "U", "惑星モチーフのギフトプラネット。"], ["Shining Crane II WMH-280B1", "Paokai", "U", "シャイニングクレーンIIの280B1。"], ["Fancy Pixel WMH-209", "Paokai", "R", "ピクセル柄のファンシーピクセル。"], ["Candy Crane WMH-203", "Paokai", "C", "キャンディクレーンの203。"], ["Fancy Party", "Paokai", "C", "青いファンシーパーティー。"], ["Crazy Toy", "Andamiro", "R", "Andamiroのクレイジートイ。"], ["Toy Taxi", "Coast to Coast", "U", "黄色いタクシー型トイタクシー。"], ["Dreamfuns（とれパラ）", "Dreamfuns", "U", "Dreamfunsの3本爪。"], ["Crazy Toy Jr.", "Andamiro", "C", "小型のクレイジートイJr.。"], ["Starry Sky", "Tongru", "C", "Tongruの小型スターリースカイ。"], ["The Smurfs", "Elaut", "SR", "スマーフテーマのElautクレーン。"], ["E-Claw 600", "Elaut", "R", "色が変わるLEDのE-Claw 600。"], ["E-Claw Cosmic", "Elaut", "SR", "大型景品向けE-Clawコズミック。"], ["E-Claw 2.0 900", "Elaut", "SR", "新型E-Claw 2.0の900。"], ["E-Claw 2.0 Cosmic", "Elaut", "UR", "E-Claw 2.0のコズミック。"], ["Big One X-treme II", "Elaut", "UR", "高さ3.7mのビッグワン・エクストリームII。"], ["Big-E", "Elaut", "R", "ElautのBig-E。"], ["Cosmic XL Bonus Game", "Elaut", "SR", "ボーナスホイール付きコズミックXL。"], ["Giga Cosmic", "Elaut", "SR", "巨大なギガコズミック。"], ["Toy Chest XL 41", "Smart Industries", "R", "41インチのトイチェストXL。"], ["Toy Chest XL 31", "Smart Industries", "U", "31インチのトイチェストXL。"], ["Pirates Chest 41", "Smart Industries", "R", "海賊テーマのパイレーツチェスト。"], ["PT Classic 31", "Smart Industries", "C", "PTクラシック31。"], ["PT Deluxe 31", "Smart Industries", "U", "PTデラックス31。"], ["PT Deluxe 61 Double", "Smart Industries", "R", "2ブースのPTデラックス61ダブル。"], ["Candy Crane House", "Smart Industries", "C", "おうち型キャンディクレーン。"], ["Ducky Ducks", "Smart Industries", "U", "アヒルテーマのダッキーダックス。"], ["Wawa Show", "Wahlap", "U", "Wahlapのワワショー。"], ["Wawa Show Big", "Wahlap", "R", "2人用のワワショービッグ。"], ["Wawa Show Mini", "Wahlap", "C", "4人用ワワショーミニ。"], ["TRI GRAB", "Wahlap", "SR", "3つのアームを同時に落とすトライグラブ。"], ["Police Car", "Coast to Coast", "R", "パトカー型のポリスカー。"], ["School Bus 6 Player", "Macrown", "R", "6人用スクールバス。"], ["Mushroom Castle", "Macrown", "U", "きのこのお城マッシュルームキャッスル。"], ["Magic Mirror", "Macrown", "U", "マジックミラー。"]], "two": [["UFOキャッチャー（初代）", "セガ", "SR", "1985年、すべての始まり。"], ["NEW UFOキャッチャー", "セガ", "U", "ぬいぐるみブームを支えた名機。"], ["UFOキャッチャー7", "セガ", "R", "オンクレでも現役。BGMも人気。"], ["UFOキャッチャー8", "セガ", "U", "UFO KEYで設定が楽になった8。"], ["UFOキャッチャー9", "セガ", "SR", "今一番普及してる2本爪。"], ["UFOキャッチャー9 second", "セガ", "U", "9のマイナーチェンジ版。"], ["UFOキャッチャー9 third", "セガ", "R", "R形アームが使える9 third。"], ["UFOキャッチャー10", "セガ", "SR", "ブースごとに液晶が付いた最新機。"], ["UFOキャッチャーmini", "セガ", "C", "NEW UFOの半分の幅の小型機。"], ["BABY UFO", "セガ", "C", "小さい景品向けのベイビーUFO。"], ["UFOキャッチャー Duet", "セガ", "U", "上下2段ブースの小型機。"], ["UFOあらかると", "セガ", "C", "ハサミ形アームの変わり種。"], ["クレナフレックス", "バンダイナムコ", "SR", "ピンクの丸い筐体。押し技が強い。"], ["クレナハイブリッド", "バンダイナムコ", "R", "2本爪と3本爪を切り替えられる。"], ["クレナ2", "バンダイナムコ", "U", "クレナシリーズの2代目。"], ["クレナ3", "バンダイナムコ", "U", "クレナシリーズの3代目。"], ["クレナ3 ジャック", "バンダイナムコ", "R", "ジャックポット要素のあるクレナ3。"], ["クレナグラン", "バンダイナムコ", "R", "大型のクレナグラン。"], ["カプリチオG-one", "タイトー", "R", "回転するクレーンが武器。"], ["クラウン602", "タイトー", "UR", "1965年、国産初のクレーンゲーム機。伝説の一台。"], ["UFOキャッチャーDX", "セガ", "R", "1987年、初代のマイナーチェンジ機。"], ["UFOキャッチャーEX", "セガ", "SR", "アームに顔が表示される1994年のEX。"], ["UFOキャッチャー21", "セガ", "U", "1996年登場の21。"], ["UFOキャッチャー800", "セガ", "R", "大型景品に対応した800。"], ["UFOキャッチャー7 second", "セガ", "U", "白く明るくなった7のセカンド。"], ["クレナワイド", "バンダイナムコ", "R", "60cm幅までの景品に対応するワイド。"], ["クレナ2クイーン", "バンダイナムコ", "U", "立体フィールドが作れるクレナ2クイーン。"], ["クレナ2K", "バンダイナムコ", "U", "全照明LED化したクレナ2K。"], ["ビックレナ", "バンダイナムコ", "SR", "大型のビックレナ。"], ["カプリチオ", "タイトー", "SR", "1991年、カプリチオシリーズの初代機。"], ["カプリチオスピン", "タイトー", "U", "初めて回転機能が付いたカプリチオ。"]], "kuji": [["ジョニー（ソイヤ）", "kokado", "UR", "プレイ中に「ソイヤ！！」と叫ぶ、プッシャー付きくじキャッチャーの代表機。"], ["ジョージ", "kokado", "SR", "ジョニーと並ぶプッシャー付きくじキャッチャー。"], ["ファンタジーワールド", "ユーエス産業", "R", "プッシャー付き確率機。くじとカプセルを押し出して取る。"], ["ファンタジースリム", "ユーエス産業", "U", "ファンタジーワールドのスリム版プッシャー付き確率機。"], ["トイファミリー", "Paokai", "SR", "TOY FAMILY WMH-395。ぬいぐるみ側とキャンディ側を持つ2in1で、キャンディ側がプッシャー式。", "kuji-15"], ["トイアーミー", "くじキャッチャー", "R", "TOY ARMY。兵隊モチーフの緑の筐体で、くじを掴んでプッシャーで押し出す。", "kuji-16"]]};
 var RARITY = {
   C:{stars:1,color:"#c7d2e8",label:"C"},
   U:{stars:2,color:"#7fe3a8",label:"U"},
@@ -279,15 +326,13 @@ var RARITY = {
   SR:{stars:4,color:"#ff9ed2",label:"SR"},
   UR:{stars:5,color:"#ffd23f",label:"UR"}
 };
-var RARITY_ODDS={C:8,U:14,R:22,SR:30,UR:50};
 var CARDS=[]; var BY_ID={};
 (function(){
   var no=1;
   PACKS.forEach(function(pack){
     (ROWS[pack.id]||[]).forEach(function(row,i){
       var id=row[4]||(pack.id+"-"+String(i+1).padStart(2,"0"));
-      var card={id:id,no:no++,pack:pack.id,name:row[0],maker:row[1],rarity:row[2],note:row[3],
-        odds:RARITY_ODDS[row[2]]+((i*3)%5)};
+      var card={id:id,no:no++,pack:pack.id,name:row[0],maker:row[1],rarity:row[2],note:row[3]};
       CARDS.push(card); BY_ID[id]=card;
     });
   });
@@ -351,7 +396,7 @@ function cardFace(card,opts){
   var stars=""; for(var i=0;i<r.stars;i++)stars+="★";
   var lights=[pack.accent,pack.accent2,"#ffd23f",pack.accent,pack.accent2,"#ffd23f",pack.accent,pack.accent2]
     .map(function(c){return '<i style="background:'+c+';color:'+c+'"></i>'}).join("");
-  return '<div class="tilt-wrap"><div class="tcard'+(opts.large?" large":"")+(opts.dimmed?" dimmed":"")+'" data-tilt="'+(opts.dimmed?"0":"1")+'" style="background:'+frameBg(card)+'">'
+  return '<div class="tilt-wrap"><div class="tcard rarity-'+card.rarity.toLowerCase()+(opts.large?" large":"")+(opts.dimmed?" dimmed":"")+'" data-tilt="'+(opts.dimmed?"0":"1")+'" style="background:'+frameBg(card)+'">'
     +'<div class="inner" style="--glow:'+pack.accent+'55">'
     +'<div class="lights" aria-hidden="true">'+lights+'</div>'
     +'<div class="chead"><span class="rarity" style="background:'+r.color+'">'+r.label+'</span><span class="stars" aria-hidden="true">'+stars+'</span><span class="cardno">No.'+card.no+'</span></div>'
@@ -359,7 +404,6 @@ function cardFace(card,opts){
     +'<div class="cbody"><div class="cname">'+esc(card.name)+'</div>'
     +'<div class="cmaker">'+esc(pack.claw)+'　'+esc(card.maker)+'</div>'
     +(opts.large&&card.note?'<div class="cnote">'+esc(card.note)+'</div>':"")
-    +'<div class="power"><span>確率</span><span class="bar"><i style="width:'+Math.min(100,card.odds*2)+'%;background:linear-gradient(90deg,'+pack.accent2+',#ffd23f)"></i></span><span>1/'+card.odds+'</span></div>'
     +'</div></div><div class="holo" aria-hidden="true"></div></div></div>';
 }
 function cardBack(pack){
@@ -441,6 +485,8 @@ function notice(msg){
 }
 function showView(v){
   view=v;
+  /* 開封中は上に戻らず、カードを引くだけの専用画面にする */
+  document.body.classList.toggle("opening-mode",v==="opening");
   $("packsView").hidden=v!=="packs";
   $("openingView").hidden=v!=="opening";
   $("dexView").hidden=v!=="dex";
@@ -448,7 +494,7 @@ function showView(v){
   $("tabDex").setAttribute("aria-selected",v==="dex"?"true":"false");
   if(v==="packs")renderPacks();
   if(v==="dex")renderDex();
-  window.scrollTo({top:0,behavior:"smooth"});
+  window.scrollTo({top:0,behavior:v==="opening"?"auto":"smooth"});
 }
 function renderSizes(){
   var g=$("sizeGroup"); g.innerHTML="";
@@ -662,6 +708,7 @@ function openDetail(id){
 function closeDetail(){$("modal").hidden=true;}
 $("modal").addEventListener("click",function(e){if(e.target===$("modal"))closeDetail();});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closeDetail();});
+$("openingBack").addEventListener("click",function(){showView("packs")});
 $("tabPacks").addEventListener("click",function(){showView("packs")});
 $("tabDex").addEventListener("click",function(){showView("dex")});
 $("claimBtn").addEventListener("click",function(){
