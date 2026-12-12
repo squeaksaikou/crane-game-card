@@ -1,0 +1,680 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>クレーンゲームカード パック開封</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#e9efff; --surface:#ffffff; --surface2:#dbe4ff; --text:#141b45; --dim:#55608f;
+  --border:#c3cffb; --accent:#ff4fa3; --accent2:#7a3cff; --gold:#f5b301;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0a0f2e; --surface:#161e4d; --surface2:#232f6e; --text:#f2f5ff; --dim:#aab6e8; --border:#33418a; }
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{
+  margin:0; font-family:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN",system-ui,sans-serif;
+  background:
+    radial-gradient(700px 380px at 85% -60px, rgba(255,79,163,.28), transparent 60%),
+    radial-gradient(700px 420px at -10% 240px, rgba(34,184,240,.25), transparent 60%),
+    var(--bg);
+  color:var(--text);
+  padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+}
+button{font:inherit; cursor:pointer; min-height:2.25rem; -webkit-tap-highlight-color:transparent}
+button:disabled{cursor:default}
+main{max-width:1024px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:clamp(22px,5vw,30px);margin:0;line-height:1.25;font-weight:800}
+.sub{color:var(--dim);font-weight:700;font-size:14px;margin:4px 0 0}
+.head{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.head .grow{flex:1;min-width:220px}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:8px 16px;font-weight:800;white-space:nowrap}
+.coin-chip{background:linear-gradient(90deg,#f5b301,#ffd23f);color:#4a3200;box-shadow:0 4px 14px rgba(245,179,1,.45)}
+.streak-chip{background:linear-gradient(90deg,#7a1e8f,#ff4fa3);color:#fff;box-shadow:0 4px 14px rgba(160,40,150,.4)}
+.buy-chip{background:var(--surface);color:var(--dim);border:1.5px dashed var(--border);opacity:.75}
+.progress{height:12px;border-radius:999px;background:var(--surface2);overflow:hidden;margin-top:14px}
+.progress>div{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--accent2),#ffd23f);transition:width .5s ease}
+.panel{background:var(--surface);border:1.5px solid var(--border);border-radius:20px;padding:16px;margin-top:14px}
+.daily{background:linear-gradient(135deg,#3b1470,#7a1e8f 55%,#ff4fa3);color:#fff;border:none;box-shadow:0 14px 30px rgba(122,30,143,.35)}
+.daily-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.daily .big{font-size:38px;font-weight:800;line-height:1}
+.stamps{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px}
+.stamp{background:rgba(255,255,255,.16);border-radius:12px;padding:8px 2px;text-align:center;font-size:12px;font-weight:800}
+.stamp b{display:block;font-size:13px}
+.stamp.today{outline:3px solid #ffd23f;background:rgba(255,210,63,.3)}
+.stamp.done{background:#ffd23f;color:#4a3200}
+.claim{width:100%;margin-top:12px;border:none;border-radius:999px;padding:14px;font-size:17px;font-weight:800;background:linear-gradient(90deg,#ffd23f,#ffb84d);color:#4a3200;box-shadow:0 8px 20px rgba(245,179,1,.5)}
+.claim:disabled{background:rgba(255,255,255,.25);color:#fff;box-shadow:none}
+.small-note{font-size:12px;font-weight:700;opacity:.85;margin:8px 2px 0}
+.form-link{display:flex;align-items:center;justify-content:space-between;gap:12px;text-decoration:none;color:var(--text);
+  background:var(--surface);border:1.5px solid var(--border);border-radius:20px;padding:14px 16px;margin-top:14px;font-weight:800;min-height:56px}
+.form-link .go{flex:none;border-radius:999px;padding:8px 14px;color:#fff;background:linear-gradient(90deg,var(--accent),var(--accent2));font-size:14px}
+.form-link small{display:block;color:var(--dim);font-weight:700;margin-top:2px}
+.tabs{display:flex;gap:8px;margin-top:16px}
+.tabs button{flex:1;border-radius:999px;padding:11px;border:1.5px solid var(--border);background:var(--surface);color:var(--dim);font-weight:800;font-size:16px}
+.tabs button[aria-selected="true"]{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;border-color:transparent}
+.notice{margin-top:12px;background:var(--surface2);border-radius:14px;padding:10px 14px;font-weight:700;font-size:14px}
+.sizes{display:flex;gap:8px;margin-top:12px}
+.sizes button{flex:1;border-radius:18px;padding:12px 6px;border:1.5px solid var(--border);background:var(--surface);color:var(--dim);font-weight:800;font-size:17px}
+.sizes button small{display:block;font-size:13px;margin-top:2px}
+.sizes button[aria-pressed="true"]{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;border-color:transparent}
+.pack-grid{display:grid;gap:22px;margin-top:18px}
+@media(min-width:640px){.pack-grid{grid-template-columns:1fr 1fr}}
+.pack-art{border-radius:22px;overflow:hidden;color:#fff;box-shadow:0 16px 34px rgba(8,12,45,.35)}
+.pack-art img{width:100%;height:176px;object-fit:cover;display:block}
+.pack-art .body{padding:14px 16px 16px;text-shadow:0 1px 4px rgba(0,0,0,.45)}
+.pack-art h3{margin:0;font-size:21px;line-height:1.3}
+.pack-art p{margin:5px 0 0;font-size:13px;font-weight:700;line-height:1.55}
+.pack-meta{display:inline-block;margin-top:10px;background:rgba(0,0,0,.35);border-radius:999px;padding:4px 12px;font-size:12px;font-weight:800}
+.open-btn{width:100%;margin-top:12px;border:none;border-radius:999px;padding:14px;font-size:18px;font-weight:800;color:#fff;box-shadow:0 10px 22px rgba(8,12,45,.3)}
+.open-btn:active{transform:scale(.98)}
+.open-btn:disabled{opacity:.5}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.filters button{border-radius:999px;padding:8px 16px;border:1.5px solid var(--border);background:var(--surface);color:var(--dim);font-weight:800}
+.dex-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+@media(min-width:640px){.dex-grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:900px){.dex-grid{grid-template-columns:repeat(4,1fr)}}
+.done-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+@media(min-width:640px){.done-grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:900px){.done-grid{grid-template-columns:repeat(5,1fr)}}
+.card-btn{display:block;width:100%;padding:0;border:none;background:none;text-align:left}
+.rel{position:relative}
+.badge{position:absolute;z-index:30;border-radius:8px;padding:3px 9px;font-size:13px;font-weight:800;box-shadow:0 6px 14px rgba(0,0,0,.3)}
+.badge-new{left:-6px;top:-8px;transform:rotate(-6deg);background:var(--accent2);color:#fff}
+.badge-dup{right:-6px;top:-8px;border-radius:999px;background:#ffd23f;color:#4a3200}
+.badge-count{right:-6px;top:-8px;border-radius:999px;background:var(--accent2);color:#fff}
+.qmark{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:800;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.75);pointer-events:none}
+/* ---- カード本体（立体・ホログラム） ---- */
+.tilt-wrap{perspective:1100px}
+.tcard{
+  position:relative;border-radius:16px;padding:7px;aspect-ratio:63/88;overflow:hidden;
+  transform-style:preserve-3d;will-change:auto;touch-action:pan-y;
+  box-shadow:0 14px 30px rgba(8,12,45,.4);
+}
+.tcard.tilting{will-change:transform}
+.tcard .inner{position:relative;height:100%;border-radius:11px;overflow:hidden;display:flex;flex-direction:column;color:#fff;
+  background:radial-gradient(120% 70% at 50% 0%, var(--glow) 0%, transparent 55%),linear-gradient(170deg,#1b2660,#0c1236 58%,#16205c)}
+.tcard .lights{display:flex;justify-content:space-between;padding:7px 10px 0}
+.tcard .lights i{width:7px;height:7px;border-radius:50%;display:block;box-shadow:0 0 7px currentColor}
+.tcard .chead{display:flex;align-items:center;gap:6px;padding:5px 10px 6px}
+.rarity{border-radius:7px;padding:2px 8px;font-size:13px;font-weight:800;color:#141b45}
+.stars{color:#ffd23f;font-size:12px;letter-spacing:1px;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.cardno{margin-left:auto;font-size:11px;font-weight:800;opacity:.85}
+.tcard .photo{margin:0 9px;border-radius:9px;overflow:hidden;border:2px solid rgba(255,255,255,.55);flex:1;min-height:0;background:#0c1236}
+.tcard .photo img{width:100%;height:100%;object-fit:cover;display:block}
+.tcard .cbody{padding:8px 11px 10px}
+.tcard .cname{font-weight:800;line-height:1.3;font-size:15px}
+.tcard.large .cname{font-size:19px}
+.tcard .cmaker{font-size:12px;font-weight:700;opacity:.9;margin-top:2px}
+.tcard .cnote{font-size:12px;font-weight:700;line-height:1.55;margin-top:6px;opacity:.95}
+.power{display:flex;align-items:center;gap:7px;margin-top:7px;font-size:11px;font-weight:800}
+.power .bar{flex:1;height:8px;border-radius:99px;background:rgba(255,255,255,.25);overflow:hidden}
+.power .bar i{display:block;height:100%;border-radius:99px}
+.holo{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;mix-blend-mode:color-dodge;
+  background:
+   radial-gradient(420px circle at var(--mx,50%) var(--my,50%), rgba(255,255,255,.5), transparent 45%),
+   repeating-linear-gradient(115deg, rgba(255,0,128,.28) 0 14%, rgba(255,165,0,.28) 14% 28%, rgba(255,255,0,.28) 28% 42%, rgba(0,255,150,.28) 42% 56%, rgba(0,180,255,.28) 56% 70%, rgba(150,80,255,.28) 70% 84%, rgba(255,0,128,.28) 84% 100%)}
+.tcard.large{animation:cardSway 4.6s ease-in-out infinite}
+.tcard.large.tilting{animation:none}
+.tcard.large .holo{opacity:.38}
+.tcard.large::after{content:"";position:absolute;inset:-25%;z-index:5;pointer-events:none;
+  background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.30) 50%,transparent 58%);
+  transform:translateX(-75%);animation:shineSweep 3.8s ease-in-out infinite}
+@keyframes cardSway{
+  0%,100%{transform:rotateX(0deg) rotateY(0deg) translateY(0)}
+  25%{transform:rotateX(3deg) rotateY(-6deg) translateY(-3px)}
+  50%{transform:rotateX(0deg) rotateY(0deg) translateY(-5px)}
+  75%{transform:rotateX(-3deg) rotateY(6deg) translateY(-3px)}
+}
+@keyframes shineSweep{0%,55%{transform:translateX(-75%)}88%,100%{transform:translateX(75%)}}
+.tcard.holo-on .holo{opacity:.85}
+.tcard.dimmed{filter:grayscale(1) brightness(.55)}
+.card-back{position:absolute;inset:0;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;padding:16px;
+  box-shadow:0 14px 30px rgba(8,12,45,.45)}
+.card-back .orb{width:74px;height:74px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.card-back p{margin:12px 0 0;font-weight:800;line-height:1.4}
+/* ---- 開封 ---- */
+.sealed-zone{padding:34px 8px 52px}
+.sealed-btn{display:block;width:100%;border:none;background:none;padding:0}
+.sealed{position:relative;margin:0 auto;width:min(320px,86vw);aspect-ratio:63/88}
+.sealed .pack-body{position:absolute;inset:0;border-radius:20px;overflow:hidden;color:#fff;box-shadow:0 22px 44px rgba(8,12,45,.4)}
+.sealed .pack-body img{width:100%;height:52%;object-fit:cover;display:block}
+.sealed .pack-text{padding:12px 20px;text-shadow:0 1px 5px rgba(0,0,0,.5)}
+.sealed .pack-text .k{font-size:11px;font-weight:800;letter-spacing:.18em}
+.sealed .pack-text h3{margin:3px 0 0;font-size:25px;line-height:1.3}
+.sealed .pack-text p{margin:5px 0 0;font-size:13px;font-weight:700;line-height:1.55}
+.sealed .seal-bottom{position:absolute;left:0;right:0;bottom:0;height:12px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.55) 0 8px,rgba(0,0,0,.18) 8px 16px)}
+.tear-strip{position:absolute;left:0;right:0;top:-4px;height:36px;z-index:5;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35));
+  clip-path:polygon(0 0,100% 0,100% 55%,96% 100%,92% 55%,88% 100%,84% 55%,80% 100%,76% 55%,72% 100%,68% 55%,64% 100%,60% 55%,56% 100%,52% 55%,48% 100%,44% 55%,40% 100%,36% 55%,32% 100%,28% 55%,24% 100%,20% 55%,16% 100%,12% 55%,8% 100%,4% 55%,0 100%)}
+.tear-edge{position:absolute;left:0;right:0;top:0;height:20px;background:rgba(0,0,0,.45);display:none;
+  clip-path:polygon(0 0,100% 0,100% 30%,96% 100%,92% 30%,88% 100%,84% 30%,80% 100%,76% 30%,72% 100%,68% 30%,64% 100%,60% 30%,56% 100%,52% 30%,48% 100%,44% 30%,40% 100%,36% 30%,32% 100%,28% 30%,24% 100%,20% 30%,16% 100%,12% 30%,8% 100%,4% 30%,0 100%)}
+.sealed.tearing .tear-edge{display:block}
+.sealed.tearing .tear-strip{animation:tearOff .95s cubic-bezier(.3,.7,.4,1) forwards}
+.sealed.tearing .pack-body{animation:packDrop 1s ease .25s forwards}
+.sealed:not(.tearing){animation:packWiggle 2.2s ease-in-out infinite}
+.tap-hint{position:absolute;left:0;right:0;bottom:-38px;text-align:center;font-weight:800;color:var(--dim);font-size:14px}
+@keyframes packWiggle{0%,100%{transform:rotate(-1.1deg)}50%{transform:rotate(1.1deg) translateY(-5px)}}
+@keyframes tearOff{0%{transform:translate(0,0) rotate(0);opacity:1}35%{transform:translate(14px,-46px) rotate(9deg);opacity:1}100%{transform:translate(150px,-190px) rotate(38deg);opacity:0}}
+@keyframes packDrop{0%{transform:translateY(0) scale(1);opacity:1}100%{transform:translateY(90px) scale(.92);opacity:0}}
+.stack-zone{padding:8px 4px 0}
+.stack-wrap{position:relative;margin:0 auto;width:min(372px,94vw);padding:46px 34px 14px 12px}
+.stack{position:relative;aspect-ratio:63/88;animation:stackRise .55s cubic-bezier(.2,.9,.3,1.15)}
+@keyframes stackRise{from{transform:translateY(70px) scale(.94);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
+.stack-layer{position:absolute;inset:0;transition:transform .45s ease,filter .45s ease}
+.stack-layer.leaving{animation:cardLeave .46s ease forwards}
+@keyframes cardLeave{to{transform:translate(-118%,10%) rotate(-13deg);opacity:0}}
+.rare-burst{position:absolute;inset:6px;border-radius:50%;pointer-events:none;z-index:0;
+  background:radial-gradient(circle,rgba(255,210,63,.55),rgba(255,79,163,.28) 45%,transparent 70%);animation:burstPulse 1.1s ease-in-out infinite}
+@keyframes burstPulse{0%,100%{transform:scale(.92);opacity:.75}50%{transform:scale(1.05);opacity:1}}
+.tray{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px}
+.tray button{border-radius:999px;background:var(--surface);color:var(--text);padding:7px 13px;font-size:13px;font-weight:800}
+.controls{display:flex;gap:8px;max-width:420px;margin:18px auto 0;flex-wrap:wrap}
+.controls .main-btn{flex:1;min-width:150px;border:none;border-radius:999px;padding:14px;font-size:17px;font-weight:800;color:#fff;box-shadow:0 10px 22px rgba(8,12,45,.3)}
+.controls .sub-btn{border-radius:999px;padding:14px 18px;font-weight:800;background:var(--surface);color:var(--text);border:1.5px solid var(--border)}
+.controls .main-btn:disabled{opacity:.5}
+.status{font-weight:700;color:var(--dim);font-size:14px;margin:6px 0 0;line-height:1.6}
+h2{font-size:21px;margin:22px 0 0}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(5,8,30,.62);display:flex;align-items:flex-end;justify-content:center;padding:16px;padding-bottom:max(16px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.modal[hidden]{display:none}
+.modal-box{width:min(400px,100%);max-height:100%;overflow-y:auto;padding:6px 4px}
+.modal-info{background:var(--surface);border:1.5px solid var(--border);border-radius:18px;padding:16px;margin-top:12px}
+.modal-info h3{margin:0;font-size:18px}
+.modal-info p{margin:6px 0 0;font-weight:700;color:var(--dim);font-size:14px;line-height:1.6}
+.modal-info .note{color:var(--text)}
+.close-btn{width:100%;margin-top:12px;border:none;border-radius:999px;padding:13px;font-weight:800;color:#fff;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.foot-note{text-align:center;color:var(--dim);font-size:12px;font-weight:700;margin-top:26px;line-height:1.7}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="head">
+    <div class="grow">
+      <h1>クレーンゲームカード パック開封</h1>
+      <p class="sub" id="headSub"></p>
+    </div>
+    <span class="chip streak-chip" id="streakChip" hidden>1日連続</span>
+    <span class="chip coin-chip" id="coinChip">◎ 0 コイン</span>
+    <button type="button" class="chip buy-chip" disabled aria-label="コイン購入は近日公開予定">コイン購入（近日）</button>
+  </div>
+  <div class="progress" role="progressbar" aria-label="コンプリート進捗" aria-valuemin="0" aria-valuemax="66" aria-valuenow="0" id="progressBar"><div id="progressFill"></div></div>
+
+  <section class="panel daily" aria-label="デイリーボーナス">
+    <div class="daily-top">
+      <div>
+        <div style="font-weight:800">毎日ポイント</div>
+        <div style="font-size:13px;font-weight:700;opacity:.9">連続で受け取るほど増えるよ。7日目が一番お得！</div>
+      </div>
+      <div style="margin-left:auto;text-align:right">
+        <span class="big" id="streakNum">0</span><span style="font-weight:800"> 日連続</span>
+      </div>
+    </div>
+    <div class="stamps" id="stamps"></div>
+    <button type="button" class="claim" id="claimBtn">今日のポイントを受け取る　+100コイン</button>
+    <p class="small-note" id="dailyNote">連続記録とコインはこのブラウザに保存されるよ。毎日開いて続けよう！</p>
+  </section>
+
+  <a class="form-link" href="https://forms.gle/X2EnAsFK8ANecXgD9" target="_blank" rel="noopener noreferrer" aria-label="バグ報告・追加してほしい筐体のフォームを開く（新しいタブ）">
+    <span>バグ報告・追加してほしい筐体はこちら<small>フォームで教えてね！</small></span>
+    <span class="go">フォームを開く ↗</span>
+  </a>
+
+  <p class="notice" id="notice" role="status" hidden></p>
+
+  <div class="tabs" role="tablist" aria-label="画面切り替え">
+    <button type="button" role="tab" id="tabPacks" aria-selected="true">パックを開ける</button>
+    <button type="button" role="tab" id="tabDex" aria-selected="false">図鑑</button>
+  </div>
+
+  <section id="packsView">
+    <p class="status">10枚パックは無料で、引くと150コイン貯まるよ。50枚・100枚パックはコイン有料。10枚ごとにR以上確定、ダブりもコインに変わる。</p>
+    <div class="sizes" role="group" aria-label="パックの枚数を選ぶ" id="sizeGroup"></div>
+    <div class="pack-grid" id="packGrid"></div>
+    <p class="foot-note">全カード実在の筐体名で、写真もその筐体のものだよ。<br>カードはゆらゆら動くよ。なぞると傾いてホログラムが光る。</p>
+  </section>
+
+  <section id="openingView" hidden>
+    <h2 id="openingTitle"></h2>
+    <p class="status" id="openingStatus" role="status"></p>
+    <div id="openingBody"></div>
+  </section>
+
+  <section id="dexView" hidden>
+    <div class="filters" id="dexFilters"></div>
+    <p class="status" id="dexEmpty" style="text-align:center;padding:34px 0" hidden>まだカードがないよ。パックを開けてみよう！</p>
+    <div class="dex-grid" id="dexGrid"></div>
+  </section>
+</main>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-label="カード詳細">
+  <div class="modal-box">
+    <div id="modalCard"></div>
+    <div class="modal-info" id="modalInfo"></div>
+  </div>
+</div>
+
+<script>
+"use strict";
+var PACKS = [
+  {id:"jp3", name:"日本3本爪パック", short:"日本3本爪", desc:"確率機の王道。トリプル系からミニクレまで、日本のゲーセンの顔ぶれ。", accent:"#ff4fa3", accent2:"#ffd23f", claw:"3本爪", cover:"jp3-20"},
+  {id:"overseas", name:"海外3本爪パック", short:"海外3本爪", desc:"PaokaiやFeiloli、ElautなどLEDギラギラの海外筐体。", accent:"#22b8f0", accent2:"#9b6bff", claw:"3本爪", cover:"overseas-01"},
+  {id:"two", name:"2本爪パック", short:"2本爪", desc:"実力機の世界。UFOキャッチャーとクレナ、カプリチオの歴代名機。", accent:"#3ddc84", accent2:"#22b8f0", claw:"2本爪", cover:"two-08"},
+  {id:"kuji", name:"くじキャッチャーパック", short:"くじ", desc:"ジョニー（ソイヤ）、ファンタジーワールド、トイファミリー、トイアーミーなどプッシャー付きのくじ台だけ。", accent:"#f5b301", accent2:"#ff7a45", claw:"くじ", cover:"kuji-01"}
+];
+var ROWS = {"jp3": [["UFOキャッチャートリプル", "セガ", "SR", "トリプル3本爪の代表格。大きな獲得口が目印。"], ["UFOキャッチャートリプルツイン", "セガ", "R", "2ブース並んだトリプル。並んで遊べる。"], ["UFOキャッチャートリプルツイン second", "セガ", "R", "トリプルツインの後継機。"], ["UFOキャッチャートリプルツイン コンパクト", "セガ", "U", "省スペース化したトリプルツイン。"], ["トリプルキャッチャーメガ", "アトラス", "U", "昔ながらのゲーセンでよく見る3本爪。"], ["トリプルキャッチャーメガダッシュ", "アトラス", "R", "大型景品向けのメガサイズ。"], ["ラッキークレーンDX II", "アトラス", "C", "アトラスのラッキークレーンシリーズ。"], ["デカクレ", "北日本通信工業", "U", "大型3本爪。KNTの代表機。"], ["ジェミニマルチ", "北日本通信工業", "U", "小型マルチブースのジェミニ系。"], ["ミニキャッチャーツインジェミニ", "北日本通信工業", "C", "小型2ブースの3本爪。"], ["ジェミニ80", "北日本通信工業", "C", "省スペースのジェミニ系小型機。"], ["トリプルクレーン・ミニ", "スタンバイ", "C", "小型3本爪の定番。"], ["トリプルクレーン・ミニ・クリスタル", "スタンバイ", "U", "透明感のあるクリスタル仕様。"], ["トリプルクレーン・クリスタルα", "スタンバイ", "R", "クリスタルシリーズの上位機。"], ["トリプルクレーン・ドルチェクリスタル", "スタンバイ", "U", "透明感のあるドルチェクリスタル。"], ["トリプルクレーン・シアター2", "スタンバイ", "R", "シアターの後継機。"], ["トリプルクレーン・シアター", "スタンバイ", "C", "演出に振ったシアター仕様。"], ["トリプルクレーン・ファイブ", "スタンバイ", "C", "5本のアームが並ぶトリプルクレーン・ファイブ。"], ["ハッピークレーン2", "ユーエス産業", "SR", "小型3本爪筐体。"], ["Qクレーン", "FDEK", "UR", "小型3本爪のQクレーン。"]], "overseas": [["Q Crane Plus WMH-395SN", "Paokai", "UR", "ぬいぐるみ側とキャンディ側を持つ2in1筐体。"], ["Shining Crane II WMH-280", "Paokai", "U", "光る筐体のシャイニング系。"], ["Crystal Train WMH-802", "Paokai", "R", "列車型のクリスタルトレイン。"], ["Toy Claw WMH-2802", "Paokai", "U", "Paokaiの定番トイクロー。"], ["Candy Crane WMH-202", "Paokai", "C", "Paokaiのキャンディクレーン。"], ["Amazing Mini WMH-158D", "Paokai", "C", "小型のアメージングミニ。"], ["Shining Cube WMH-808N", "Paokai", "R", "キューブ型に光るシャイニングキューブ。"], ["Fantasy Store WMH-208", "Paokai", "U", "お店みたいなファンタジーストア。"], ["Mini Window WMH-156S4N", "Paokai", "C", "4人で遊べるミニウィンドウ。"], ["Double Cute II WMH-103", "Paokai", "C", "ダブルブースのキュート系。"], ["TOY STORY", "Feiloli", "SR", "黄色い筐体が目印の台湾の3本爪。"], ["Giant House WMH-290G", "Feiloli", "R", "おうち型の大型ジャイアントハウス。"], ["KING KONG XL", "Feiloli", "R", "大型のキングコングXL。"], ["青LED 3本爪モデル", "Guangzhou Chuangke", "SR", "丸い景品口と青いLEDラインが特徴。"], ["Doctor Claw", "Tongru", "R", "Tongruのドクタークロー。"], ["E-Claw 900", "Elaut", "R", "ベルギーElautのE-Clawシリーズ。"], ["Cosmic XL", "Elaut", "SR", "大型のコズミックXL。"], ["The Big One X-treme", "Elaut", "UR", "世界最大級の巨大クレーン。"], ["Bear Claw", "Smart Industries", "U", "アメリカのベアクローシリーズ。"], ["Sweet Fun", "Wahlap", "C", "Wahlapのスイートファン。"]], "two": [["UFOキャッチャー（初代）", "セガ", "SR", "1985年、すべての始まり。"], ["NEW UFOキャッチャー", "セガ", "U", "ぬいぐるみブームを支えた名機。"], ["UFOキャッチャー7", "セガ", "R", "オンクレでも現役。BGMも人気。"], ["UFOキャッチャー8", "セガ", "U", "UFO KEYで設定が楽になった8。"], ["UFOキャッチャー9", "セガ", "SR", "今一番普及してる2本爪。"], ["UFOキャッチャー9 second", "セガ", "U", "9のマイナーチェンジ版。"], ["UFOキャッチャー9 third", "セガ", "R", "R形アームが使える9 third。"], ["UFOキャッチャー10", "セガ", "SR", "ブースごとに液晶が付いた最新機。"], ["UFOキャッチャーmini", "セガ", "C", "NEW UFOの半分の幅の小型機。"], ["BABY UFO", "セガ", "C", "小さい景品向けのベイビーUFO。"], ["UFOキャッチャー Duet", "セガ", "U", "上下2段ブースの小型機。"], ["UFOあらかると", "セガ", "C", "ハサミ形アームの変わり種。"], ["クレナフレックス", "バンダイナムコ", "SR", "ピンクの丸い筐体。押し技が強い。"], ["クレナハイブリッド", "バンダイナムコ", "R", "2本爪と3本爪を切り替えられる。"], ["クレナ2", "バンダイナムコ", "U", "クレナシリーズの2代目。"], ["クレナ3", "バンダイナムコ", "U", "クレナシリーズの3代目。"], ["クレナ3 ジャック", "バンダイナムコ", "R", "ジャックポット要素のあるクレナ3。"], ["クレナグラン", "バンダイナムコ", "R", "大型のクレナグラン。"], ["カプリチオG-one", "タイトー", "R", "回転するクレーンが武器。"], ["クラウン602", "タイトー", "UR", "1965年、国産初のクレーンゲーム機。伝説の一台。"]], "kuji": [["ジョニー（ソイヤ）", "kokado", "UR", "プレイ中に「ソイヤ！！」と叫ぶ、プッシャー付きくじキャッチャーの代表機。"], ["ジョージ", "kokado", "SR", "ジョニーと並ぶプッシャー付きくじキャッチャー。"], ["ファンタジーワールド", "ユーエス産業", "R", "プッシャー付き確率機。くじとカプセルを押し出して取る。"], ["ファンタジースリム", "ユーエス産業", "U", "ファンタジーワールドのスリム版プッシャー付き確率機。"], ["トイファミリー", "Paokai", "SR", "TOY FAMILY WMH-395。ぬいぐるみ側とキャンディ側を持つ2in1で、キャンディ側がプッシャー式。", "kuji-15"], ["トイアーミー", "くじキャッチャー", "R", "TOY ARMY。兵隊モチーフの緑の筐体で、くじを掴んでプッシャーで押し出す。", "kuji-16"]]};
+var RARITY = {
+  C:{stars:1,color:"#c7d2e8",label:"C"},
+  U:{stars:2,color:"#7fe3a8",label:"U"},
+  R:{stars:3,color:"#6fc7ff",label:"R"},
+  SR:{stars:4,color:"#ff9ed2",label:"SR"},
+  UR:{stars:5,color:"#ffd23f",label:"UR"}
+};
+var RARITY_ODDS={C:8,U:14,R:22,SR:30,UR:50};
+var CARDS=[]; var BY_ID={};
+(function(){
+  var no=1;
+  PACKS.forEach(function(pack){
+    (ROWS[pack.id]||[]).forEach(function(row,i){
+      var id=row[4]||(pack.id+"-"+String(i+1).padStart(2,"0"));
+      var card={id:id,no:no++,pack:pack.id,name:row[0],maker:row[1],rarity:row[2],note:row[3],
+        odds:RARITY_ODDS[row[2]]+((i*3)%5)};
+      CARDS.push(card); BY_ID[id]=card;
+    });
+  });
+})();
+var PACK_COST={10:0,50:1000,100:1800};
+var FREE_REWARD=150;
+var DUP_COINS={C:10,U:20,R:50,SR:120,UR:300};
+var WEIGHTS={C:55,U:25,R:13,SR:5.5,UR:1.5};
+var GUARANTEE_WEIGHTS={C:0,U:0,R:65,SR:27,UR:8};
+var DAILY_REWARDS=[100,150,200,250,300,400,700];
+
+var state={coins:0,packsOpened:0,owned:{},claimedToday:false,streak:0,lastClaimDate:null};
+/* 連続記録とコインをブラウザに保存する */
+var SAVE_KEY="crane-game-card-save-v1";
+function dateKey(offset){
+  var d=new Date(); d.setDate(d.getDate()+(offset||0));
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+}
+function saveProgress(){
+  try{localStorage.setItem(SAVE_KEY,JSON.stringify({
+    coins:state.coins,streak:state.streak,lastClaimDate:state.lastClaimDate
+  }));}catch(e){}
+}
+function loadProgress(){
+  try{
+    var raw=localStorage.getItem(SAVE_KEY); if(!raw)return;
+    var saved=JSON.parse(raw); if(!saved||typeof saved!=="object")return;
+    if(isFinite(saved.coins))state.coins=Math.max(0,Math.floor(saved.coins));
+    if(isFinite(saved.streak))state.streak=Math.max(0,Math.min(DAILY_REWARDS.length,Math.floor(saved.streak)));
+    state.lastClaimDate=typeof saved.lastClaimDate==="string"?saved.lastClaimDate:null;
+    if(state.lastClaimDate===dateKey(0)){
+      state.claimedToday=true;
+    }else if(state.lastClaimDate===dateKey(-1)){
+      state.claimedToday=false;
+    }else{
+      state.streak=0; state.claimedToday=false; state.lastClaimDate=null;
+      saveProgress();
+    }
+  }catch(e){}
+}
+loadProgress();
+var packSize=10, dexPack="all", view="packs";
+var opening=null; // {pack,size,reward,results,sorted,phase,pointer,leaving}
+
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function packOf(card){return PACKS.filter(function(p){return p.id===card.pack})[0]}
+function ownedKinds(){return Object.keys(state.owned).length}
+function imgSrc(id){return "assets/cards/"+id+".jpg"}
+
+function frameBg(card){
+  var pack=packOf(card);
+  if(card.rarity==="UR")return "linear-gradient(145deg,#fff6c9,#ffd23f 35%,#ff9d00 60%,#fff0a8 85%,#e08a00)";
+  if(card.rarity==="SR")return "linear-gradient(145deg,#fff0f7,"+pack.accent+" 45%,#7a1e4f 75%,#ffd6ea)";
+  if(card.rarity==="R")return "linear-gradient(145deg,#f2f8ff,#9fb4d8 25%,"+pack.accent+" 52%,#232f6e 78%,#dbeafe)";
+  return "linear-gradient(145deg,#eef2ff,"+pack.accent+" 55%,#2a3570)";
+}
+function cardFace(card,opts){
+  opts=opts||{};
+  var pack=packOf(card), r=RARITY[card.rarity];
+  var stars=""; for(var i=0;i<r.stars;i++)stars+="★";
+  var lights=[pack.accent,pack.accent2,"#ffd23f",pack.accent,pack.accent2,"#ffd23f",pack.accent,pack.accent2]
+    .map(function(c){return '<i style="background:'+c+';color:'+c+'"></i>'}).join("");
+  return '<div class="tilt-wrap"><div class="tcard'+(opts.large?" large":"")+(opts.dimmed?" dimmed":"")+'" data-tilt="'+(opts.dimmed?"0":"1")+'" style="background:'+frameBg(card)+'">'
+    +'<div class="inner" style="--glow:'+pack.accent+'55">'
+    +'<div class="lights" aria-hidden="true">'+lights+'</div>'
+    +'<div class="chead"><span class="rarity" style="background:'+r.color+'">'+r.label+'</span><span class="stars" aria-hidden="true">'+stars+'</span><span class="cardno">No.'+card.no+'</span></div>'
+    +'<div class="photo"><img src="'+imgSrc(card.id)+'" alt="'+esc(card.name)+'の写真" loading="lazy" draggable="false"></div>'
+    +'<div class="cbody"><div class="cname">'+esc(card.name)+'</div>'
+    +'<div class="cmaker">'+esc(pack.claw)+'　'+esc(card.maker)+'</div>'
+    +(opts.large&&card.note?'<div class="cnote">'+esc(card.note)+'</div>':"")
+    +'<div class="power"><span>確率</span><span class="bar"><i style="width:'+Math.min(100,card.odds*2)+'%;background:linear-gradient(90deg,'+pack.accent2+',#ffd23f)"></i></span><span>1/'+card.odds+'</span></div>'
+    +'</div></div><div class="holo" aria-hidden="true"></div></div></div>';
+}
+function cardBack(pack){
+  return '<div class="card-back" style="background:radial-gradient(90% 60% at 50% 30%,'+pack.accent+'66,transparent 60%),linear-gradient(165deg,#232f6e,#0c1236 70%);border:3px solid '+pack.accent+'">'
+    +'<div class="orb" style="background:radial-gradient(circle at 35% 30%,#ffffffd9,'+pack.accent+' 58%)">'+esc(pack.claw.charAt(0))+'</div>'
+    +'<p>'+esc(pack.name)+'</p></div>';
+}
+/* 立体チルト：全カード共通。リスナーは1つだけ、rAFで間引き、傾きは小さくscaleで縮めて端のはみ出しを防ぐ */
+var tiltEl=null, tiltRaf=0, tiltEvent=null;
+function resetTilt(){
+  if(!tiltEl)return;
+  var el=tiltEl; tiltEl=null;
+  el.classList.remove("tilting","holo-on");
+  el.style.transition="transform 500ms cubic-bezier(.2,.9,.25,1.1)";
+  el.style.transform="rotateX(0deg) rotateY(0deg) scale(1)";
+}
+function applyTilt(){
+  tiltRaf=0;
+  var e=tiltEvent; if(!e||!e.target||!e.target.closest)return;
+  var el=e.target.closest('[data-tilt="1"]');
+  if(!el){resetTilt();return;}
+  if(tiltEl&&tiltEl!==el)resetTilt();
+  var rect=el.getBoundingClientRect();
+  if(!rect.width||!rect.height)return;
+  tiltEl=el;
+  var px=Math.max(0,Math.min(1,(e.clientX-rect.left)/rect.width));
+  var py=Math.max(0,Math.min(1,(e.clientY-rect.top)/rect.height));
+  el.classList.add("tilting","holo-on");
+  el.style.transition="transform 90ms ease-out";
+  el.style.transform="rotateX("+((0.5-py)*11).toFixed(2)+"deg) rotateY("+((px-0.5)*13).toFixed(2)+"deg) scale(0.985)";
+  el.style.setProperty("--mx",(px*100).toFixed(1)+"%");
+  el.style.setProperty("--my",(py*100).toFixed(1)+"%");
+}
+function queueTilt(e){tiltEvent=e;if(!tiltRaf)tiltRaf=requestAnimationFrame(applyTilt);}
+document.addEventListener("pointermove",queueTilt,{passive:true});
+document.addEventListener("pointerdown",queueTilt,{passive:true});
+document.addEventListener("pointerup",function(e){if(e.pointerType!=="mouse")setTimeout(resetTilt,180);},{passive:true});
+document.addEventListener("pointercancel",resetTilt,{passive:true});
+document.addEventListener("pointerout",function(e){
+  if(tiltEl&&(!e.relatedTarget||!tiltEl.contains(e.relatedTarget)))resetTilt();
+},{passive:true});
+window.addEventListener("blur",resetTilt);
+
+function renderHead(){
+  $("headSub").textContent="全"+CARDS.length+"種・"+PACKS.length+"パック。コンプ "+ownedKinds()+"/"+CARDS.length+"　開けたパック "+state.packsOpened+"個";
+  $("coinChip").textContent="◎ "+state.coins.toLocaleString()+" コイン";
+  $("streakChip").hidden=state.streak<=0;
+  $("streakChip").textContent=state.streak+"日連続";
+  $("streakNum").textContent=state.streak;
+  var bar=$("progressBar"); bar.setAttribute("aria-valuemax",CARDS.length); bar.setAttribute("aria-valuenow",ownedKinds());
+  $("progressFill").style.width=(ownedKinds()/CARDS.length*100)+"%";
+  $("tabDex").textContent="図鑑（"+ownedKinds()+"/"+CARDS.length+"）";
+  var stamps=$("stamps"); stamps.innerHTML="";
+  var todayIndex=Math.min(DAILY_REWARDS.length-1,state.claimedToday?Math.max(0,state.streak-1):state.streak);
+  DAILY_REWARDS.forEach(function(reward,i){
+    var d=document.createElement("div");
+    var cls="";
+    if(state.claimedToday&&i<=todayIndex)cls=" done";
+    else if(!state.claimedToday&&i===todayIndex)cls=" today";
+    else if(state.claimedToday&&i===todayIndex+1)cls=" today";
+    d.className="stamp"+cls;
+    d.innerHTML=(i+1)+"日目<b>"+reward+"</b>";
+    if(cls.indexOf("done")>=0)d.setAttribute("aria-label",(i+1)+"日目 受け取り済み "+reward+"コイン");
+    stamps.appendChild(d);
+  });
+  var btn=$("claimBtn");
+  btn.disabled=state.claimedToday;
+  var todayReward=DAILY_REWARDS[todayIndex];
+  var nextReward=DAILY_REWARDS[Math.min(DAILY_REWARDS.length-1,todayIndex+1)];
+  btn.textContent=state.claimedToday
+    ?"今日は受け取り済み（"+state.streak+"日連続）・明日は +"+nextReward+"コイン"
+    :"今日のポイントを受け取る　+"+todayReward+"コイン";
+  $("dailyNote").textContent=state.claimedToday
+    ?"明日も開くと"+(state.streak+1)+"日連続で +"+nextReward+"コイン。連続記録とコインはこのブラウザに保存されているよ。"
+    :"毎日開いて受け取ると、100→150→200→250→300→400→700コインと増えていくよ。連続記録とコインはこのブラウザに保存されるよ。";
+}
+function notice(msg){
+  var n=$("notice"); n.hidden=!msg; n.textContent=msg||"";
+}
+function showView(v){
+  view=v;
+  $("packsView").hidden=v!=="packs";
+  $("openingView").hidden=v!=="opening";
+  $("dexView").hidden=v!=="dex";
+  $("tabPacks").setAttribute("aria-selected",v==="packs"||v==="opening"?"true":"false");
+  $("tabDex").setAttribute("aria-selected",v==="dex"?"true":"false");
+  if(v==="packs")renderPacks();
+  if(v==="dex")renderDex();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function renderSizes(){
+  var g=$("sizeGroup"); g.innerHTML="";
+  [10,50,100].forEach(function(size){
+    var b=document.createElement("button");
+    b.type="button"; b.setAttribute("aria-pressed",packSize===size?"true":"false");
+    b.innerHTML=size+"枚パック<small>"+(PACK_COST[size]===0?"無料・+"+FREE_REWARD+"◎貯まる":PACK_COST[size].toLocaleString()+"コイン")+"</small>";
+    b.addEventListener("click",function(){packSize=size;renderSizes();renderPackGrid();});
+    g.appendChild(b);
+  });
+}
+function renderPackGrid(){
+  var grid=$("packGrid"); grid.innerHTML="";
+  var cost=PACK_COST[packSize];
+  PACKS.forEach(function(pack){
+    var inPack=CARDS.filter(function(c){return c.pack===pack.id});
+    var owned=inPack.filter(function(c){return state.owned[c.id]}).length;
+    var wrap=document.createElement("div");
+    var can=state.coins>=cost;
+    wrap.innerHTML='<div class="pack-art" style="background:linear-gradient(160deg,'+pack.accent+','+pack.accent2+' 130%)">'
+      +'<img src="'+imgSrc(pack.cover)+'" alt="" draggable="false">'
+      +'<div class="body"><h3>'+esc(pack.name)+'</h3><p>'+esc(pack.desc)+'</p>'
+      +'<span class="pack-meta">全'+inPack.length+'種　コンプ '+owned+'/'+inPack.length+'</span></div></div>'
+      +'<button type="button" class="open-btn" style="background:linear-gradient(90deg,'+pack.accent+','+pack.accent2+')" '+(can?"":"disabled")
+      +' aria-label="'+esc(pack.name)+' '+packSize+'枚パックを開ける（'+(cost===0?"無料":cost+"コイン")+'）">'
+      +(can?packSize+"枚パックを開ける（"+(cost===0?"無料":cost.toLocaleString()+"コイン")+"）":"コイン不足（あと"+(cost-state.coins).toLocaleString()+"◎）")
+      +'</button>';
+    wrap.querySelector(".open-btn").addEventListener("click",function(){openPack(pack.id,packSize)});
+    grid.appendChild(wrap);
+  });
+}
+function renderPacks(){renderSizes();renderPackGrid();renderHead();}
+
+function drawCard(packId,guarantee){
+  var pool=CARDS.filter(function(c){return c.pack===packId});
+  var weights=guarantee?GUARANTEE_WEIGHTS:WEIGHTS;
+  var present=["C","U","R","SR","UR"].filter(function(r){
+    return weights[r]>0&&pool.some(function(c){return c.rarity===r});
+  });
+  var total=present.reduce(function(a,r){return a+weights[r]},0);
+  var roll=Math.random()*total, rarity=present[present.length-1];
+  for(var i=0;i<present.length;i++){
+    roll-=weights[present[i]];
+    if(roll<=0){rarity=present[i];break;}
+  }
+  var cand=pool.filter(function(c){return c.rarity===rarity});
+  return cand[Math.floor(Math.random()*cand.length)];
+}
+function openPack(packId,size){
+  var cost=PACK_COST[size];
+  if(state.coins<cost){notice("コインが足りないよ。無料の10枚パックを引くと"+FREE_REWARD+"コイン貯まるよ");return;}
+  notice("");
+  var results=[], dupTotal=0;
+  for(var i=0;i<size;i++){
+    var card=drawCard(packId,i%10===9);
+    var isNew=!state.owned[card.id];
+    var dup=isNew?0:DUP_COINS[card.rarity];
+    dupTotal+=dup;
+    state.owned[card.id]=(state.owned[card.id]||0)+1;
+    results.push({cardId:card.id,isNew:isNew,dupCoins:dup});
+  }
+  var reward=size===10?FREE_REWARD:0;
+  state.coins=state.coins-cost+reward+dupTotal;
+  state.packsOpened++;
+  saveProgress();
+  var sorted=results.slice().sort(function(a,b){
+    return RARITY[BY_ID[a.cardId].rarity].stars-RARITY[BY_ID[b.cardId].rarity].stars;
+  });
+  opening={pack:PACKS.filter(function(p){return p.id===packId})[0],size:size,reward:reward,
+    results:results,sorted:sorted,phase:"sealed",pointer:0,leaving:false,dupTotal:dupTotal};
+  renderHead();
+  showView("opening");
+  renderOpening();
+}
+function renderOpening(){
+  var o=opening; if(!o)return;
+  $("openingTitle").textContent=o.pack.name;
+  var best=BY_ID[o.sorted[o.sorted.length-1].cardId];
+  var newCount=o.results.filter(function(r){return r.isNew}).length;
+  var status=$("openingStatus"), body=$("openingBody");
+  if(o.phase==="sealed"||o.phase==="tearing"){
+    status.textContent=o.phase==="sealed"?"パックをタップして、上をビリッと裂こう！":"ビリビリ…！";
+    body.innerHTML='<div class="sealed-zone"><button type="button" class="sealed-btn" id="sealedBtn" aria-label="'+esc(o.pack.name)+'の上を裂いて開ける">'
+      +'<div class="sealed'+(o.phase==="tearing"?" tearing":"")+'">'
+      +'<div class="pack-body" style="background:linear-gradient(160deg,'+o.pack.accent+','+o.pack.accent2+' 135%)">'
+      +'<img src="'+imgSrc(o.pack.cover)+'" alt="" draggable="false">'
+      +'<div class="pack-text"><div class="k">クレーンゲームカード</div><h3>'+esc(o.pack.name)+'</h3><p>'+esc(o.pack.desc)+'</p>'
+      +'<span class="pack-meta">'+o.size+'枚入り・10枚ごとにR以上確定</span></div>'
+      +'<div class="tear-edge" aria-hidden="true"></div><div class="seal-bottom" aria-hidden="true"></div></div>'
+      +'<div class="tear-strip" aria-hidden="true" style="background:repeating-linear-gradient(90deg,'+o.pack.accent+' 0 10px,'+o.pack.accent2+' 10px 20px)"></div>'
+      +(o.phase==="sealed"?'<p class="tap-hint">タップでパックの上を裂く！</p>':"")
+      +'</div></button></div>';
+    $("sealedBtn").addEventListener("click",tear);
+    return;
+  }
+  if(o.phase==="stack"){
+    var front=BY_ID[o.sorted[o.pointer].cardId];
+    status.textContent=(o.pointer+1)+"枚目 / "+o.sorted.length+"枚　手前から順番に見ていくよ。後ろほどレア！タップで次へ";
+    var layers="";
+    o.sorted.slice(o.pointer,o.pointer+7).forEach(function(result,depth){
+      var card=BY_ID[result.cardId], isFront=depth===0;
+      var style="z-index:"+(20-depth)+";";
+      if(!isFront)style+="transform:translate("+(depth*7)+"px,"+(-depth*11)+"px) rotate("+(depth*1.6)+"deg) scale("+(1-depth*0.025)+");filter:brightness("+(1-depth*0.14)+");";
+      layers+='<div class="stack-layer'+(isFront&&o.leaving?" leaving":"")+'" style="'+style+'">'
+        +(isFront
+          ?'<button type="button" class="card-btn" id="frontCard" aria-label="'+esc(card.name)+'（'+card.rarity+'）。タップで次のカードを見る">'+cardFace(card,{large:true,tilt:true})+'</button>'
+          :cardBack(o.pack))
+        +(isFront&&result.isNew?'<span class="badge badge-new">NEW!</span>':"")
+        +(isFront&&result.dupCoins>0?'<span class="badge badge-dup">+'+result.dupCoins+'◎</span>':"")
+        +'</div>';
+    });
+    var tray="";
+    if(o.pointer>0){
+      tray='<div class="tray" aria-label="見終わったカード">'+o.sorted.slice(Math.max(0,o.pointer-12),o.pointer).map(function(result){
+        var card=BY_ID[result.cardId];
+        return '<button type="button" data-detail="'+card.id+'" style="border:2px solid '+RARITY[card.rarity].color+'" aria-label="'+esc(card.name)+' の詳細を開く">'
+          +card.rarity+" "+esc(card.name)+(result.isNew?" NEW":"")+'</button>';
+      }).join("")+'</div>';
+    }
+    var rare=front.rarity==="SR"||front.rarity==="UR";
+    body.innerHTML='<div class="stack-zone"><div class="stack-wrap">'
+      +(rare?'<div class="rare-burst" aria-hidden="true"></div>':"")
+      +'<div class="stack">'+layers+'</div></div>'+tray
+      +'<div class="controls"><button type="button" class="main-btn" id="nextBtn" style="background:linear-gradient(90deg,'+o.pack.accent+','+o.pack.accent2+')">'
+      +(o.pointer>=o.sorted.length-1?"結果を見る":"次のカードへ")+'</button>'
+      +(o.sorted.length-o.pointer>11?'<button type="button" class="sub-btn" id="skipBtn">10枚進む</button>':"")
+      +'<button type="button" class="sub-btn" id="allBtn">全部見る</button></div></div>';
+    $("frontCard").addEventListener("click",advance);
+    $("nextBtn").addEventListener("click",advance);
+    var skip=$("skipBtn");
+    if(skip)skip.addEventListener("click",function(){o.pointer=Math.min(o.sorted.length-1,o.pointer+10);renderOpening();});
+    $("allBtn").addEventListener("click",function(){o.phase="done";renderOpening();});
+    body.querySelectorAll("[data-detail]").forEach(function(b){
+      b.addEventListener("click",function(){openDetail(b.getAttribute("data-detail"))});
+    });
+    return;
+  }
+  // done
+  status.textContent=((best.rarity==="UR"||best.rarity==="SR")?best.rarity+"「"+best.name+"」が出た！！":"開封完了！")
+    +"　NEW "+newCount+"枚"+(o.reward>0?"　無料パックで+"+o.reward+"コイン":"")+(o.dupTotal>0?"　ダブりで+"+o.dupTotal+"コイン":"");
+  var cost=PACK_COST[o.size];
+  body.innerHTML='<div class="done-grid">'+o.sorted.map(function(result){
+      var card=BY_ID[result.cardId];
+      return '<div class="rel"><button type="button" class="card-btn" data-detail="'+card.id+'" aria-label="'+esc(card.name)+' の詳細を開く">'
+        +cardFace(card,{})+'</button>'
+        +(result.isNew?'<span class="badge badge-new">NEW!</span>':"")
+        +(result.dupCoins>0?'<span class="badge badge-dup">+'+result.dupCoins+'◎</span>':"")
+        +'</div>';
+    }).join("")+'</div>'
+    +'<div class="controls" style="max-width:none">'
+    +'<button type="button" class="main-btn" id="againBtn" '+(state.coins<cost?"disabled":"")+' style="background:linear-gradient(90deg,'+o.pack.accent+','+o.pack.accent2+')">'
+    +(state.coins<cost?"コインが足りないよ":"もう1パック開ける（"+(cost===0?"無料":cost.toLocaleString()+"コイン")+"）")+'</button>'
+    +'<button type="button" class="sub-btn" id="toDexBtn">図鑑を見る</button>'
+    +'<button type="button" class="sub-btn" id="toPacksBtn">パック一覧</button></div>';
+  body.querySelectorAll("[data-detail]").forEach(function(b){
+    b.addEventListener("click",function(){openDetail(b.getAttribute("data-detail"))});
+  });
+  $("againBtn").addEventListener("click",function(){openPack(o.pack.id,o.size)});
+  $("toDexBtn").addEventListener("click",function(){showView("dex")});
+  $("toPacksBtn").addEventListener("click",function(){showView("packs")});
+}
+function tear(){
+  var o=opening; if(!o||o.phase!=="sealed")return;
+  o.phase="tearing"; renderOpening();
+  setTimeout(function(){ if(opening===o){o.phase="stack";renderOpening();} },1050);
+}
+function advance(){
+  var o=opening; if(!o||o.phase!=="stack"||o.leaving)return;
+  if(o.pointer>=o.sorted.length-1){o.phase="done";renderOpening();return;}
+  o.leaving=true; renderOpening();
+  setTimeout(function(){ if(opening===o){o.pointer++;o.leaving=false;renderOpening();} },460);
+}
+function renderDex(){
+  var f=$("dexFilters"); f.innerHTML="";
+  var opts=[{id:"all",short:"全部",accent:"#7a3cff"}].concat(PACKS);
+  opts.forEach(function(p){
+    var b=document.createElement("button");
+    b.type="button"; b.textContent=p.short;
+    b.setAttribute("aria-pressed",dexPack===p.id?"true":"false");
+    if(dexPack===p.id){b.style.background=p.accent;b.style.color="#fff";b.style.borderColor="transparent";}
+    b.addEventListener("click",function(){dexPack=p.id;renderDex();});
+    f.appendChild(b);
+  });
+  $("dexEmpty").hidden=ownedKinds()>0;
+  var grid=$("dexGrid"); grid.innerHTML="";
+  CARDS.filter(function(c){return dexPack==="all"||c.pack===dexPack}).forEach(function(card){
+    var count=state.owned[card.id]||0;
+    var wrap=document.createElement("div"); wrap.className="rel";
+    if(count>0){
+      wrap.innerHTML='<button type="button" class="card-btn" aria-label="'+esc(card.name)+' の詳細を開く">'+cardFace(card,{})+'</button>'
+        +(count>1?'<span class="badge badge-count">×'+count+'</span>':"");
+      wrap.querySelector("button").addEventListener("click",function(){openDetail(card.id)});
+    }else{
+      wrap.innerHTML='<div aria-label="No.'+card.no+' 未入手">'+cardFace(card,{dimmed:true})+'<p class="qmark">？</p></div>';
+    }
+    grid.appendChild(wrap);
+  });
+  renderHead();
+}
+function openDetail(id){
+  var card=BY_ID[id]; if(!card)return;
+  var pack=packOf(card);
+  $("modalCard").innerHTML=cardFace(card,{large:true,tilt:true});
+  $("modalInfo").innerHTML="<h3>"+esc(card.name)+"</h3>"
+    +"<p>"+esc(pack.name)+"　"+esc(card.maker)+"　"+card.rarity+"　所持 "+(state.owned[card.id]||0)+"枚</p>"
+    +(card.note?'<p class="note">'+esc(card.note)+"</p>":"")
+    +'<button type="button" class="close-btn" id="modalClose">閉じる</button>';
+  $("modal").hidden=false;
+  $("modalClose").addEventListener("click",closeDetail);
+}
+function closeDetail(){$("modal").hidden=true;}
+$("modal").addEventListener("click",function(e){if(e.target===$("modal"))closeDetail();});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeDetail();});
+$("tabPacks").addEventListener("click",function(){showView("packs")});
+$("tabDex").addEventListener("click",function(){showView("dex")});
+$("claimBtn").addEventListener("click",function(){
+  if(state.claimedToday)return;
+  state.streak=Math.min(DAILY_REWARDS.length,state.streak+1);
+  var reward=DAILY_REWARDS[state.streak-1];
+  state.claimedToday=true; state.coins+=reward; state.lastClaimDate=dateKey(0);
+  saveProgress();
+  notice("デイリーボーナス +"+reward+"コイン！ "+state.streak+"日連続だよ");
+  renderHead(); if(view==="packs")renderPackGrid();
+});
+renderHead();
+renderPacks();
+</script>
+</body>
+</html>
