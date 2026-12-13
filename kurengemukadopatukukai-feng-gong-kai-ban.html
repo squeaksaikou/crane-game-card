@@ -335,10 +335,10 @@ main{padding-bottom:calc(104px + max(env(safe-area-inset-bottom,0px), var(--bott
   -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
   border-top:1.5px solid var(--border);
   padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))}
-.bottom-nav .nav-inner{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr);gap:2px;padding:8px 6px 6px}
+.bottom-nav .nav-inner{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(7,1fr);gap:2px;padding:8px 6px 6px}
 .bottom-nav button{position:relative;border:none;background:none;border-radius:16px;padding:7px 2px 6px;
   display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--dim);
-  font-weight:800;font-size:11.5px;line-height:1.2;min-height:58px;white-space:nowrap}
+  font-weight:800;font-size:10.5px;line-height:1.2;min-height:58px;white-space:nowrap}
 .bottom-nav button svg{width:24px;height:24px}
 .bottom-nav button[aria-selected="true"]{color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent2));
   box-shadow:0 8px 18px rgba(160,40,150,.35)}
@@ -469,6 +469,128 @@ main{padding-bottom:calc(104px + max(env(safe-area-inset-bottom,0px), var(--bott
   color:#4a3200;background:linear-gradient(90deg,#f5b301,#ffd23f);box-shadow:0 6px 14px rgba(245,179,1,.45)}
 .mission-claim:active{transform:scale(.97)}
 .mission-claim:disabled{background:var(--surface2);color:var(--dim);box-shadow:none}
+
+/* ---- 提供割合 ---- */
+.rate-btn{width:100%;margin-top:10px;border:1.5px solid var(--border);border-radius:999px;padding:11px;
+  background:var(--surface);color:var(--text);font-weight:800;font-size:15px}
+.rate-panel{margin-top:10px;background:var(--surface);border:1.5px solid var(--border);border-radius:18px;padding:14px}
+.rate-panel h4{margin:0;font-size:16px}
+.rate-table{width:100%;border-collapse:collapse;margin-top:10px;font-weight:800;font-size:14px}
+.rate-table th,.rate-table td{padding:8px 6px;text-align:right;border-bottom:1px dashed var(--border);white-space:nowrap}
+.rate-table th:first-child,.rate-table td:first-child{text-align:left}
+.rate-table thead th{color:var(--dim);font-size:12.5px}
+.rate-rarity{display:inline-block;border-radius:7px;padding:2px 9px;color:#141b45;font-size:13px}
+.rate-stars{color:#e09a00;font-size:12px;letter-spacing:1px;margin-left:5px}
+.rate-note{margin:10px 0 0;color:var(--dim);font-weight:700;font-size:13px;line-height:1.65}
+/* ---- 図鑑の検索・並び替え・コンプ率 ---- */
+.dex-tools{margin-top:14px}
+.dex-tools label{display:block;font-weight:800;font-size:13.5px;color:var(--dim)}
+.dex-tools input[type="search"],.dex-tools select{width:100%;margin-top:6px;border:1.5px solid var(--border);
+  border-radius:14px;padding:11px 14px;font:inherit;font-weight:800;font-size:16px;background:var(--bg);color:var(--text)}
+.dex-tools input[type="search"]:focus,.dex-tools select:focus{outline:3px solid var(--accent);outline-offset:1px}
+.tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+@media(min-width:760px){.tool-grid{grid-template-columns:repeat(4,1fr)}}
+.comp-panel h2{margin:0;font-size:18px}
+.comp-list{display:grid;gap:12px;margin-top:12px}
+@media(min-width:760px){.comp-list{grid-template-columns:1fr 1fr}}
+.comp-row{font-weight:800;font-size:14px}
+.comp-row .comp-head{display:flex;align-items:baseline;gap:8px}
+.comp-dot{flex:none;width:12px;height:12px;border-radius:50%;align-self:center}
+.comp-row .comp-num{margin-left:auto;color:var(--dim);white-space:nowrap}
+.comp-row .comp-pct{font-size:17px;white-space:nowrap}
+.comp-bar{height:9px;border-radius:999px;background:var(--surface2);overflow:hidden;margin-top:6px}
+.comp-bar>div{height:100%;border-radius:999px;transition:width .5s ease}
+.fav-btn{position:absolute;left:-8px;top:-10px;z-index:31;width:38px;height:38px;min-height:38px;border-radius:50%;
+  border:2px solid var(--border);background:var(--surface);color:var(--dim);
+  display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(0,0,0,.28);padding:0}
+.fav-btn svg{width:20px;height:20px}
+.fav-btn[aria-pressed="true"]{background:linear-gradient(135deg,#ff4fa3,#e63b5f);border-color:transparent;color:#fff}
+.fav-btn:active{transform:scale(.92)}
+.detail-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.detail-actions button{border-radius:999px;padding:13px 8px;font-weight:800;font-size:15px;
+  border:1.5px solid var(--border);background:var(--bg);color:var(--text)}
+.detail-actions button[aria-pressed="true"]{background:linear-gradient(90deg,#ff4fa3,#e63b5f);color:#fff;border-color:transparent}
+.detail-actions .share-card-btn{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;border-color:transparent}
+/* ---- データ引き継ぎ ---- */
+.transfer-label{display:block;font-weight:800;font-size:14px;margin-top:16px}
+.transfer-box{width:100%;margin-top:8px;border:1.5px solid var(--border);border-radius:14px;padding:12px 14px;
+  font:inherit;font-weight:700;font-size:13.5px;line-height:1.6;background:var(--bg);color:var(--text);
+  word-break:break-all;resize:vertical}
+.transfer-box:focus{outline:3px solid var(--accent);outline-offset:1px}
+.transfer-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.transfer-actions button{border-radius:999px;padding:13px 8px;font-weight:800;font-size:15px;
+  border:1.5px solid var(--border);background:var(--bg);color:var(--text)}
+.transfer-actions .primary{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;border-color:transparent}
+.transfer-actions button:disabled{opacity:.5}
+.transfer-msg{font-weight:800;font-size:14px;margin:10px 2px 0;line-height:1.65}
+/* ---- シェア画像 ---- */
+.share-box{width:min(560px,100%);max-height:100%;overflow-y:auto;background:var(--surface);
+  border:1.5px solid var(--border);border-radius:22px;padding:20px}
+.share-box h3{margin:0;font-size:20px}
+.share-preview{margin-top:14px;border-radius:16px;overflow:hidden;background:var(--surface2);
+  display:flex;align-items:center;justify-content:center;min-height:180px}
+.share-preview img{width:100%;height:auto;display:block}
+.share-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.share-actions .app-btn{margin-top:12px}
+/* ---- フレンド・メッセージ・交換 ---- */
+.friend-code{font-size:30px;font-weight:800;letter-spacing:.14em;text-align:center;margin:8px 0 0;
+  overflow-wrap:anywhere}
+.social-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--bg);
+  border:1.5px solid var(--border);border-radius:18px;padding:13px 14px;margin-top:10px}
+.social-row .grow{flex:1;min-width:150px}
+.social-row .name{font-weight:800;font-size:16px;overflow-wrap:anywhere}
+.social-row .meta{color:var(--dim);font-weight:700;font-size:13px;margin-top:2px;overflow-wrap:anywhere}
+.social-btns{display:flex;flex-wrap:wrap;gap:7px}
+.social-btns button{border-radius:999px;padding:9px 15px;font-weight:800;font-size:14px;
+  border:1.5px solid var(--border);background:var(--surface);color:var(--text)}
+.social-btns button.primary{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;border-color:transparent}
+.social-btns button.gold{background:linear-gradient(90deg,#f5b301,#ffd23f);color:#4a3200;border-color:transparent}
+.social-btns button.danger{color:#d81b60}
+.social-btns button:disabled{opacity:.5}
+.social-form label{display:block;font-weight:800;font-size:14px;margin-top:14px}
+.social-form input,.social-form select{width:100%;margin-top:6px;border:1.5px solid var(--border);
+  border-radius:14px;padding:12px 14px;font:inherit;font-weight:700;font-size:16px;
+  background:var(--bg);color:var(--text)}
+.social-form input:focus,.social-form select:focus{outline:3px solid var(--accent);outline-offset:1px}
+.chat-list{display:grid;gap:8px;margin-top:12px;max-height:46vh;overflow-y:auto;padding:4px 2px}
+.chat-msg{max-width:82%;border-radius:18px;padding:9px 14px;font-weight:700;line-height:1.55;
+  overflow-wrap:anywhere;white-space:pre-wrap;background:var(--surface2);justify-self:start;
+  border-bottom-left-radius:6px}
+.chat-msg.mine{justify-self:end;color:#fff;border-bottom-left-radius:18px;border-bottom-right-radius:6px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2))}
+.chat-msg .when{display:block;font-size:11px;font-weight:800;opacity:.75;margin-top:3px}
+.chat-send{display:flex;gap:8px;margin-top:12px}
+.chat-send input{flex:1;min-width:0;border:1.5px solid var(--border);border-radius:999px;
+  padding:12px 18px;font:inherit;font-weight:700;font-size:16px;background:var(--bg);color:var(--text)}
+.chat-send input:focus{outline:3px solid var(--accent);outline-offset:1px}
+.chat-send button{flex:none;border:none;border-radius:999px;padding:12px 22px;font-weight:800;color:#fff;
+  background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.chat-send button:disabled{opacity:.5}
+.trade-cards{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px;font-weight:800}
+.trade-arrow{color:var(--accent);font-size:18px}
+.unread-dot{display:inline-flex;min-width:20px;height:20px;padding:0 5px;border-radius:999px;
+  background:#e63b5f;color:#fff;font-size:12px;font-weight:800;align-items:center;justify-content:center}
+/* ---- アカウント（Firebaseログイン） ---- */
+.account-chip{border:none;background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;
+  box-shadow:0 4px 14px rgba(160,40,150,.4);font-size:14px}
+.account-chip.logged-in{background:var(--surface);color:var(--text);border:1.5px solid var(--border);
+  box-shadow:none;max-width:46vw;overflow:hidden;text-overflow:ellipsis}
+.account-panel h2{margin:0}
+.account-status{font-weight:800;margin:8px 0 0;line-height:1.6;overflow-wrap:anywhere}
+.sync-status{font-weight:700;color:var(--dim);font-size:13.5px;margin:4px 0 0;line-height:1.6}
+.auth-tabs{display:flex;gap:8px;margin-top:14px}
+.auth-tabs button{flex:1;border-radius:999px;padding:11px;border:1.5px solid var(--border);
+  background:var(--bg);color:var(--dim);font-weight:800;font-size:15px}
+.auth-tabs button[aria-selected="true"]{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;border-color:transparent}
+.auth-form label{display:block;font-weight:800;font-size:14px;margin-top:14px}
+.auth-form input{width:100%;margin-top:6px;border:1.5px solid var(--border);border-radius:14px;
+  padding:12px 14px;font:inherit;font-weight:700;font-size:16px;background:var(--bg);color:var(--text)}
+.auth-form input:focus{outline:3px solid var(--accent);outline-offset:1px}
+.auth-form input:disabled{opacity:.55}
+.auth-msg{font-weight:800;font-size:14px;margin:12px 2px 0;line-height:1.65}
+.text-btn{border:none;background:none;color:var(--accent2);font-weight:800;font-size:14.5px;
+  padding:10px 4px;text-decoration:underline;text-underline-offset:3px}
+.text-btn:disabled{opacity:.5}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
@@ -490,7 +612,7 @@ main{padding-bottom:calc(104px + max(env(safe-area-inset-bottom,0px), var(--bott
     <ellipse cx="76" cy="128" rx="15" ry="10" fill="rgba(255,255,255,.55)" transform="rotate(-24 76 128)"/>
   </svg>
   <p class="game-title">クレーンゲーム<br>カードパック開封</p>
-  <span class="ver" id="loadingVer">Ver.1.4.8</span>
+  <span class="ver" id="loadingVer">Ver.1.6.0</span>
   <div class="load-bar" role="progressbar" aria-label="ロードの進み具合" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="loadBar"><div id="loadFill"></div></div>
   <p class="load-text" id="loadText">ロード中… 0%</p>
   <p class="load-hint">タップでスキップ</p>
@@ -515,6 +637,7 @@ main{padding-bottom:calc(104px + max(env(safe-area-inset-bottom,0px), var(--bott
     <span class="chip coin-chip" id="coinChip">◎ 100 CC</span>
     <span class="chip streak-chip" id="streakChip" hidden>1日連続</span>
     <span class="spacer"></span>
+    <button type="button" class="chip account-chip" id="accountBtn" aria-label="ログインまたは新規登録する">ログイン／登録</button>
     <span class="chip buy-chip" id="dexChip">コンプ 0/0</span>
   </div>
 
@@ -539,9 +662,60 @@ main{padding-bottom:calc(104px + max(env(safe-area-inset-bottom,0px), var(--bott
       <h1>図鑑</h1>
       <p class="sub" id="dexSub"></p>
     </div>
-    <div class="progress" role="progressbar" aria-label="コンプリート進捗" aria-valuemin="0" aria-valuemax="39" aria-valuenow="0" id="progressBar"><div id="progressFill"></div></div>
+    <div class="progress" role="progressbar" aria-label="コンプリート進捗" aria-valuemin="0" aria-valuemax="42" aria-valuenow="0" id="progressBar"><div id="progressFill"></div></div>
+    <p class="status" id="compSummary" role="status"></p>
+    <section class="panel comp-panel" aria-label="パックごとのコンプ率">
+      <h2>パックごとのコンプ率</h2>
+      <div class="comp-list" id="compList"></div>
+    </section>
+    <section class="panel dex-tools" aria-label="図鑑の検索・並び替え・絞り込み">
+      <label for="dexSearch">カード名・メーカーで検索（持っているカードから）</label>
+      <input type="search" id="dexSearch" placeholder="例：ジェミニ、北日本、NINJA" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <div class="tool-grid">
+        <div>
+          <label for="dexSort">並び替え</label>
+          <select id="dexSort">
+            <option value="no">No.順</option>
+            <option value="starsDesc">星が多い順</option>
+            <option value="starsAsc">星が少ない順</option>
+            <option value="name">名前順</option>
+            <option value="count">所持枚数が多い順</option>
+            <option value="fav">お気に入り優先</option>
+          </select>
+        </div>
+        <div>
+          <label for="dexShow">表示</label>
+          <select id="dexShow">
+            <option value="all">全部</option>
+            <option value="owned">持っている</option>
+            <option value="unowned">未入手</option>
+            <option value="fav">お気に入り</option>
+          </select>
+        </div>
+        <div>
+          <label for="dexRarity">レア度</label>
+          <select id="dexRarity">
+            <option value="all">全部のレア度</option>
+            <option value="C">C（★1）</option>
+            <option value="U">U（★2）</option>
+            <option value="R">R（★3）</option>
+            <option value="SR">SR（★4）</option>
+            <option value="UR">UR（★5・金）</option>
+          </select>
+        </div>
+        <div>
+          <label for="dexMaker">メーカー</label>
+          <select id="dexMaker">
+            <option value="all">全部のメーカー</option>
+          </select>
+        </div>
+      </div>
+      <p class="status">検索・レア度・メーカー・お気に入りは、持っているカードから探すよ。まだ持っていないカードはシルエットだけ見えるよ。カード左上のハートでお気に入りにできるよ。</p>
+    </section>
     <div class="filters" id="dexFilters" role="group" aria-label="パックで絞り込む"></div>
+    <p class="status" id="dexResultCount" role="status"></p>
     <p class="status" id="dexEmpty" style="text-align:center;padding:34px 0" hidden>まだカードがないよ。下の「パック」から開けてみよう！</p>
+    <p class="status" id="dexNoMatch" style="text-align:center;padding:34px 0" hidden>条件に合うカードが見つからなかったよ。検索の言葉や絞り込みを変えてみてね。</p>
     <div class="dex-grid" id="dexGrid"></div>
   </section>
 
@@ -563,7 +737,7 @@ main{padding-bottom:calc(104px + max(env(safe-area-inset-bottom,0px), var(--bott
       </div>
       <div class="stamps" id="stamps"></div>
       <button type="button" class="claim" id="claimBtn">今日のポイントを受け取る　+100CC</button>
-      <p class="small-note" id="dailyNote">集めたカード・CC・連続記録はこのブラウザに保存されるよ。毎日開いて続けよう！</p>
+      <p class="small-note" id="dailyNote">ログインしなくても遊べるよ。ログインすると、集めたカード・CC・連続記録がアカウントに同期されるよ。</p>
     </section>
     <section class="panel" aria-label="ミッション">
       <div class="mission-head">
@@ -620,12 +794,119 @@ main{padding-bottom:calc(104px + max(env(safe-area-inset-bottom,0px), var(--bott
     </section>
   </section>
 
+  <!-- フレンド画面 -->
+  <section id="friendsView" aria-label="フレンド" hidden>
+    <div class="view-head">
+      <h1>フレンド</h1>
+      <p class="sub">フレンドコードでつながって、メッセージとカード交換ができるよ</p>
+    </div>
+    <section class="panel" id="friendsGuest" aria-label="ログイン案内">
+      <h2 style="margin-top:0">ログインすると使えるよ</h2>
+      <p class="status">フレンド・メッセージ・カード交換は、メールでログインした人同士の機能だよ。ログインしなくてもパック開封や図鑑は今まで通り遊べるよ。</p>
+      <button type="button" class="app-btn" id="friendsLoginBtn">ログイン／登録する</button>
+    </section>
+    <div id="friendsMain" hidden>
+      <section class="panel" aria-label="自分のフレンドコード">
+        <h2 style="margin-top:0">自分のフレンドコード</h2>
+        <p class="friend-code" id="myFriendCode">--------</p>
+        <p class="status" style="text-align:center">このコードを友だちに教えると、フレンド申請してもらえるよ。</p>
+        <div class="transfer-actions">
+          <button type="button" class="primary" id="copyFriendCodeBtn">コードをコピー</button>
+          <button type="button" id="refreshSocialBtn">最新に更新</button>
+        </div>
+        <form class="social-form" id="nicknameForm">
+          <label for="nicknameInput">ニックネーム（フレンドに表示される名前）</label>
+          <input type="text" id="nicknameInput" maxlength="16" autocomplete="off" placeholder="ニックネーム">
+          <button type="submit" class="app-btn">ニックネームを保存</button>
+        </form>
+        <p class="auth-msg" id="socialMsg" role="status" hidden></p>
+      </section>
+      <section class="panel" aria-label="フレンドコードで探す">
+        <h2 style="margin-top:0">フレンドコードで探す</h2>
+        <form class="social-form" id="friendSearchForm">
+          <label for="friendCodeInput">相手のフレンドコード</label>
+          <input type="text" id="friendCodeInput" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="例：ABCD-2345">
+          <button type="submit" class="app-btn" id="friendSearchBtn">探す</button>
+        </form>
+        <div id="friendSearchResult"></div>
+      </section>
+      <section class="panel" aria-label="届いたフレンド申請">
+        <h2 style="margin-top:0">届いた申請 <span class="unread-dot" id="requestBadge" hidden>0</span></h2>
+        <div id="incomingRequests"><p class="status">まだ申請は届いていないよ。</p></div>
+      </section>
+      <section class="panel" aria-label="送ったフレンド申請">
+        <h2 style="margin-top:0">送った申請</h2>
+        <div id="outgoingRequests"><p class="status">送った申請はないよ。</p></div>
+      </section>
+      <section class="panel" aria-label="フレンド一覧">
+        <h2 style="margin-top:0">フレンド一覧</h2>
+        <div id="friendList"><p class="status">まだフレンドがいないよ。コードを交換して申請してみよう！</p></div>
+      </section>
+      <section class="panel" id="chatPanel" aria-label="メッセージ" hidden>
+        <h2 style="margin-top:0" id="chatTitle">メッセージ</h2>
+        <div class="chat-list" id="chatList" aria-live="polite"></div>
+        <form class="chat-send" id="chatForm">
+          <input type="text" id="chatInput" maxlength="500" autocomplete="off" placeholder="メッセージを入力">
+          <button type="submit" id="chatSendBtn">送る</button>
+        </form>
+        <div class="social-btns" style="margin-top:12px">
+          <button type="button" class="gold" id="chatTradeBtn">このフレンドとカード交換を提案</button>
+          <button type="button" id="chatCloseBtn">チャットを閉じる</button>
+        </div>
+      </section>
+      <section class="panel" id="tradePanel" aria-label="カード交換">
+        <h2 style="margin-top:0">カード交換</h2>
+        <p class="status">交換に出せるのは、ダブっているカード（2枚以上持っていて、1枚は手元に残る分）だけだよ。持っていないカードは出せないよ。相手に欲しいカードは、未入手のものはNo.だけで選ぶよ（名前はシークレット！）。</p>
+        <form class="social-form" id="tradeForm">
+          <label for="tradeFriendSelect">交換するフレンド</label>
+          <select id="tradeFriendSelect"></select>
+          <label for="tradeOfferSelect">自分が出すカード（ダブり）</label>
+          <select id="tradeOfferSelect"></select>
+          <label for="tradeRequestSelect">相手に欲しいカード</label>
+          <select id="tradeRequestSelect"></select>
+          <button type="submit" class="app-btn gold" id="tradeSubmitBtn">交換を提案する</button>
+        </form>
+        <h2>届いた交換の提案 <span class="unread-dot" id="tradeBadge" hidden>0</span></h2>
+        <div id="incomingTrades"><p class="status">届いた提案はないよ。</p></div>
+        <h2>送った交換の提案・履歴</h2>
+        <div id="outgoingTrades"><p class="status">送った提案はないよ。</p></div>
+      </section>
+      <section class="panel" aria-label="ブロック中">
+        <h2 style="margin-top:0">ブロック中</h2>
+        <p class="status">ブロックした相手とは、フレンド申請・メッセージ・カード交換ができなくなるよ。</p>
+        <div id="blockList"><p class="status">ブロックしている人はいないよ。</p></div>
+      </section>
+    </div>
+  </section>
+
   <!-- メニュー画面 -->
   <section id="menuView" aria-label="メニュー" hidden>
     <div class="view-head">
       <h1>メニュー</h1>
       <p class="sub" id="menuSub"></p>
     </div>
+    <section class="panel account-panel" id="accountPanel" aria-label="アカウント">
+      <h2>アカウント</h2>
+      <p class="status">ログインは任意だよ。ログインしなくてもゲストで今まで通り遊べるよ。ログインすると、コレクション・CC・連続記録・アイテム・ミッション・お気に入りがアカウントに保存されて、別のブラウザや端末でも同じメールでログインすれば引き継げるよ。ログインすると、下の「フレンド」からフレンド申請・メッセージ・カード交換もできるよ。</p>
+      <p class="account-status" id="accountStatus" role="status">ゲストでプレイ中</p>
+      <p class="sync-status" id="syncStatus" role="status">ログインすると自動で同期されるよ。</p>
+      <div id="authForms">
+        <div class="auth-tabs" role="tablist" aria-label="ログインと新規登録の切り替え">
+          <button type="button" role="tab" id="authTabLogin" aria-selected="true">ログイン</button>
+          <button type="button" role="tab" id="authTabRegister" aria-selected="false">新規登録</button>
+        </div>
+        <form class="auth-form" id="authForm">
+          <label for="authEmail">メールアドレス</label>
+          <input type="email" id="authEmail" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="you@example.com" required>
+          <label for="authPassword">パスワード（6文字以上）</label>
+          <input type="password" id="authPassword" autocomplete="current-password" placeholder="パスワード" required minlength="6">
+          <button type="submit" class="app-btn" id="authSubmitBtn">ログインする</button>
+        </form>
+        <button type="button" class="text-btn" id="authResetBtn">パスワードを忘れたら、再設定メールを送る</button>
+      </div>
+      <button type="button" class="app-btn gold" id="authLogoutBtn" hidden>ログアウトする</button>
+      <p class="auth-msg" id="authMsg" role="status" hidden></p>
+    </section>
     <a class="form-link" href="https://forms.gle/X2EnAsFK8ANecXgD9" target="_blank" rel="noopener noreferrer" aria-label="バグ報告・追加してほしい筐体のフォームを開く（新しいタブ）">
       <span>バグ報告・追加してほしい筐体はこちら<small>フォームで教えてね！</small></span>
       <span class="go">フォームを開く ↗</span>
@@ -637,12 +918,29 @@ main{padding-bottom:calc(104px + max(env(safe-area-inset-bottom,0px), var(--bott
       アイテムショップ<small>CCで便利アイテムを買えるよ</small>
     </button>
     <section class="panel" aria-label="アプリ">
-      <div class="ver-row"><span>アプリ</span><span class="ver-pill" id="menuVer">Ver.1.4.8</span></div>
+      <div class="ver-row"><span>アプリ</span><span class="ver-pill" id="menuVer">Ver.1.6.0</span></div>
       <p class="status">ホーム画面に追加すると、アプリみたいにアイコンから開けるよ。ダウンロードしたファイルは、ネットがなくても遊べるオフライン版だよ。</p>
       <button type="button" class="app-btn" id="installBtn">ホーム画面に追加する</button>
       <button type="button" class="app-btn gold" id="downloadBtn">オフライン版をダウンロード</button>
       <p class="status" id="appNote">ダウンロード版の集めたカードは、そのファイルを開いたブラウザに保存されるよ。</p>
       <button type="button" class="menu-action shop" id="soundBtn" aria-pressed="true">音：ON<small>パックを裂く音・カードをめくる音・レア演出の音が鳴るよ。金（UR）ほど壮大で、NINJAとクリスタルキューブとらくチャレキュートは専用SEだよ！</small></button>
+    </section>
+    <section class="panel" aria-label="データ引き継ぎ">
+      <h2 style="margin-top:0">データ引き継ぎ</h2>
+      <p class="status">引き継ぎコードを作ってコピーし、別のブラウザや端末で貼り付けると、集めたカード・Crane Coin（CC）・連続記録・アイテム・ミッション・お気に入りを持っていけるよ。ログインしていれば自動で同期されるけど、このコピー＆貼り付け方式もそのまま使えるよ。</p>
+      <label class="transfer-label" for="transferExport">今のデータの引き継ぎコード</label>
+      <textarea class="transfer-box" id="transferExport" rows="4" readonly placeholder="「コードを作る」を押すと、ここに引き継ぎコードが出るよ"></textarea>
+      <div class="transfer-actions">
+        <button type="button" id="transferMakeBtn">コードを作る／更新する</button>
+        <button type="button" class="primary" id="transferCopyBtn" disabled>コードをコピー</button>
+      </div>
+      <label class="transfer-label" for="transferImport">引き継ぎコードを読み込む</label>
+      <textarea class="transfer-box" id="transferImport" rows="4" placeholder="ここに引き継ぎコードを貼り付けてね" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+      <div class="transfer-actions">
+        <button type="button" class="primary" id="transferImportBtn" style="grid-column:1/-1">読み込む（確認してから上書き）</button>
+      </div>
+      <p class="transfer-msg" id="transferMsg" role="status" hidden></p>
+      <p class="status">読み込むと、今のデータはコードのデータに置き換わるよ（確認画面が出るよ）。コードを知っている人はそのデータを読み込めるので、大切に保管してね。</p>
     </section>
     <section class="panel" aria-label="遊び方">
       <h2 style="margin-top:0">遊び方</h2>
@@ -653,8 +951,12 @@ main{padding-bottom:calc(104px + max(env(safe-area-inset-bottom,0px), var(--bott
         <li><b>毎日</b>ポイントを受け取って、Crane Coin（CC）を貯めよう</li>
         <li><b>ミッション</b>を達成すると、報酬のCCがもらえるよ。進み具合は「毎日」で見られるよ</li>
         <li><b>CCShop</b>でCCの購入画面や紹介コード、<b>アイテム</b>ショップで便利アイテムが見られるよ</li>
+        <li>パックの<b>「提供割合を見る」</b>で、レア度の出る確率が確認できるよ。図鑑では検索・並び替え・お気に入り（ハート）・コンプ率が見られるよ</li>
+        <li>開封結果やカードは<b>シェア画像</b>にして保存・共有できるよ。機種変更のときは<b>メニューの引き継ぎコード</b>を使ってね</li>
+        <li>画面上の<b>「ログイン／登録」</b>からメールでログインすると、コレクションやCCがアカウントに同期されて、別のブラウザでも引き継げるよ（ログインしなくても遊べるよ）</li>
+        <li>ログインしたら<b>フレンド</b>でコードを交換して申請・承認すると、メッセージとダブりカードの交換ができるよ</li>
       </ol>
-      <p class="status">集めたカード・CC・連続記録はこのブラウザに保存されるよ。サイトを離れても消えないから、安心して集めてね。</p>
+      <p class="status">集めたカード・CC・連続記録はこのブラウザに保存されるよ。ログイン中はアカウントにも同期されるよ。サイトを離れても消えないから、安心して集めてね。</p>
     </section>
   </section>
 
@@ -690,6 +992,11 @@ main{padding-bottom:calc(104px + max(env(safe-area-inset-bottom,0px), var(--bott
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5 5.4 4h13.2L20 9.5"/><path d="M4 9.5a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0"/><path d="M5.5 12.5V20h13v-7.5"/><path d="M9.5 20v-4.5h5V20"/></svg>
       アイテム
     </button>
+    <button type="button" role="tab" id="navFriends" aria-selected="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.6-3.2 3-5 6-5s5.4 1.8 6 5"/><circle cx="17.5" cy="9" r="2.6"/><path d="M16.5 15.2c2.4.3 4 1.9 4.5 4.3"/></svg>
+      フレンド
+      <span class="nav-badge" id="friendsBadge" hidden>!</span>
+    </button>
     <button type="button" role="tab" id="navMenu" aria-selected="false">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       メニュー
@@ -704,6 +1011,40 @@ main{padding-bottom:calc(104px + max(env(safe-area-inset-bottom,0px), var(--bott
   </div>
 </div>
 
+
+<div class="modal" id="shareModal" hidden role="dialog" aria-modal="true" aria-label="シェア画像" style="z-index:60">
+  <div class="share-box">
+    <h3 id="shareTitle">シェア画像</h3>
+    <p class="status" id="shareStatus" role="status">画像を作っているよ…</p>
+    <div class="share-preview"><img id="shareImg" alt="シェア画像のプレビュー" hidden></div>
+    <div class="share-actions">
+      <button type="button" class="app-btn gold" id="shareSaveBtn" disabled>画像を保存</button>
+      <button type="button" class="app-btn" id="shareNativeBtn" disabled>共有する</button>
+    </div>
+    <button type="button" class="close-btn" id="shareCloseBtn">閉じる</button>
+  </div>
+</div>
+
+<div class="modal" id="importModal" hidden role="dialog" aria-modal="true" aria-label="データ引き継ぎの上書き確認" style="z-index:60">
+  <div class="checkout-box">
+    <h3>今のデータを上書きする？</h3>
+    <div class="checkout-rows" id="importRows"></div>
+    <p class="pay-alert">読み込むと、今の集めたカード・CC・連続記録などは消えて、引き継ぎコードのデータに置き換わるよ。元には戻せないので、心配なときは先に今の引き継ぎコードをコピーして保存しておいてね。</p>
+    <button type="button" class="app-btn" id="importConfirmBtn">上書きして読み込む</button>
+    <button type="button" class="close-btn" id="importCancelBtn">やめる</button>
+  </div>
+</div>
+
+<div class="modal" id="cloudChoiceModal" hidden role="dialog" aria-modal="true" aria-label="データの引き継ぎ確認" style="z-index:70">
+  <div class="checkout-box">
+    <h3 id="cloudChoiceTitle">データの引き継ぎ</h3>
+    <div class="checkout-rows" id="cloudChoiceRows"></div>
+    <p class="pay-alert" id="cloudChoiceNote"></p>
+    <button type="button" class="app-btn" id="cloudChoicePrimaryBtn"></button>
+    <button type="button" class="app-btn gold" id="cloudChoiceSecondaryBtn"></button>
+    <button type="button" class="close-btn" id="cloudChoiceLaterBtn">今は決めずにログアウトする</button>
+  </div>
+</div>
 
 <div class="modal" id="checkoutModal" hidden role="dialog" aria-modal="true" aria-label="Crane Coin（CC）の購入">
   <div class="checkout-box">
@@ -725,8 +1066,8 @@ main{padding-bottom:calc(104px + max(env(safe-area-inset-bottom,0px), var(--bott
 "use strict";
 /* バージョン。アップデートのたびにこの数字を増やす（例: 1.0.0 → 1.1.0 → 1.2.0）。
    ロード画面・メニュー・ダウンロードファイル名に自動で出る。
-   data:application/javascript;base64,Lyog44Kv44Os44O844Oz44Ky44O844Og44Kr44O844OJ44OR44OD44Kv6ZaL5bCBIOOCquODleODqeOCpOODs+eUqCBTZXJ2aWNlIFdvcmtlcgogICBpbmRleC5odG1sIOOBqOWQjOOBmOWgtOaJgO+8iOODq+ODvOODiO+8ieOBq+e9ruOBj+OBk+OBqOOBp+ODmuODvOOCuOWFqOS9k+OCkuaLheW9k+OBp+OBjeOCi+OAggogICBHaXRIdWIgUGFnZXMg44G45LiK44GS44KL44Go44GN44KC44Or44O844OI44GuIHN3LmpzIOOCkuS4gOe3kuOBq+S4iuOBkuOCi+OBk+OBqOOAggogICDjgqLjg4Pjg5fjg4fjg7zjg4jjgZfjgZ/jgokgQVBQX1ZFUlNJT04g44Go5ZCI44KP44Gb44GmIENBQ0hFIOOBruaVsOWtl+OCguWil+OChOOBmeOAgiAqLwp2YXIgQ0FDSEUgPSAiY3JhbmUtY2FyZC12MS40LjgiOwp2YXIgQ09SRSA9IFsiLi8iLCAiaW5kZXguaHRtbCIsICJhc3NldHMvbWFuaWZlc3Qud2VibWFuaWZlc3QiLAogICJhc3NldHMvaWNvbi0xOTIucG5nIiwgImFzc2V0cy9pY29uLTUxMi5wbmciLCAiYXNzZXRzL2ljb24tbWFza2FibGUtNTEyLnBuZyIsCiAgImFzc2V0cy9hcHBsZS10b3VjaC1pY29uLnBuZyIsICJhc3NldHMvbmluamEtc2UubTRhIiwKICAiYXNzZXRzL2NyeXN0YWwtY3ViZS1zZS5tNGEiLAogICJhc3NldHMvcmFrdWNoYXJlLXNlLm00YSJdOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJpbnN0YWxsIiwgZnVuY3Rpb24gKGUpIHsKICBlLndhaXRVbnRpbCgKICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7CiAgICAgIC8qIDHjgaTmrKDjgZHjgabjgoLjgqTjg7Pjgrnjg4jjg7zjg6voh6rkvZPjga/lpLHmlZfjgZXjgZvjgarjgYQgKi8KICAgICAgcmV0dXJuIFByb21pc2UuYWxsKENPUkUubWFwKGZ1bmN0aW9uICh1KSB7CiAgICAgICAgcmV0dXJuIGMuYWRkKHUpLmNhdGNoKGZ1bmN0aW9uICgpIHt9KTsKICAgICAgfSkpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLnNraXBXYWl0aW5nKCk7IH0pCiAgKTsKfSk7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImFjdGl2YXRlIiwgZnVuY3Rpb24gKGUpIHsKICBlLndhaXRVbnRpbCgKICAgIGNhY2hlcy5rZXlzKCkudGhlbihmdW5jdGlvbiAoa2V5cykgewogICAgICByZXR1cm4gUHJvbWlzZS5hbGwoa2V5cy5tYXAoZnVuY3Rpb24gKGspIHsKICAgICAgICByZXR1cm4gayA9PT0gQ0FDSEUgPyBudWxsIDogY2FjaGVzLmRlbGV0ZShrKTsKICAgICAgfSkpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLmNsaWVudHMuY2xhaW0oKTsgfSkKICApOwp9KTsKCi8qIOODmuODvOOCuOacrOS9k++8iEhUTUzvvInjga/jg43jg4Pjg4jlhKrlhYjvvJrjgqLjg4Pjg5fjg4fjg7zjg4jjgYzjgZnjgZDlj43mmKDjgZXjgozjgIEKICAg5Y+k44GE54mI77yI44OR44OD44Kv44GM44Kk44Op44K544OI6KGo56S644Gq44Gp77yJ44GM44Kt44Oj44OD44K344Ol44GL44KJ5Ye644Gm44GT44Gq44GE44CCCiAgIOODjeODg+ODiOOBjOOBquOBhOOBqOOBjeOBoOOBkeOCreODo+ODg+OCt+ODpeOBruODmuODvOOCuOOBp+mBiuOBueOCi+OAggogICDlhpnnnJ/jgarjganjga7jg5XjgqHjgqTjg6vjga/jgq3jg6Pjg4Pjgrfjg6XlhKrlhYjjgafpgJ/jgY/ooajnpLrjgZfjgIHoo4/jgafmnIDmlrDjgavmm7TmlrDjgZnjgovjgIIgKi8Kc2VsZi5hZGRFdmVudExpc3RlbmVyKCJmZXRjaCIsIGZ1bmN0aW9uIChlKSB7CiAgaWYgKGUucmVxdWVzdC5tZXRob2QgIT09ICJHRVQiKSByZXR1cm47CiAgdmFyIHVybCA9IG5ldyBVUkwoZS5yZXF1ZXN0LnVybCk7CiAgaWYgKHVybC5vcmlnaW4gIT09IHNlbGYubG9jYXRpb24ub3JpZ2luKSByZXR1cm47CiAgdmFyIGlzUGFnZSA9IGUucmVxdWVzdC5tb2RlID09PSAibmF2aWdhdGUiIHx8CiAgICAvXC5odG1sJC8udGVzdCh1cmwucGF0aG5hbWUpIHx8IC9cLyQvLnRlc3QodXJsLnBhdGhuYW1lKTsKICBpZiAoaXNQYWdlKSB7CiAgICBlLnJlc3BvbmRXaXRoKAogICAgICBmZXRjaChlLnJlcXVlc3QpLnRoZW4oZnVuY3Rpb24gKHJlcykgewogICAgICAgIGlmIChyZXMgJiYgcmVzLm9rKSB7CiAgICAgICAgICB2YXIgY29weSA9IHJlcy5jbG9uZSgpOwogICAgICAgICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGMpIHsgYy5wdXQoZS5yZXF1ZXN0LCBjb3B5KTsgfSk7CiAgICAgICAgfQogICAgICAgIHJldHVybiByZXM7CiAgICAgIH0pLmNhdGNoKGZ1bmN0aW9uICgpIHsKICAgICAgICByZXR1cm4gY2FjaGVzLm1hdGNoKGUucmVxdWVzdCwgeyBpZ25vcmVTZWFyY2g6IHRydWUgfSkKICAgICAgICAgIC50aGVuKGZ1bmN0aW9uIChoaXQpIHsgcmV0dXJuIGhpdCB8fCBjYWNoZXMubWF0Y2goImluZGV4Lmh0bWwiKTsgfSk7CiAgICAgIH0pCiAgICApOwogICAgcmV0dXJuOwogIH0KICBlLnJlc3BvbmRXaXRoKAogICAgY2FjaGVzLm1hdGNoKGUucmVxdWVzdCwgeyBpZ25vcmVTZWFyY2g6IHRydWUgfSkudGhlbihmdW5jdGlvbiAoaGl0KSB7CiAgICAgIHZhciBuZXR3b3JrID0gZmV0Y2goZS5yZXF1ZXN0KS50aGVuKGZ1bmN0aW9uIChyZXMpIHsKICAgICAgICBpZiAocmVzICYmIHJlcy5vaykgewogICAgICAgICAgdmFyIGNvcHkgPSByZXMuY2xvbmUoKTsKICAgICAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7IGMucHV0KGUucmVxdWVzdCwgY29weSk7IH0pOwogICAgICAgIH0KICAgICAgICByZXR1cm4gcmVzOwogICAgICB9KS5jYXRjaChmdW5jdGlvbiAoKSB7IHJldHVybiBoaXQ7IH0pOwogICAgICByZXR1cm4gaGl0IHx8IG5ldHdvcms7CiAgICB9KQogICk7Cn0pOwo= とルートの sw.js の CACHE の数字も合わせて増やすこと。 */
-var APP_VERSION = "1.4.8";
+   data:application/javascript;base64,Lyog44Kv44Os44O844Oz44Ky44O844Og44Kr44O844OJ44OR44OD44Kv6ZaL5bCBIOOCquODleODqeOCpOODs+eUqCBTZXJ2aWNlIFdvcmtlcgogICBpbmRleC5odG1sIOOBqOWQjOOBmOWgtOaJgO+8iOODq+ODvOODiO+8ieOBq+e9ruOBj+OBk+OBqOOBp+ODmuODvOOCuOWFqOS9k+OCkuaLheW9k+OBp+OBjeOCi+OAggogICBHaXRIdWIgUGFnZXMg44G45LiK44GS44KL44Go44GN44KC44Or44O844OI44GuIHN3LmpzIOOCkuS4gOe3kuOBq+S4iuOBkuOCi+OBk+OBqOOAggogICDjgqLjg4Pjg5fjg4fjg7zjg4jjgZfjgZ/jgokgQVBQX1ZFUlNJT04g44Go5ZCI44KP44Gb44GmIENBQ0hFIOOBruaVsOWtl+OCguWil+OChOOBmeOAgiAqLwp2YXIgQ0FDSEUgPSAiY3JhbmUtY2FyZC12MS42LjAiOwp2YXIgQ09SRSA9IFsiLi8iLCAiaW5kZXguaHRtbCIsICJhc3NldHMvbWFuaWZlc3Qud2VibWFuaWZlc3QiLAogICJhc3NldHMvaWNvbi0xOTIucG5nIiwgImFzc2V0cy9pY29uLTUxMi5wbmciLCAiYXNzZXRzL2ljb24tbWFza2FibGUtNTEyLnBuZyIsCiAgImFzc2V0cy9hcHBsZS10b3VjaC1pY29uLnBuZyIsICJhc3NldHMvbmluamEtc2UubTRhIiwKICAiYXNzZXRzL2NyeXN0YWwtY3ViZS1zZS5tNGEiLAogICJhc3NldHMvcmFrdWNoYXJlLXNlLm00YSJdOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJpbnN0YWxsIiwgZnVuY3Rpb24gKGUpIHsKICBlLndhaXRVbnRpbCgKICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7CiAgICAgIC8qIDHjgaTmrKDjgZHjgabjgoLjgqTjg7Pjgrnjg4jjg7zjg6voh6rkvZPjga/lpLHmlZfjgZXjgZvjgarjgYQgKi8KICAgICAgcmV0dXJuIFByb21pc2UuYWxsKENPUkUubWFwKGZ1bmN0aW9uICh1KSB7CiAgICAgICAgcmV0dXJuIGMuYWRkKHUpLmNhdGNoKGZ1bmN0aW9uICgpIHt9KTsKICAgICAgfSkpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLnNraXBXYWl0aW5nKCk7IH0pCiAgKTsKfSk7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImFjdGl2YXRlIiwgZnVuY3Rpb24gKGUpIHsKICBlLndhaXRVbnRpbCgKICAgIGNhY2hlcy5rZXlzKCkudGhlbihmdW5jdGlvbiAoa2V5cykgewogICAgICByZXR1cm4gUHJvbWlzZS5hbGwoa2V5cy5tYXAoZnVuY3Rpb24gKGspIHsKICAgICAgICByZXR1cm4gayA9PT0gQ0FDSEUgPyBudWxsIDogY2FjaGVzLmRlbGV0ZShrKTsKICAgICAgfSkpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLmNsaWVudHMuY2xhaW0oKTsgfSkKICApOwp9KTsKCi8qIOODmuODvOOCuOacrOS9k++8iEhUTUzvvInjga/jg43jg4Pjg4jlhKrlhYjvvJrjgqLjg4Pjg5fjg4fjg7zjg4jjgYzjgZnjgZDlj43mmKDjgZXjgozjgIEKICAg5Y+k44GE54mI77yI44OR44OD44Kv44GM44Kk44Op44K544OI6KGo56S644Gq44Gp77yJ44GM44Kt44Oj44OD44K344Ol44GL44KJ5Ye644Gm44GT44Gq44GE44CCCiAgIOODjeODg+ODiOOBjOOBquOBhOOBqOOBjeOBoOOBkeOCreODo+ODg+OCt+ODpeOBruODmuODvOOCuOOBp+mBiuOBueOCi+OAggogICDlhpnnnJ/jgarjganjga7jg5XjgqHjgqTjg6vjga/jgq3jg6Pjg4Pjgrfjg6XlhKrlhYjjgafpgJ/jgY/ooajnpLrjgZfjgIHoo4/jgafmnIDmlrDjgavmm7TmlrDjgZnjgovjgIIgKi8Kc2VsZi5hZGRFdmVudExpc3RlbmVyKCJmZXRjaCIsIGZ1bmN0aW9uIChlKSB7CiAgaWYgKGUucmVxdWVzdC5tZXRob2QgIT09ICJHRVQiKSByZXR1cm47CiAgdmFyIHVybCA9IG5ldyBVUkwoZS5yZXF1ZXN0LnVybCk7CiAgaWYgKHVybC5vcmlnaW4gIT09IHNlbGYubG9jYXRpb24ub3JpZ2luKSByZXR1cm47CiAgdmFyIGlzUGFnZSA9IGUucmVxdWVzdC5tb2RlID09PSAibmF2aWdhdGUiIHx8CiAgICAvXC5odG1sJC8udGVzdCh1cmwucGF0aG5hbWUpIHx8IC9cLyQvLnRlc3QodXJsLnBhdGhuYW1lKTsKICBpZiAoaXNQYWdlKSB7CiAgICBlLnJlc3BvbmRXaXRoKAogICAgICBmZXRjaChlLnJlcXVlc3QpLnRoZW4oZnVuY3Rpb24gKHJlcykgewogICAgICAgIGlmIChyZXMgJiYgcmVzLm9rKSB7CiAgICAgICAgICB2YXIgY29weSA9IHJlcy5jbG9uZSgpOwogICAgICAgICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGMpIHsgYy5wdXQoZS5yZXF1ZXN0LCBjb3B5KTsgfSk7CiAgICAgICAgfQogICAgICAgIHJldHVybiByZXM7CiAgICAgIH0pLmNhdGNoKGZ1bmN0aW9uICgpIHsKICAgICAgICByZXR1cm4gY2FjaGVzLm1hdGNoKGUucmVxdWVzdCwgeyBpZ25vcmVTZWFyY2g6IHRydWUgfSkKICAgICAgICAgIC50aGVuKGZ1bmN0aW9uIChoaXQpIHsgcmV0dXJuIGhpdCB8fCBjYWNoZXMubWF0Y2goImluZGV4Lmh0bWwiKTsgfSk7CiAgICAgIH0pCiAgICApOwogICAgcmV0dXJuOwogIH0KICBlLnJlc3BvbmRXaXRoKAogICAgY2FjaGVzLm1hdGNoKGUucmVxdWVzdCwgeyBpZ25vcmVTZWFyY2g6IHRydWUgfSkudGhlbihmdW5jdGlvbiAoaGl0KSB7CiAgICAgIHZhciBuZXR3b3JrID0gZmV0Y2goZS5yZXF1ZXN0KS50aGVuKGZ1bmN0aW9uIChyZXMpIHsKICAgICAgICBpZiAocmVzICYmIHJlcy5vaykgewogICAgICAgICAgdmFyIGNvcHkgPSByZXMuY2xvbmUoKTsKICAgICAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7IGMucHV0KGUucmVxdWVzdCwgY29weSk7IH0pOwogICAgICAgIH0KICAgICAgICByZXR1cm4gcmVzOwogICAgICB9KS5jYXRjaChmdW5jdGlvbiAoKSB7IHJldHVybiBoaXQ7IH0pOwogICAgICByZXR1cm4gaGl0IHx8IG5ldHdvcms7CiAgICB9KQogICk7Cn0pOwo= とルートの sw.js の CACHE の数字も合わせて増やすこと。 */
+var APP_VERSION = "1.6.0";
 var PACKS = [
   {id:"three", name:"3本爪パック", short:"3本爪", desc:"確率機の王道。デカクレαやジェミニ、みにっちゃシリーズ、minicle、Gキャッチャーミニライト、CLAW-mini、ALPHA、ミニショップなど、3本爪の筐体が全部ここに入ってるよ。", accent:"#ff4fa3", accent2:"#22b8f0", claw:"3本爪", cover:"jp3-41"},
   {id:"two", name:"2本爪パック", short:"2本爪", desc:"実力機の世界。UFOキャッチャー7やカプリチオセサミ2、School Kidsなど。", accent:"#3ddc84", accent2:"#22b8f0", claw:"2本爪", cover:"two-03"},
@@ -856,59 +1197,104 @@ var MISSIONS=[
 
 var state={coins:100,packsOpened:0,owned:{},claimedToday:false,streak:0,lastClaimDate:null,
   items:{rareBoost:0,urBoost:0,packDiscount:0,dailyDouble:0},referralClaimed:false,soundOn:true,
-  missionsClaimed:{},maxStreak:0};
+  missionsClaimed:{},maxStreak:0,favorites:{}};
 /* 集めたカード・開けたパック数・連続記録・CCをブラウザに保存する */
 var SAVE_KEY="crane-game-card-save-v1";
 function dateKey(offset){
   var d=new Date(); d.setDate(d.getDate()+(offset||0));
   return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 }
-function saveProgress(){
-  try{localStorage.setItem(SAVE_KEY,JSON.stringify({
+function currentSaveData(){
+  return {
     coins:state.coins,streak:state.streak,lastClaimDate:state.lastClaimDate,
     packsOpened:state.packsOpened,owned:state.owned,items:state.items,
     referralClaimed:state.referralClaimed,soundOn:state.soundOn,
-    missionsClaimed:state.missionsClaimed,maxStreak:state.maxStreak
-  }));}catch(e){}
+    missionsClaimed:state.missionsClaimed,maxStreak:state.maxStreak,
+    favorites:state.favorites
+  };
+}
+function saveProgress(){
+  try{localStorage.setItem(SAVE_KEY,JSON.stringify(currentSaveData()));}catch(e){}
+  /* ログイン中はFirestoreにも同期する（未ログイン・オフラインでも
+     ローカル保存だけで今まで通り遊べる） */
+  queueCloudSave();
+}
+function remapCardId(id){
+  /* 重複をまとめたカードは残した方へ合算する */
+  return id==="jp3-53"?"jp3-32":id==="jp3-48"?"jp3-09":id==="jp3-52"?"jp3-33":id==="jp3-51"?"jp3-49":id;
+}
+function clampInt(v,min,max,fallback){
+  return isFinite(v)?Math.max(min,Math.min(max,Math.floor(v))):fallback;
+}
+/* 保存データ／引き継ぎコードの中身を検証して、安全な形に整える。
+   知らないカード・アイテム・ミッションは捨て、数値は範囲内に収める */
+function sanitizeSaveData(saved){
+  var clean={coins:100,streak:0,lastClaimDate:null,packsOpened:0,owned:{},
+    items:{rareBoost:0,urBoost:0,packDiscount:0,dailyDouble:0},
+    referralClaimed:false,soundOn:true,missionsClaimed:{},maxStreak:0,favorites:{}};
+  if(!saved||typeof saved!=="object")return clean;
+  clean.coins=clampInt(saved.coins,0,99999999,100);
+  clean.streak=clampInt(saved.streak,0,DAILY_REWARDS.length,0);
+  clean.packsOpened=clampInt(saved.packsOpened,0,9999999,0);
+  clean.maxStreak=clampInt(saved.maxStreak,0,99999,0);
+  if(saved.owned&&typeof saved.owned==="object"){
+    Object.keys(saved.owned).forEach(function(id){
+      var target=remapCardId(id), count=saved.owned[id];
+      if(BY_ID[target]&&isFinite(count)&&count>0)
+        clean.owned[target]=Math.min(999999,(clean.owned[target]||0)+Math.floor(count));
+    });
+  }
+  if(saved.favorites&&typeof saved.favorites==="object"){
+    Object.keys(saved.favorites).forEach(function(id){
+      var target=remapCardId(id);
+      if(BY_ID[target]&&saved.favorites[id])clean.favorites[target]=true;
+    });
+  }
+  if(saved.items&&typeof saved.items==="object"){
+    ITEMS.forEach(function(item){
+      clean.items[item.id]=clampInt(saved.items[item.id],0,99999,0);
+    });
+  }
+  clean.referralClaimed=saved.referralClaimed===true;
+  if(typeof saved.soundOn==="boolean")clean.soundOn=saved.soundOn;
+  if(saved.missionsClaimed&&typeof saved.missionsClaimed==="object"){
+    MISSIONS.forEach(function(m){
+      if(saved.missionsClaimed[m.id]===true)clean.missionsClaimed[m.id]=true;
+    });
+  }
+  clean.lastClaimDate=(typeof saved.lastClaimDate==="string"
+    &&/^\d{4}-\d{2}-\d{2}$/.test(saved.lastClaimDate))?saved.lastClaimDate:null;
+  return clean;
+}
+/* 整えたデータを今の状態へ反映する。連続記録の扱いは通常の読み込みと同じ
+   （今日受け取り済み／昨日受け取った場合は続き、それより前ならリセット） */
+function applySaveData(clean){
+  state.coins=clean.coins;
+  state.streak=clean.streak;
+  state.packsOpened=clean.packsOpened;
+  state.owned=clean.owned;
+  state.items=clean.items;
+  state.referralClaimed=clean.referralClaimed;
+  state.soundOn=clean.soundOn;
+  state.missionsClaimed=clean.missionsClaimed;
+  state.maxStreak=clean.maxStreak;
+  state.favorites=clean.favorites;
+  state.lastClaimDate=clean.lastClaimDate;
+  if(state.lastClaimDate===dateKey(0)){
+    state.claimedToday=true;
+  }else if(state.lastClaimDate===dateKey(-1)){
+    state.claimedToday=false;
+  }else{
+    state.streak=0; state.claimedToday=false; state.lastClaimDate=null;
+  }
+  if(state.maxStreak<state.streak)state.maxStreak=state.streak;
 }
 function loadProgress(){
   try{
     var raw=localStorage.getItem(SAVE_KEY); if(!raw)return;
     var saved=JSON.parse(raw); if(!saved||typeof saved!=="object")return;
-    if(isFinite(saved.coins))state.coins=Math.max(0,Math.floor(saved.coins));
-    if(isFinite(saved.streak))state.streak=Math.max(0,Math.min(DAILY_REWARDS.length,Math.floor(saved.streak)));
-    if(isFinite(saved.packsOpened))state.packsOpened=Math.max(0,Math.floor(saved.packsOpened));
-    if(saved.owned&&typeof saved.owned==="object"){
-      Object.keys(saved.owned).forEach(function(id){
-        var count=saved.owned[id];
-        var target=id==="jp3-53"?"jp3-32":id==="jp3-48"?"jp3-09":id==="jp3-52"?"jp3-33":id==="jp3-51"?"jp3-49":id; /* 重複をまとめたカードは残した方へ合算 */
-        if(BY_ID[target]&&isFinite(count)&&count>0)state.owned[target]=(state.owned[target]||0)+Math.floor(count);
-      });
-    }
-    if(saved.items&&typeof saved.items==="object"){
-      ITEMS.forEach(function(item){
-        var n=saved.items[item.id];
-        if(isFinite(n)&&n>0)state.items[item.id]=Math.floor(n);
-      });
-    }
-    state.referralClaimed=saved.referralClaimed===true;
-    if(typeof saved.soundOn==="boolean")state.soundOn=saved.soundOn;
-    if(saved.missionsClaimed&&typeof saved.missionsClaimed==="object"){
-      MISSIONS.forEach(function(m){
-        if(saved.missionsClaimed[m.id]===true)state.missionsClaimed[m.id]=true;
-      });
-    }
-    if(isFinite(saved.maxStreak))state.maxStreak=Math.max(0,Math.floor(saved.maxStreak));
-    state.lastClaimDate=typeof saved.lastClaimDate==="string"?saved.lastClaimDate:null;
-    if(state.lastClaimDate===dateKey(0)){
-      state.claimedToday=true;
-    }else if(state.lastClaimDate===dateKey(-1)){
-      state.claimedToday=false;
-    }else{
-      state.streak=0; state.claimedToday=false; state.lastClaimDate=null;
-      saveProgress();
-    }
-    if(state.maxStreak<state.streak)state.maxStreak=state.streak;
+    applySaveData(sanitizeSaveData(saved));
+    saveProgress();
   }catch(e){}
 }
 loadProgress();
@@ -922,6 +1308,22 @@ function coverCard(pack){
   return BY_ID[pack.cover]||CARDS.filter(function(c){return c.pack===pack.id})[0]||null;
 }
 function ownedKinds(){return Object.keys(state.owned).length}
+function favoriteKinds(){return Object.keys(state.favorites||{}).length}
+function completionPct(owned,total){return total?Math.round(owned/total*100):0}
+function packCompletion(packId){
+  var inPack=CARDS.filter(function(c){return c.pack===packId});
+  var owned=inPack.filter(function(c){return state.owned[c.id]}).length;
+  return {owned:owned,total:inPack.length,pct:completionPct(owned,inPack.length)};
+}
+function isFavorite(id){return !!(state.favorites&&state.favorites[id])}
+function toggleFavorite(id){
+  if(!BY_ID[id])return false;
+  if(state.favorites[id])delete state.favorites[id];
+  else state.favorites[id]=true;
+  saveProgress();
+  return isFavorite(id);
+}
+var HEART_SVG='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5.1 5 7.8 5c1.7 0 3.3.9 4.2 2.3C12.9 5.9 14.5 5 16.2 5 18.9 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8z"/></svg>';
 /* パック割引券を持っていると、パックが半額になる */
 function effectivePackCost(size){
   var cost=PACK_COST[size];
@@ -1630,6 +2032,23 @@ function playCardSound(card,delay){
   else playRaritySound(card?card.rarity:"C",delay);
 }
 
+/* 全体とパックごとのコンプ率（図鑑） */
+function renderCompletion(){
+  var summary=$("compSummary"), list=$("compList");
+  if(!summary||!list)return;
+  summary.textContent="全体コンプ率 "+completionPct(ownedKinds(),CARDS.length)+"%（"+ownedKinds()+" / 全"+CARDS.length+"種）"
+    +"　お気に入り "+favoriteKinds()+"種";
+  list.innerHTML=PACKS.map(function(pack){
+    var comp=packCompletion(pack.id);
+    return '<div class="comp-row"><div class="comp-head">'
+      +'<span class="comp-dot" style="background:'+pack.accent+'" aria-hidden="true"></span>'
+      +'<span>'+esc(pack.name)+'</span>'
+      +'<span class="comp-num">'+comp.owned+' / '+comp.total+'種</span>'
+      +'<span class="comp-pct">'+comp.pct+'%</span></div>'
+      +'<div class="comp-bar" role="progressbar" aria-label="'+esc(pack.name)+'のコンプ率" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+comp.pct+'">'
+      +'<div style="width:'+comp.pct+'%;background:linear-gradient(90deg,'+pack.accent+','+pack.accent2+')"></div></div></div>';
+  }).join("");
+}
 function renderHead(){
   $("headSub").textContent="全"+CARDS.length+"種・"+PACKS.length+"パック。コンプ "+ownedKinds()+"/"+CARDS.length+"　開けたパック "+state.packsOpened+"個";
   $("coinChip").textContent="◎ "+state.coins.toLocaleString()+" CC";
@@ -1638,7 +2057,8 @@ function renderHead(){
   $("streakNum").textContent=state.streak;
   var bar=$("progressBar"); bar.setAttribute("aria-valuemax",CARDS.length); bar.setAttribute("aria-valuenow",ownedKinds());
   $("progressFill").style.width=(ownedKinds()/CARDS.length*100)+"%";
-  $("dexChip").textContent="コンプ "+ownedKinds()+"/"+CARDS.length;
+  $("dexChip").textContent="コンプ "+ownedKinds()+"/"+CARDS.length+"・"+completionPct(ownedKinds(),CARDS.length)+"%";
+  renderCompletion();
   $("dexSub").textContent="集めたカード "+ownedKinds()+" / 全"+CARDS.length+"種・"+PACKS.length+"パック。まだ持っていないカードはシルエットだけ見えるよ";
   $("menuSub").textContent="Crane Coin（CC） "+state.coins.toLocaleString()+" CC・開けたパック "+state.packsOpened+"個";
   $("dailyBadge").hidden=state.claimedToday&&missionReadyList().length===0;
@@ -1666,10 +2086,14 @@ function renderHead(){
   btn.textContent=state.claimedToday
     ?"今日は受け取り済み（"+state.streak+"日連続）・明日は +"+nextReward+" CC"
     :"今日のポイントを受け取る　+"+(doubleNext?todayReward*2:todayReward)+" CC"+(doubleNext?"（2倍チケット適用）":"");
+  var saveWhere=(typeof currentUser!=="undefined"&&currentUser)
+    ?"集めたカード・CC・連続記録はアカウントに同期されているよ。"
+    :"集めたカード・CC・連続記録はこのブラウザに保存されるよ。ログインするとアカウントにも同期できるよ。";
   $("dailyNote").textContent=state.claimedToday
-    ?"明日も開くと"+(state.streak>=DAILY_REWARDS.length?"":(state.streak+1)+"日連続で ")+"+"+nextReward+" CC。集めたカード・CC・連続記録はこのブラウザに保存されているよ。"
-    :"毎日開いて受け取ると、100→150→200→250→300→400→700 CCと増えていくよ。集めたカード・CC・連続記録はこのブラウザに保存されるよ。";
+    ?"明日も開くと"+(state.streak>=DAILY_REWARDS.length?"":(state.streak+1)+"日連続で ")+"+"+nextReward+" CC。"+saveWhere
+    :"毎日開いて受け取ると、100→150→200→250→300→400→700 CCと増えていくよ。"+saveWhere;
   renderMissions();
+  updateAccountUI();
 }
 function notice(msg){
   var n=$("notice"); n.hidden=!msg; n.textContent=msg||"";
@@ -1683,6 +2107,7 @@ function showView(v){
   $("dailyView").hidden=v!=="daily";
   $("ccshopView").hidden=v!=="ccshop";
   $("itemshopView").hidden=v!=="itemshop";
+  $("friendsView").hidden=v!=="friends";
   $("menuView").hidden=v!=="menu";
   $("openingView").hidden=v!=="opening";
   $("navPacks").setAttribute("aria-selected",v==="packs"||v==="opening"?"true":"false");
@@ -1690,11 +2115,15 @@ function showView(v){
   $("navDaily").setAttribute("aria-selected",v==="daily"?"true":"false");
   $("navCcShop").setAttribute("aria-selected",v==="ccshop"?"true":"false");
   $("navItemShop").setAttribute("aria-selected",v==="itemshop"?"true":"false");
+  $("navFriends").setAttribute("aria-selected",v==="friends"?"true":"false");
   $("navMenu").setAttribute("aria-selected",v==="menu"?"true":"false");
   if(v==="packs")renderPacks();
   if(v==="dex")renderDex();
   if(v==="daily"||v==="menu")renderHead();
   if(v==="ccshop"||v==="itemshop")renderShops();
+  if(v==="friends")renderSocial();
+  if(v==="menu")refreshTransferCode();
+  if(v!=="opening")applyPendingRemote();
   window.scrollTo({top:0,behavior:v==="opening"?"auto":"smooth"});
 }
 function renderSizes(){
@@ -1709,23 +2138,66 @@ function renderSizes(){
     g.appendChild(b);
   });
 }
+var expandedRates={};
+/* 提供割合パネル。割合は実際の抽選（drawWeights）から計算する。
+   通常枠と、10枚ごとのレア確定枠（10枚目・20枚目…）を分けて表示する */
+function ratesPanelHtml(pack){
+  var inPack=CARDS.filter(function(c){return c.pack===pack.id});
+  var normal=rarityRates(pack.id,false,{});
+  var guarantee=rarityRates(pack.id,true,{});
+  var rows=RARITY_ORDER.map(function(r){
+    var count=inPack.filter(function(c){return c.rarity===r}).length;
+    var stars=""; for(var i=0;i<RARITY[r].stars;i++)stars+="★";
+    return '<tr><td><span class="rate-rarity" style="background:'+RARITY[r].color+'">'+r+'</span>'
+      +'<span class="rate-stars" aria-hidden="true">'+stars+'</span></td>'
+      +'<td>'+(count?count+"種":"—")+'</td>'
+      +'<td>'+(count?fmtPct(normal[r]):"—")+'</td>'
+      +'<td>'+(count?fmtPct(guarantee[r]):"—")+'</td></tr>';
+  }).join("");
+  var guaranteeCount=packSize/10, normalCount=packSize-guaranteeCount;
+  return '<div class="rate-panel" id="rates-'+pack.id+'">'
+    +'<h4>'+esc(pack.name)+'の提供割合</h4>'
+    +'<table class="rate-table"><thead><tr><th scope="col">レア度</th><th scope="col">種数</th>'
+    +'<th scope="col">通常枠</th><th scope="col">レア確定枠</th></tr></thead>'
+    +'<tbody>'+rows+'</tbody></table>'
+    +'<p class="rate-note">'+packSize+'枚パックは、通常枠'+normalCount+'枚＋レア確定枠'+guaranteeCount
+    +'枚（10枚目・20枚目…の10枚ごと）だよ。同じレア度の中では、どのカードも同じ確率で出るよ。'
+    +'ダブりも出るよ。割合は四捨五入しているので、合計がちょうど100%にならないことがあるよ。</p>'
+    +'<p class="rate-note">アイテム使用時：レアブーストの確定枠は '+rateLine(pack.id,true,{rare:true})
+    +'。URブーストは通常枠 '+rateLine(pack.id,false,{ur:true})
+    +'／確定枠 '+rateLine(pack.id,true,{ur:true})
+    +'。両方使うと確定枠は '+rateLine(pack.id,true,{rare:true,ur:true})+' になるよ。</p>'
+    +'</div>';
+}
 function renderPackGrid(){
   var grid=$("packGrid"); grid.innerHTML="";
   var cost=effectivePackCost(packSize);
   PACKS.forEach(function(pack){
     var inPack=CARDS.filter(function(c){return c.pack===pack.id});
-    var owned=inPack.filter(function(c){return state.owned[c.id]}).length;
+    var comp=packCompletion(pack.id);
     var wrap=document.createElement("div");
     var can=state.coins>=cost&&inPack.length>0;
+    var ratesOpen=!!expandedRates[pack.id];
     wrap.innerHTML='<div class="pack-art" style="--pack-a:'+pack.accent+';--pack-b:'+pack.accent2+';background:linear-gradient(155deg,'+pack.accent+' 0%,'+pack.accent2+' 78%,'+pack.accent+' 132%)">'
       +cabinetArt(coverCard(pack),true,true)
       +'<div class="body"><h3>'+esc(pack.name)+'</h3><p>'+esc(pack.desc)+'</p>'
-      +'<span class="pack-meta">全'+inPack.length+'種　コンプ '+owned+'/'+inPack.length+'</span></div></div>'
+      +'<span class="pack-meta">全'+inPack.length+'種　コンプ '+comp.owned+'/'+comp.total+'（'+comp.pct+'%）</span></div></div>'
       +'<button type="button" class="open-btn" style="background:linear-gradient(90deg,'+pack.accent+','+pack.accent2+')" '+(can?"":"disabled")
       +' aria-label="'+esc(pack.name)+' '+packSize+'枚パックを開ける（'+cost+' CC）">'
       +(!inPack.length?"準備中":can?packSize+"枚パックを開ける（"+cost.toLocaleString()+" CC"+(cost<PACK_COST[packSize]?"・割引券で半額":"")+"）":"CC不足（あと"+(cost-state.coins).toLocaleString()+" CC）")
-      +'</button>';
+      +'</button>'
+      +'<button type="button" class="rate-btn" data-rate-pack="'+pack.id+'" aria-expanded="'+(ratesOpen?"true":"false")+'"'
+      +(ratesOpen?' aria-controls="rates-'+pack.id+'"':"")
+      +' aria-label="'+esc(pack.name)+'のレアリティ提供割合を'+(ratesOpen?"閉じる":"見る")+'">'
+      +(ratesOpen?"提供割合を閉じる":"提供割合を見る")+'</button>'
+      +(ratesOpen?ratesPanelHtml(pack):"");
     wrap.querySelector(".open-btn").addEventListener("click",function(){openPack(pack.id,packSize)});
+    wrap.querySelector(".rate-btn").addEventListener("click",function(){
+      expandedRates[pack.id]=!expandedRates[pack.id];
+      renderPackGrid();
+      var btn=grid.querySelector('[data-rate-pack="'+pack.id+'"]');
+      if(btn)btn.focus({preventScroll:true});
+    });
     grid.appendChild(wrap);
   });
 }
@@ -1740,7 +2212,11 @@ function renderPacks(){
   $("packNote").textContent=note;
 }
 
-function drawCard(packId,guarantee,boosts){
+var RARITY_ORDER=["C","U","R","SR","UR"];
+/* 抽選の重みはここで一元管理する。提供割合の表示もこの関数から計算するので、
+   表示と実際の抽選がずれることはない。
+   パックに入っていないレア度は除いて、残りの重みで割合を出し直す */
+function drawWeights(packId,guarantee,boosts){
   var pool=CARDS.filter(function(c){return c.pack===packId});
   boosts=boosts||{};
   var weights;
@@ -1754,7 +2230,7 @@ function drawCard(packId,guarantee,boosts){
   }else{
     weights=WEIGHTS;
   }
-  var present=["C","U","R","SR","UR"].filter(function(r){
+  var present=RARITY_ORDER.filter(function(r){
     return weights[r]>0&&pool.some(function(c){return c.rarity===r});
   });
   if(!present.length){
@@ -1764,6 +2240,30 @@ function drawCard(packId,guarantee,boosts){
     })[0];
     present=[topTier]; weights={}; weights[topTier]=1;
   }
+  return {weights:weights,present:present,pool:pool};
+}
+/* レア度ごとの提供割合（％）。入っていない／出ないレア度は0 */
+function rarityRates(packId,guarantee,boosts){
+  var d=drawWeights(packId,guarantee,boosts);
+  var total=d.present.reduce(function(a,r){return a+d.weights[r]},0);
+  var rates={};
+  RARITY_ORDER.forEach(function(r){
+    rates[r]=(total>0&&d.present.indexOf(r)>=0)?d.weights[r]/total*100:0;
+  });
+  return rates;
+}
+function fmtPct(p){
+  if(!p)return "0%";
+  return parseFloat(p.toFixed(2))+"%";
+}
+function rateLine(packId,guarantee,boosts){
+  var rates=rarityRates(packId,guarantee,boosts);
+  return RARITY_ORDER.filter(function(r){return rates[r]>0})
+    .map(function(r){return r+" "+fmtPct(rates[r])}).join("／");
+}
+function drawCard(packId,guarantee,boosts){
+  var d=drawWeights(packId,guarantee,boosts);
+  var weights=d.weights, present=d.present, pool=d.pool;
   var total=present.reduce(function(a,r){return a+weights[r]},0);
   var roll=Math.random()*total, rarity=present[present.length-1];
   for(var i=0;i<present.length;i++){
@@ -1907,12 +2407,14 @@ function renderOpening(){
     +'<div class="controls" style="max-width:none">'
     +'<button type="button" class="main-btn" id="againBtn" '+(state.coins<cost?"disabled":"")+' style="background:linear-gradient(90deg,'+o.pack.accent+','+o.pack.accent2+')">'
     +(state.coins<cost?"CCが足りないよ":"もう1パック開ける（"+cost.toLocaleString()+" CC）")+'</button>'
+    +'<button type="button" class="sub-btn" id="shareResultBtn">結果をシェア画像にする</button>'
     +'<button type="button" class="sub-btn" id="toDexBtn">図鑑を見る</button>'
     +'<button type="button" class="sub-btn" id="toPacksBtn">パック一覧</button></div>';
   body.querySelectorAll("[data-detail]").forEach(function(b){
     b.addEventListener("click",function(){openDetail(b.getAttribute("data-detail"))});
   });
   $("againBtn").addEventListener("click",function(){openPack(o.pack.id,o.size)});
+  $("shareResultBtn").addEventListener("click",function(){shareResultImage(o)});
   $("toDexBtn").addEventListener("click",function(){showView("dex")});
   $("toPacksBtn").addEventListener("click",function(){showView("packs")});
 }
@@ -1929,6 +2431,70 @@ function advance(){
   o.leaving=true; renderOpening();
   setTimeout(function(){ if(opening===o){o.pointer++;o.leaving=false;renderOpening();playCardSound(BY_ID[o.sorted[o.pointer].cardId],0.05);} },460);
 }
+/* ---- 図鑑の検索・並び替え・絞り込み ----
+   未入手カードはシルエットだけを見せる約束なので、検索・レア度・メーカー・
+   お気に入りの絞り込みは持っているカードだけを対象にする（未入手の名前や
+   レア度を探り当てられないように）。並び替えでも未入手はNo.順のまま後ろに置く */
+var dexQuery="", dexSort="no", dexShow="all", dexRarity="all", dexMaker="all";
+var dexMakerSignature="";
+function normalizeSearch(text){
+  return String(text||"").normalize("NFKC").toLowerCase()
+    .replace(/[\u3041-\u3096]/g,function(ch){return String.fromCharCode(ch.charCodeAt(0)+0x60)})
+    .replace(/[\s・\-_ー]/g,"");
+}
+function renderDexMakerOptions(){
+  var counts={};
+  CARDS.forEach(function(c){
+    if(state.owned[c.id])counts[c.maker]=(counts[c.maker]||0)+1;
+  });
+  var makers=Object.keys(counts).sort(function(a,b){
+    return counts[b]-counts[a]||a.localeCompare(b,"ja");
+  });
+  var signature=makers.join("\u0001");
+  if(signature===dexMakerSignature)return;
+  dexMakerSignature=signature;
+  if(dexMaker!=="all"&&makers.indexOf(dexMaker)<0)dexMaker="all";
+  var select=$("dexMaker");
+  select.innerHTML='<option value="all">全部のメーカー</option>'+makers.map(function(m){
+    return '<option value="'+esc(m)+'">'+esc(m)+'（'+counts[m]+'種）</option>';
+  }).join("");
+  select.value=dexMaker;
+}
+function dexVisibleCards(){
+  var query=normalizeSearch(dexQuery);
+  var searching=!!query||dexRarity!=="all"||dexMaker!=="all"||dexShow==="fav";
+  var list=CARDS.filter(function(card){
+    if(dexPack!=="all"&&card.pack!==dexPack)return false;
+    var count=state.owned[card.id]||0;
+    if(dexShow==="owned"&&!count)return false;
+    if(dexShow==="unowned"&&count)return false;
+    if(dexShow==="fav"&&!(count&&isFavorite(card.id)))return false;
+    if(searching){
+      if(!count)return false;
+      if(dexRarity!=="all"&&card.rarity!==dexRarity)return false;
+      if(dexMaker!=="all"&&card.maker!==dexMaker)return false;
+      if(query&&normalizeSearch(card.name+" "+card.maker).indexOf(query)<0)return false;
+    }
+    return true;
+  });
+  if(dexSort!=="no"){
+    var owned=list.filter(function(c){return state.owned[c.id]});
+    var unowned=list.filter(function(c){return !state.owned[c.id]});
+    owned.sort(function(a,b){
+      var diff=0;
+      if(dexSort==="starsDesc")diff=RARITY[b.rarity].stars-RARITY[a.rarity].stars;
+      else if(dexSort==="starsAsc")diff=RARITY[a.rarity].stars-RARITY[b.rarity].stars;
+      else if(dexSort==="name")diff=a.name.localeCompare(b.name,"ja");
+      else if(dexSort==="count")diff=(state.owned[b.id]||0)-(state.owned[a.id]||0);
+      else if(dexSort==="fav")diff=(isFavorite(b.id)?1:0)-(isFavorite(a.id)?1:0)
+        ||RARITY[b.rarity].stars-RARITY[a.rarity].stars;
+      return diff||a.no-b.no;
+    });
+    unowned.sort(function(a,b){return a.no-b.no});
+    list=owned.concat(unowned);
+  }
+  return list;
+}
 function renderDex(){
   var f=$("dexFilters"); f.innerHTML="";
   var opts=[{id:"all",short:"全部",accent:"#7a3cff"}].concat(PACKS);
@@ -1940,15 +2506,29 @@ function renderDex(){
     b.addEventListener("click",function(){dexPack=p.id;renderDex();});
     f.appendChild(b);
   });
-  $("dexEmpty").hidden=ownedKinds()>0;
+  renderDexMakerOptions();
+  var list=dexVisibleCards();
+  var ownedInList=list.filter(function(c){return state.owned[c.id]}).length;
+  $("dexResultCount").textContent=list.length+"種を表示中（うち持っているカード "+ownedInList+"種）"
+    +"　全体コンプ率 "+completionPct(ownedKinds(),CARDS.length)+"%";
+  $("dexEmpty").hidden=!(ownedKinds()===0&&list.length>0);
+  $("dexNoMatch").hidden=list.length>0;
   var grid=$("dexGrid"); grid.innerHTML="";
-  CARDS.filter(function(c){return dexPack==="all"||c.pack===dexPack}).forEach(function(card){
+  list.forEach(function(card){
     var count=state.owned[card.id]||0;
     var wrap=document.createElement("div"); wrap.className="rel";
     if(count>0){
+      var fav=isFavorite(card.id);
       wrap.innerHTML='<button type="button" class="card-btn" aria-label="'+esc(card.name)+' の詳細を開く">'+cardFace(card,{})+'</button>'
-        +(count>1?'<span class="badge badge-count">×'+count+'</span>':"");
-      wrap.querySelector("button").addEventListener("click",function(){openDetail(card.id)});
+        +(count>1?'<span class="badge badge-count">×'+count+'</span>':"")
+        +'<button type="button" class="fav-btn" aria-pressed="'+(fav?"true":"false")+'"'
+        +' aria-label="'+esc(card.name)+'を'+(fav?"お気に入りから外す":"お気に入りにする")+'">'+HEART_SVG+'</button>';
+      wrap.querySelector(".card-btn").addEventListener("click",function(){openDetail(card.id)});
+      wrap.querySelector(".fav-btn").addEventListener("click",function(){
+        var nowFav=toggleFavorite(card.id);
+        notice(nowFav?card.name+"をお気に入りにしたよ":card.name+"をお気に入りから外したよ");
+        renderDex();
+      });
     }else{
       wrap.innerHTML=silhouetteCard(card);
     }
@@ -1960,17 +2540,31 @@ function openDetail(id){
   var card=BY_ID[id]; if(!card)return;
   var pack=packOf(card);
   $("modalCard").innerHTML=cardFace(card,{large:true,tilt:true});
+  var fav=isFavorite(card.id);
   $("modalInfo").innerHTML="<h3>"+esc(card.name)+"</h3>"
-    +"<p>"+esc(pack.name)+"　"+esc(card.maker)+"　"+card.rarity+"　所持 "+(state.owned[card.id]||0)+"枚</p>"
+    +"<p>"+esc(pack.name)+"　"+esc(card.maker)+"　"+card.rarity+"　所持 "+(state.owned[card.id]||0)+"枚"
+    +(fav?"　お気に入り中":"")+"</p>"
     +(card.note?'<p class="note">'+esc(card.note)+"</p>":"")
+    +'<div class="detail-actions">'
+    +'<button type="button" id="modalFavBtn" aria-pressed="'+(fav?"true":"false")+'">'
+    +(fav?"♥ お気に入り中":"♡ お気に入りにする")+'</button>'
+    +'<button type="button" class="share-card-btn" id="modalShareBtn">シェア画像にする</button>'
+    +'</div>'
     +'<button type="button" class="close-btn" id="modalClose">閉じる</button>';
   $("modal").hidden=false;
+  $("modalFavBtn").addEventListener("click",function(){
+    var nowFav=toggleFavorite(card.id);
+    notice(nowFav?card.name+"をお気に入りにしたよ":card.name+"をお気に入りから外したよ");
+    openDetail(card.id);
+    if(view==="dex")renderDex();
+  });
+  $("modalShareBtn").addEventListener("click",function(){shareCardImage(card)});
   $("modalClose").addEventListener("click",closeDetail);
   $("modalClose").focus({preventScroll:true});
 }
 function closeDetail(){$("modal").hidden=true;}
 $("modal").addEventListener("click",function(e){if(e.target===$("modal"))closeDetail();});
-document.addEventListener("keydown",function(e){if(e.key==="Escape"){closeDetail();closeCheckout();}});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){closeDetail();closeCheckout();closeShareModal();closeImportModal();}});
 $("openingBack").addEventListener("click",function(){showView("packs")});
 $("navPacks").addEventListener("click",function(){showView("packs")});
 $("navDex").addEventListener("click",function(){showView("dex")});
@@ -1979,6 +2573,7 @@ $("navCcShop").addEventListener("click",function(){showView("ccshop")});
 $("navItemShop").addEventListener("click",function(){showView("itemshop")});
 $("menuCcBtn").addEventListener("click",function(){showView("ccshop")});
 $("menuItemBtn").addEventListener("click",function(){showView("itemshop")});
+$("navFriends").addEventListener("click",function(){showView("friends")});
 $("navMenu").addEventListener("click",function(){showView("menu")});
 $("claimBtn").addEventListener("click",function(){
   if(state.claimedToday)return;
@@ -2191,6 +2786,1839 @@ $("soundBtn").addEventListener("click",function(){
   if(state.soundOn)playFlipSound();
 });
 
+/* ---- 図鑑コントロール ---- */
+$("dexSearch").addEventListener("input",function(){dexQuery=this.value;renderDex();});
+$("dexSort").addEventListener("change",function(){dexSort=this.value;renderDex();});
+$("dexShow").addEventListener("change",function(){dexShow=this.value;renderDex();});
+$("dexRarity").addEventListener("change",function(){dexRarity=this.value;renderDex();});
+$("dexMaker").addEventListener("change",function(){dexMaker=this.value;renderDex();});
+
+/* ---- データ引き継ぎコード（サーバーなしのコピー＆貼り付け方式） ----
+   コレクション・CC・連続記録・アイテム・ミッション・お気に入りなどを
+   1つのコードにまとめる。末尾のチェック値は貼り付けミスの検出用で、
+   改ざん防止の仕組みではない（コードを知っている人は読み込める） */
+function transferChecksum(text){
+  var h=5381, str="crane-transfer-"+text;
+  for(var i=0;i<str.length;i++)h=((h*33)^str.charCodeAt(i))>>>0;
+  return ("0000000"+h.toString(16)).slice(-8);
+}
+function textToBytes(text){
+  if(window.TextEncoder)return new TextEncoder().encode(text);
+  var bin=unescape(encodeURIComponent(text)), bytes=new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  return bytes;
+}
+function bytesToText(bytes){
+  if(window.TextDecoder)return new TextDecoder().decode(bytes);
+  var bin="";
+  for(var i=0;i<bytes.length;i++)bin+=String.fromCharCode(bytes[i]);
+  return decodeURIComponent(escape(bin));
+}
+function bytesToBase64Url(bytes){
+  var bin="";
+  for(var i=0;i<bytes.length;i+=8192){
+    bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+8192));
+  }
+  return btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+}
+function base64UrlToBytes(text){
+  var b64=text.replace(/-/g,"+").replace(/_/g,"/");
+  while(b64.length%4)b64+="=";
+  var bin=atob(b64), bytes=new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  return bytes;
+}
+function makeTransferCode(){
+  var payload={app:"crane-game-card",v:1,exportedAt:new Date().toISOString(),data:{
+    coins:state.coins,streak:state.streak,lastClaimDate:state.lastClaimDate,
+    packsOpened:state.packsOpened,owned:state.owned,items:state.items,
+    referralClaimed:state.referralClaimed,soundOn:state.soundOn,
+    missionsClaimed:state.missionsClaimed,maxStreak:state.maxStreak,
+    favorites:state.favorites
+  }};
+  var body=bytesToBase64Url(textToBytes(JSON.stringify(payload)));
+  return "CRANE1."+body+"."+transferChecksum(body);
+}
+function parseTransferCode(code){
+  var cleaned=String(code||"").replace(/\s+/g,"");
+  var parts=cleaned.split(".");
+  if(parts.length!==3||parts[0]!=="CRANE1"||!parts[1])
+    throw new Error("引き継ぎコードの形が違うみたい。コード全体を貼り付けたか確認してね。");
+  if(transferChecksum(parts[1])!==parts[2].toLowerCase())
+    throw new Error("コードが途中で切れているか、文字が変わっているみたい。もう一度コピーし直してね。");
+  var payload;
+  try{payload=JSON.parse(bytesToText(base64UrlToBytes(parts[1])));}
+  catch(e){throw new Error("コードを読み取れなかったよ。コード全体を貼り付けたか確認してね。");}
+  if(!payload||payload.app!=="crane-game-card"||payload.v!==1||!payload.data)
+    throw new Error("このコードはこのゲームの引き継ぎコードじゃないみたい。");
+  return {data:sanitizeSaveData(payload.data),
+    exportedAt:typeof payload.exportedAt==="string"?payload.exportedAt:null};
+}
+function transferMessage(msg){
+  var el=$("transferMsg");
+  el.hidden=!msg; el.textContent=msg||"";
+}
+function refreshTransferCode(){
+  try{
+    $("transferExport").value=makeTransferCode();
+    $("transferCopyBtn").disabled=false;
+  }catch(e){
+    $("transferCopyBtn").disabled=true;
+  }
+}
+$("transferMakeBtn").addEventListener("click",function(){
+  refreshTransferCode();
+  transferMessage("今のデータで引き継ぎコードを作ったよ。コピーして、大切に保管してね。");
+});
+$("transferCopyBtn").addEventListener("click",function(){
+  var box=$("transferExport");
+  if(!box.value)refreshTransferCode();
+  function done(){transferMessage("引き継ぎコードをコピーしたよ！別のブラウザや端末で貼り付けて読み込んでね。");}
+  function fallback(){
+    box.focus(); box.select();
+    try{
+      if(document.execCommand("copy")){done();return;}
+    }catch(e){}
+    transferMessage("自動でコピーできなかったよ。コードを長押し／選択してコピーしてね。");
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(box.value).then(done,fallback);
+  }else fallback();
+});
+var pendingImport=null;
+function closeImportModal(){
+  $("importModal").hidden=true;
+  pendingImport=null;
+}
+$("transferImportBtn").addEventListener("click",function(){
+  var parsed;
+  try{
+    parsed=parseTransferCode($("transferImport").value);
+  }catch(e){
+    transferMessage(e.message);
+    return;
+  }
+  pendingImport=parsed;
+  var d=parsed.data;
+  var kinds=Object.keys(d.owned).length;
+  var totalCards=Object.keys(d.owned).reduce(function(a,id){return a+d.owned[id]},0);
+  var itemTotal=ITEMS.reduce(function(a,item){return a+(d.items[item.id]||0)},0);
+  var missionCount=MISSIONS.filter(function(m){return d.missionsClaimed[m.id]}).length;
+  var favCount=Object.keys(d.favorites).length;
+  var exported="不明";
+  if(parsed.exportedAt){
+    var when=new Date(parsed.exportedAt);
+    if(!isNaN(when.getTime()))exported=when.toLocaleString("ja-JP");
+  }
+  var streakNote=(d.streak>0&&d.lastClaimDate!==dateKey(0)&&d.lastClaimDate!==dateKey(-1))
+    ?"（読み込むとリセット）":"";
+  $("importRows").innerHTML=
+    '<div><span>コードを作った日時</span><b>'+esc(exported)+'</b></div>'
+    +'<div><span>コレクション</span><b>'+ownedKinds()+'種 → '+kinds+'種（合計'+totalCards.toLocaleString()+'枚）</b></div>'
+    +'<div><span>Crane Coin（CC）</span><b>'+state.coins.toLocaleString()+' → '+d.coins.toLocaleString()+' CC</b></div>'
+    +'<div><span>開けたパック</span><b>'+state.packsOpened.toLocaleString()+' → '+d.packsOpened.toLocaleString()+'個</b></div>'
+    +'<div><span>連続記録</span><b>'+state.streak+'日 → '+d.streak+'日'+streakNote+'</b></div>'
+    +'<div><span>アイテム／ミッション達成</span><b>'+itemTotal+'個／'+missionCount+'件</b></div>'
+    +'<div><span>お気に入り</span><b>'+favCount+'種</b></div>';
+  transferMessage("");
+  $("importModal").hidden=false;
+  $("importCancelBtn").focus({preventScroll:true});
+});
+$("importCancelBtn").addEventListener("click",closeImportModal);
+$("importModal").addEventListener("click",function(e){if(e.target===$("importModal"))closeImportModal();});
+$("importConfirmBtn").addEventListener("click",function(){
+  if(!pendingImport)return;
+  applySaveData(pendingImport.data);
+  pendingImport=null;
+  $("importModal").hidden=true;
+  saveProgress();
+  dexMakerSignature="";
+  $("transferImport").value="";
+  refreshTransferCode();
+  renderHead();
+  renderPacks();
+  if(view==="dex")renderDex();
+  transferMessage("引き継ぎ完了！コレクション "+ownedKinds()+"種・"+state.coins.toLocaleString()+" CC・"+state.streak+"日連続だよ。");
+  notice("データを引き継いだよ！コンプ "+ownedKinds()+"/"+CARDS.length+"・"+state.coins.toLocaleString()+" CC");
+});
+
+/* ---- シェア画像（開封結果・レアカード） ----
+   画像はこの端末の中で描いて作る。保存（ダウンロード）と、
+   対応ブラウザでは共有シートへの受け渡しができる */
+var shareBlob=null, shareFileName="crane-card.png", shareText="", shareObjectUrl=null;
+function closeShareModal(){$("shareModal").hidden=true;}
+$("shareCloseBtn").addEventListener("click",closeShareModal);
+$("shareModal").addEventListener("click",function(e){if(e.target===$("shareModal"))closeShareModal();});
+function openShareModal(title,fileName,text,canvasPromise){
+  shareBlob=null; shareFileName=fileName; shareText=text;
+  $("shareTitle").textContent=title;
+  $("shareStatus").textContent="画像を作っているよ…";
+  $("shareImg").hidden=true;
+  $("shareImg").removeAttribute("src");
+  $("shareSaveBtn").disabled=true;
+  $("shareNativeBtn").disabled=true;
+  $("shareModal").hidden=false;
+  $("shareCloseBtn").focus({preventScroll:true});
+  canvasPromise.then(function(canvas){
+    return new Promise(function(resolve,reject){
+      if(canvas.toBlob){
+        canvas.toBlob(function(blob){blob?resolve(blob):reject(new Error("blob"));},"image/png");
+      }else{
+        try{
+          var bin=atob(canvas.toDataURL("image/png").split(",")[1]);
+          var bytes=new Uint8Array(bin.length);
+          for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+          resolve(new Blob([bytes],{type:"image/png"}));
+        }catch(e){reject(e);}
+      }
+    });
+  }).then(function(blob){
+    shareBlob=blob;
+    if(shareObjectUrl)URL.revokeObjectURL(shareObjectUrl);
+    shareObjectUrl=URL.createObjectURL(blob);
+    var img=$("shareImg");
+    img.src=shareObjectUrl; img.hidden=false;
+    $("shareSaveBtn").disabled=false;
+    $("shareNativeBtn").disabled=false;
+    $("shareStatus").textContent="できたよ！画像を保存するか、共有して投稿してね。";
+  }).catch(function(){
+    $("shareStatus").textContent="画像を作れなかったよ。もう一度試してみてね。";
+  });
+}
+$("shareSaveBtn").addEventListener("click",function(){
+  if(!shareBlob)return;
+  var url=URL.createObjectURL(shareBlob);
+  var a=document.createElement("a");
+  a.href=url; a.download=shareFileName;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){URL.revokeObjectURL(url);},4000);
+  $("shareStatus").textContent="画像を保存したよ！投稿に添付してね。";
+});
+$("shareNativeBtn").addEventListener("click",function(){
+  if(!shareBlob)return;
+  var file=null;
+  try{file=new File([shareBlob],shareFileName,{type:"image/png"});}catch(e){}
+  if(file&&navigator.canShare&&navigator.canShare({files:[file]})&&navigator.share){
+    navigator.share({files:[file],title:"クレーンゲームカードパック開封",text:shareText})
+      .then(function(){$("shareStatus").textContent="共有したよ！";})
+      .catch(function(err){
+        if(err&&err.name==="AbortError")return;
+        $("shareStatus").textContent="共有できなかったよ。画像を保存して投稿してね。";
+      });
+  }else{
+    $("shareStatus").textContent="このブラウザでは直接共有できないみたい。「画像を保存」してから投稿してね。";
+  }
+});
+function loadSharePhoto(card){
+  return new Promise(function(resolve){
+    var src=PHOTOS[card.id];
+    if(!src){resolve(null);return;}
+    var img=new Image(), done=false;
+    var timer=setTimeout(function(){if(!done){done=true;resolve(null);}},5000);
+    img.onload=function(){if(!done){done=true;clearTimeout(timer);resolve(img);}};
+    img.onerror=function(){if(!done){done=true;clearTimeout(timer);resolve(null);}};
+    img.src=src;
+  });
+}
+function shareFont(size,weight){
+  return (weight||800)+" "+size+"px 'M PLUS Rounded 1c','Hiragino Maru Gothic ProN',system-ui,sans-serif";
+}
+function fitShareFont(ctx,text,maxWidth,baseSize,minSize,weight){
+  var size=baseSize;
+  ctx.font=shareFont(size,weight);
+  while(size>minSize&&ctx.measureText(text).width>maxWidth){
+    size-=2; ctx.font=shareFont(size,weight);
+  }
+  return size;
+}
+function roundRectPath(ctx,x,y,w,h,r){
+  r=Math.min(r,w/2,h/2);
+  ctx.beginPath();
+  ctx.moveTo(x+r,y);
+  ctx.lineTo(x+w-r,y); ctx.arcTo(x+w,y,x+w,y+r,r);
+  ctx.lineTo(x+w,y+h-r); ctx.arcTo(x+w,y+h,x+w-r,y+h,r);
+  ctx.lineTo(x+r,y+h); ctx.arcTo(x,y+h,x,y+h-r,r);
+  ctx.lineTo(x,y+r); ctx.arcTo(x,y,x+r,y,r);
+  ctx.closePath();
+}
+function drawShareBackground(ctx,w,h){
+  var grad=ctx.createLinearGradient(0,0,w,h);
+  grad.addColorStop(0,"#141b45"); grad.addColorStop(0.55,"#3b1470"); grad.addColorStop(1,"#7a1e8f");
+  ctx.fillStyle=grad; ctx.fillRect(0,0,w,h);
+  var glow=ctx.createRadialGradient(w*0.85,h*0.08,10,w*0.85,h*0.08,w*0.55);
+  glow.addColorStop(0,"rgba(255,79,163,.5)"); glow.addColorStop(1,"rgba(255,79,163,0)");
+  ctx.fillStyle=glow; ctx.fillRect(0,0,w,h);
+  var glow2=ctx.createRadialGradient(w*0.08,h*0.92,10,w*0.08,h*0.92,w*0.5);
+  glow2.addColorStop(0,"rgba(34,184,240,.42)"); glow2.addColorStop(1,"rgba(34,184,240,0)");
+  ctx.fillStyle=glow2; ctx.fillRect(0,0,w,h);
+  ctx.fillStyle="rgba(255,255,255,.75)";
+  var seed=1234567;
+  for(var i=0;i<70;i++){
+    seed=(seed*1103515245+12345)%2147483648;
+    var x=seed%w; seed=(seed*1103515245+12345)%2147483648;
+    var y=seed%h, r=1.5+(seed%3);
+    ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.fill();
+  }
+}
+function rarityCanvasGradient(ctx,card,x,y,w,h){
+  var pack=packOf(card), grad=ctx.createLinearGradient(x,y,x+w,y+h);
+  if(card.rarity==="UR"){
+    grad.addColorStop(0,"#fff6c9"); grad.addColorStop(0.35,"#ffd23f");
+    grad.addColorStop(0.62,"#ff9d00"); grad.addColorStop(1,"#e08a00");
+  }else if(card.rarity==="SR"){
+    grad.addColorStop(0,"#fff0f7"); grad.addColorStop(0.45,pack.accent);
+    grad.addColorStop(0.78,"#7a1e4f"); grad.addColorStop(1,"#ffd6ea");
+  }else if(card.rarity==="R"){
+    grad.addColorStop(0,"#f2f8ff"); grad.addColorStop(0.3,"#9fb4d8");
+    grad.addColorStop(0.55,pack.accent); grad.addColorStop(1,"#232f6e");
+  }else{
+    grad.addColorStop(0,"#eef2ff"); grad.addColorStop(0.55,pack.accent); grad.addColorStop(1,"#2a3570");
+  }
+  return grad;
+}
+function drawShareCardPanel(ctx,card,img,x,y,w,h){
+  var pack=packOf(card), r=RARITY[card.rarity];
+  ctx.save();
+  ctx.shadowColor="rgba(0,0,0,.45)"; ctx.shadowBlur=w*0.06; ctx.shadowOffsetY=w*0.03;
+  roundRectPath(ctx,x,y,w,h,w*0.055);
+  ctx.fillStyle=rarityCanvasGradient(ctx,card,x,y,w,h); ctx.fill();
+  ctx.restore();
+  var pad=w*0.045;
+  roundRectPath(ctx,x+pad,y+pad,w-pad*2,h-pad*2,w*0.04);
+  var inner=ctx.createLinearGradient(x,y,x,y+h);
+  inner.addColorStop(0,"#1b2660"); inner.addColorStop(0.58,"#0c1236"); inner.addColorStop(1,"#16205c");
+  ctx.fillStyle=inner; ctx.fill();
+  /* レア度・星・No. */
+  var headY=y+pad+w*0.028, chipH=w*0.085;
+  ctx.font=shareFont(w*0.055);
+  var chipW=ctx.measureText(r.label).width+w*0.07;
+  roundRectPath(ctx,x+pad*1.7,headY,chipW,chipH,chipH*0.3);
+  ctx.fillStyle=r.color; ctx.fill();
+  ctx.fillStyle="#141b45"; ctx.textAlign="center"; ctx.textBaseline="middle";
+  ctx.fillText(r.label,x+pad*1.7+chipW/2,headY+chipH/2+1);
+  var stars=""; for(var i=0;i<r.stars;i++)stars+="★";
+  ctx.fillStyle="#ffd23f"; ctx.textAlign="left";
+  ctx.font=shareFont(w*0.05);
+  ctx.fillText(stars,x+pad*1.7+chipW+w*0.025,headY+chipH/2+1);
+  ctx.fillStyle="rgba(255,255,255,.9)"; ctx.textAlign="right";
+  ctx.font=shareFont(w*0.042,700);
+  ctx.fillText("No."+card.no,x+w-pad*1.7,headY+chipH/2+1);
+  if(isFavorite(card.id)){
+    ctx.fillStyle="#ff4fa3"; ctx.textAlign="right";
+    ctx.font=shareFont(w*0.07);
+    ctx.fillText("♥",x+w-pad*1.7,headY+chipH+w*0.055);
+  }
+  /* 写真 */
+  var photoX=x+pad*1.7, photoY=headY+chipH+w*0.045;
+  var photoW=w-pad*3.4, photoH=h*0.55;
+  ctx.save();
+  roundRectPath(ctx,photoX,photoY,photoW,photoH,w*0.035); ctx.clip();
+  if(img){
+    var scale=Math.max(photoW/img.naturalWidth,photoH/img.naturalHeight);
+    var dw=img.naturalWidth*scale, dh=img.naturalHeight*scale;
+    ctx.drawImage(img,photoX+(photoW-dw)/2,photoY+(photoH-dh)/2,dw,dh);
+  }else{
+    var pg=ctx.createLinearGradient(photoX,photoY,photoX+photoW,photoY+photoH);
+    pg.addColorStop(0,pack.accent); pg.addColorStop(1,pack.accent2);
+    ctx.fillStyle=pg; ctx.fillRect(photoX,photoY,photoW,photoH);
+    ctx.fillStyle="#ffffff"; ctx.textAlign="center"; ctx.textBaseline="middle";
+    ctx.font=shareFont(w*0.16);
+    ctx.fillText(pack.claw.charAt(0),photoX+photoW/2,photoY+photoH/2);
+  }
+  ctx.restore();
+  roundRectPath(ctx,photoX,photoY,photoW,photoH,w*0.035);
+  ctx.strokeStyle="rgba(255,255,255,.55)"; ctx.lineWidth=Math.max(2,w*0.006); ctx.stroke();
+  /* 名前・メーカー */
+  var textX=x+pad*1.9, textW=w-pad*3.8, nameY=photoY+photoH+w*0.085;
+  ctx.fillStyle="#ffffff"; ctx.textAlign="left"; ctx.textBaseline="middle";
+  fitShareFont(ctx,card.name,textW,w*0.078,w*0.04);
+  ctx.fillText(card.name,textX,nameY);
+  ctx.fillStyle="rgba(255,255,255,.88)";
+  fitShareFont(ctx,pack.claw+"　"+card.maker,textW,w*0.048,w*0.03,700);
+  ctx.fillText(pack.claw+"　"+card.maker,textX,nameY+w*0.085);
+}
+function waitShareFonts(){
+  if(document.fonts&&document.fonts.ready)return document.fonts.ready.catch(function(){});
+  return Promise.resolve();
+}
+function makeCardShareCanvas(card){
+  return Promise.all([loadSharePhoto(card),waitShareFonts()]).then(function(parts){
+    var canvas=document.createElement("canvas");
+    canvas.width=1080; canvas.height=1350;
+    var ctx=canvas.getContext("2d");
+    drawShareBackground(ctx,1080,1350);
+    ctx.fillStyle="#ffffff"; ctx.textAlign="center"; ctx.textBaseline="middle";
+    ctx.font=shareFont(46);
+    ctx.fillText("クレーンゲームカードパック開封",540,72);
+    ctx.fillStyle="#ffd23f"; ctx.font=shareFont(34);
+    var stars=""; for(var i=0;i<RARITY[card.rarity].stars;i++)stars+="★";
+    ctx.fillText(card.rarity+" "+stars+" ゲット！",540,132);
+    drawShareCardPanel(ctx,card,parts[0],220,176,640,896);
+    ctx.fillStyle="#ffffff"; ctx.textAlign="center"; ctx.font=shareFont(38);
+    ctx.fillText("所持 "+(state.owned[card.id]||0)+"枚　コンプ率 "
+      +completionPct(ownedKinds(),CARDS.length)+"%（"+ownedKinds()+"/"+CARDS.length+"種）",540,1146);
+    ctx.fillStyle="rgba(255,255,255,.75)"; ctx.font=shareFont(30,700);
+    ctx.fillText("クレーンゲームカードパック開封 Ver."+APP_VERSION,540,1286);
+    return canvas;
+  });
+}
+function makeResultShareCanvas(o){
+  var best=BY_ID[o.sorted[o.sorted.length-1].cardId];
+  var top=o.sorted.slice().reverse().slice(0,8);
+  var loads=[loadSharePhoto(best)].concat(top.map(function(r){return loadSharePhoto(BY_ID[r.cardId])}));
+  loads.push(waitShareFonts());
+  return Promise.all(loads).then(function(parts){
+    var canvas=document.createElement("canvas");
+    canvas.width=1200; canvas.height=675;
+    var ctx=canvas.getContext("2d");
+    drawShareBackground(ctx,1200,675);
+    ctx.fillStyle="#ffffff"; ctx.textAlign="left"; ctx.textBaseline="middle";
+    ctx.font=shareFont(52);
+    ctx.fillText("パック開封結果",48,58);
+    ctx.fillStyle="#ffd23f"; ctx.font=shareFont(30);
+    ctx.fillText(o.pack.name+"（"+o.size+"枚）",392,58);
+    drawShareCardPanel(ctx,best,parts[0],48,104,300,420);
+    ctx.fillStyle="rgba(255,255,255,.85)"; ctx.textAlign="center"; ctx.font=shareFont(24,700);
+    ctx.fillText("一番レアなカード",198,556);
+    var x=392, rightW=760;
+    var newCount=o.results.filter(function(r){return r.isNew}).length;
+    ctx.fillStyle="#ffffff"; ctx.textAlign="left"; ctx.font=shareFont(40);
+    var headline=(best.rarity==="UR"||best.rarity==="SR")
+      ?best.rarity+"「"+best.name+"」が出た！！"
+      :"開封完了！";
+    fitShareFont(ctx,headline,rightW,40,24);
+    ctx.fillText(headline,x,126);
+    ctx.font=shareFont(30,700); ctx.fillStyle="rgba(255,255,255,.92)";
+    ctx.fillText("NEW "+newCount+"枚"
+      +(o.dupTotal>0?"　ダブりで +"+o.dupTotal+" CC":"")
+      +"　コンプ率 "+completionPct(ownedKinds(),CARDS.length)+"%",x,178);
+    /* レア度ごとの枚数 */
+    var counts={};
+    o.results.forEach(function(r){
+      var rarity=BY_ID[r.cardId].rarity;
+      counts[rarity]=(counts[rarity]||0)+1;
+    });
+    var chipX=x, chipY=208;
+    RARITY_ORDER.slice().reverse().forEach(function(rarity){
+      if(!counts[rarity])return;
+      var label=rarity+" ×"+counts[rarity];
+      ctx.font=shareFont(27);
+      var chipW=ctx.measureText(label).width+36;
+      roundRectPath(ctx,chipX,chipY,chipW,46,23);
+      ctx.fillStyle=RARITY[rarity].color; ctx.fill();
+      ctx.fillStyle="#141b45"; ctx.textAlign="center";
+      ctx.fillText(label,chipX+chipW/2,chipY+24);
+      chipX+=chipW+12;
+    });
+    ctx.fillStyle="#ffffff"; ctx.textAlign="left"; ctx.font=shareFont(27);
+    ctx.fillText("レア順トップ"+top.length,x,296);
+    top.forEach(function(result,i){
+      var card=BY_ID[result.cardId], img=parts[1+i];
+      var tx=x+i*96, ty=326, tw=84, th=118;
+      ctx.save();
+      roundRectPath(ctx,tx,ty,tw,th,12); ctx.clip();
+      if(img){
+        var scale=Math.max(tw/img.naturalWidth,th/img.naturalHeight);
+        var dw=img.naturalWidth*scale, dh=img.naturalHeight*scale;
+        ctx.drawImage(img,tx+(tw-dw)/2,ty+(th-dh)/2,dw,dh);
+      }else{
+        ctx.fillStyle=packOf(card).accent; ctx.fillRect(tx,ty,tw,th);
+      }
+      ctx.fillStyle="rgba(5,8,30,.72)"; ctx.fillRect(tx,ty+th-34,tw,34);
+      ctx.restore();
+      roundRectPath(ctx,tx,ty,tw,th,12);
+      ctx.strokeStyle=RARITY[card.rarity].color; ctx.lineWidth=4; ctx.stroke();
+      ctx.fillStyle=RARITY[card.rarity].color; ctx.textAlign="center"; ctx.font=shareFont(22);
+      ctx.fillText(card.rarity+(result.isNew?" NEW":""),tx+tw/2,ty+th-16);
+    });
+    ctx.fillStyle="rgba(255,255,255,.92)"; ctx.textAlign="left"; ctx.font=shareFont(26,700);
+    var topNames=top.slice(0,3).map(function(r){
+      var c=BY_ID[r.cardId]; return c.rarity+" "+c.name;
+    }).join("／");
+    fitShareFont(ctx,topNames,rightW,26,18,700);
+    ctx.fillText(topNames,x,486);
+    ctx.fillStyle="rgba(255,255,255,.75)"; ctx.font=shareFont(25,700);
+    ctx.fillText("クレーンゲームカードパック開封 Ver."+APP_VERSION
+      +"　コンプ "+ownedKinds()+"/"+CARDS.length+"種",48,632);
+    return canvas;
+  });
+}
+function shareCardImage(card){
+  openShareModal(card.name+"のシェア画像","crane-card-"+card.id+".png",
+    card.rarity+"「"+card.name+"」をゲット！ #クレーンゲームカード",
+    makeCardShareCanvas(card));
+}
+function shareResultImage(o){
+  var best=BY_ID[o.sorted[o.sorted.length-1].cardId];
+  openShareModal("開封結果のシェア画像","crane-card-result.png",
+    o.pack.name+"（"+o.size+"枚）で"+best.rarity+"「"+best.name+"」が出た！ #クレーンゲームカード",
+    makeResultShareCanvas(o));
+}
+
+/* ---- アカウント（Firebase Auth + Firestore 同期）／フレンド・メッセージ・交換 ----
+   ログインは任意。未ログイン・オフライン・SDK読み込み失敗でも
+   ゲストプレイ（localStorage保存）は今まで通り動く。
+   ログイン中は users/{uid} の save にコレクション・CC・連続記録・
+   アイテム・ミッション・お気に入り等を保存し、別ブラウザでも引き継げる。
+   フレンド等は profiles / friendRequests / friendships / chats / trades /
+   blocks コレクションを使う（Firestoreルールの追加が必要）。 */
+var FIREBASE_CONFIG = {
+  apiKey: "AIzaSyAwBzx4nNJINXE_ET4Ik7QgAdYzfoEnx0A",
+  authDomain: "crane-game-card-da2df.firebaseapp.com",
+  projectId: "crane-game-card-da2df",
+  storageBucket: "crane-game-card-da2df.firebasestorage.app",
+  messagingSenderId: "784973786562",
+  appId: "1:784973786562:web:fa5a59b16079c691377a5b"
+};
+var CLOUD_META_KEY = "crane-game-card-cloud-meta-v1";
+var fbAuth = null, fbDb = null, firebaseReady = false, firebaseLoadFailed = false;
+var currentUser = null, cloudReady = false, cloudApplying = false;
+var cloudSaveTimer = null, lastCloudTs = 0, cloudUnsubscribe = null;
+var pendingCloudChoice = null, pendingRemote = null, handlingSignIn = false;
+var cloudReserved = {}; /* tradeId -> cardId（交換提案で確保中のダブり） */
+var authMode = "login", authBusy = false, syncStatusText = "";
+var socialReady = false, myProfile = null;
+var socialFriends = [], socialIncomingReq = [], socialOutgoingReq = [];
+var socialIncomingTrades = [], socialOutgoingTrades = [], socialChats = [], socialBlocks = [];
+var profileCache = {}, socialUnsubs = [], chatUnsub = null, chatFriendUid = null, chatMessages = [];
+var confirmArmed = {}; /* ブロック・解除の2回押し確認 */
+
+function cloudMeta(){
+  try{ return JSON.parse(localStorage.getItem(CLOUD_META_KEY)||"null")||{}; }catch(e){ return {}; }
+}
+function setCloudMeta(uid, ts){
+  try{ localStorage.setItem(CLOUD_META_KEY, JSON.stringify({uid:uid, ts:ts})); }catch(e){}
+}
+function clearCloudMeta(){
+  try{ localStorage.removeItem(CLOUD_META_KEY); }catch(e){}
+}
+function setSyncStatus(text){
+  syncStatusText = text;
+  var el = $("syncStatus"); if(el) el.textContent = text;
+}
+function authMessage(msg){
+  var el = $("authMsg"); if(!el) return;
+  el.hidden = !msg; el.textContent = msg || "";
+}
+function socialMessage(msg){
+  var el = $("socialMsg"); if(!el) return;
+  el.hidden = !msg; el.textContent = msg || "";
+}
+function isMeaningfulData(d){
+  if(!d) return false;
+  var items = 0;
+  if(d.items) ITEMS.forEach(function(it){ items += d.items[it.id]||0; });
+  return Object.keys(d.owned||{}).length > 0 || (d.packsOpened||0) > 0
+    || d.coins !== 100 || (d.streak||0) > 0 || items > 0
+    || Object.keys(d.missionsClaimed||{}).length > 0
+    || Object.keys(d.favorites||{}).length > 0 || d.referralClaimed === true;
+}
+function dataSummaryRows(label, d){
+  var kinds = Object.keys(d.owned||{}).length;
+  var total = Object.keys(d.owned||{}).reduce(function(a,id){ return a + d.owned[id]; }, 0);
+  return "<div><span>" + esc(label) + "</span><b>コレクション " + kinds + "種（合計"
+    + total.toLocaleString() + "枚）・" + (d.coins||0).toLocaleString() + " CC・パック"
+    + (d.packsOpened||0).toLocaleString() + "個・" + (d.streak||0) + "日連続</b></div>";
+}
+function rerenderAfterDataChange(){
+  dexMakerSignature = "";
+  renderHead(); renderPacks();
+  if(view === "dex") renderDex();
+  if(view === "ccshop" || view === "itemshop") renderShops();
+  if(view === "menu") refreshTransferCode();
+  if(view === "friends") renderSocial();
+}
+function updateAccountUI(){
+  var btn = $("accountBtn"); if(!btn) return;
+  if(currentUser){
+    btn.textContent = currentUser.email || "アカウント";
+    btn.classList.add("logged-in");
+    btn.setAttribute("aria-label", "アカウント（" + (currentUser.email||"") + "）を開く");
+    $("accountStatus").textContent = "ログイン中：" + (currentUser.email || "");
+    $("authForms").hidden = true;
+    $("authLogoutBtn").hidden = false;
+  }else{
+    btn.textContent = "ログイン／登録";
+    btn.classList.remove("logged-in");
+    btn.setAttribute("aria-label", "ログインまたは新規登録する");
+    $("accountStatus").textContent = "ゲストでプレイ中";
+    $("authForms").hidden = false;
+    $("authLogoutBtn").hidden = true;
+    if(!syncStatusText) setSyncStatus(firebaseLoadFailed
+      ? "今はログイン機能に接続できないよ。ゲストでそのまま遊べるよ。"
+      : "ログインすると自動で同期されるよ。");
+  }
+  var guest = $("friendsGuest"), main = $("friendsMain");
+  if(guest && main){
+    guest.hidden = !!currentUser;
+    main.hidden = !currentUser;
+  }
+  updateSocialBadge();
+}
+function updateSocialBadge(){
+  var badge = $("friendsBadge"); if(!badge) return;
+  var unread = 0;
+  if(currentUser){
+    socialChats.forEach(function(c){
+      var readAt = (c.lastRead && c.lastRead[currentUser.uid]) || 0;
+      if(c.lastSender && c.lastSender !== currentUser.uid && tsMillis(c.updatedAt) > readAt) unread++;
+    });
+  }
+  var total = socialIncomingReq.length + socialIncomingTrades.length + unread;
+  badge.hidden = !(currentUser && total > 0);
+  badge.textContent = total > 9 ? "9+" : String(total);
+  var rb = $("requestBadge");
+  if(rb){ rb.hidden = socialIncomingReq.length === 0; rb.textContent = socialIncomingReq.length; }
+  var tb = $("tradeBadge");
+  if(tb){ tb.hidden = socialIncomingTrades.length === 0; tb.textContent = socialIncomingTrades.length; }
+}
+function tsMillis(v){
+  if(!v) return 0;
+  if(typeof v === "number") return v;
+  if(v.toMillis) return v.toMillis();
+  if(v.seconds) return v.seconds * 1000;
+  return 0;
+}
+function fmtWhen(v){
+  var ms = tsMillis(v); if(!ms) return "";
+  var d = new Date(ms);
+  return (d.getMonth()+1) + "/" + d.getDate() + " "
+    + String(d.getHours()).padStart(2,"0") + ":" + String(d.getMinutes()).padStart(2,"0");
+}
+
+/* ---- Firestoreへの保存（デバウンス） ---- */
+function queueCloudSave(){
+  if(!currentUser || !cloudReady || !fbDb || cloudApplying) return;
+  if(cloudSaveTimer) clearTimeout(cloudSaveTimer);
+  cloudSaveTimer = setTimeout(function(){
+    cloudSaveTimer = null;
+    uploadCloudData();
+  }, 700);
+}
+function uploadCloudData(extraFields){
+  if(!currentUser || !fbDb) return Promise.resolve(false);
+  var ts = Date.now();
+  lastCloudTs = ts;
+  setCloudMeta(currentUser.uid, ts);
+  var payload = {
+    save: currentSaveData(),
+    clientUpdatedAt: ts,
+    updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
+    appVersion: APP_VERSION,
+    email: currentUser.email || null
+  };
+  if(extraFields) Object.keys(extraFields).forEach(function(k){ payload[k] = extraFields[k]; });
+  setSyncStatus("アカウントに同期中…");
+  return fbDb.collection("users").doc(currentUser.uid).set(payload, {merge:true})
+    .then(function(){
+      var d = new Date();
+      setSyncStatus("同期済み（" + String(d.getHours()).padStart(2,"0") + ":"
+        + String(d.getMinutes()).padStart(2,"0") + "）・別のブラウザでもログインすれば引き継げるよ。");
+      return true;
+    })
+    .catch(function(){
+      setSyncStatus("今は同期できなかったよ。データはこのブラウザに保存されているから、ネットにつながったら自動で同期を試みるよ。");
+      return false;
+    });
+}
+function applyCloudData(data, ts){
+  cloudApplying = true;
+  applySaveData(sanitizeSaveData(data));
+  try{ localStorage.setItem(SAVE_KEY, JSON.stringify(currentSaveData())); }catch(e){}
+  cloudApplying = false;
+  if(ts){ lastCloudTs = ts; if(currentUser) setCloudMeta(currentUser.uid, ts); }
+  rerenderAfterDataChange();
+}
+function applyPendingRemote(){
+  if(!pendingRemote || !currentUser) return;
+  var remote = pendingRemote; pendingRemote = null;
+  if(remote.ts > lastCloudTs){
+    applyCloudData(remote.data, remote.ts);
+    notice("別の端末のデータを同期したよ！コンプ " + ownedKinds() + "/" + CARDS.length
+      + "・" + state.coins.toLocaleString() + " CC");
+  }
+}
+function startCloudListener(uid){
+  if(cloudUnsubscribe) cloudUnsubscribe();
+  cloudUnsubscribe = fbDb.collection("users").doc(uid).onSnapshot(function(snap){
+    if(!snap.exists || snap.metadata.hasPendingWrites) return;
+    var doc = snap.data() || {};
+    var ts = doc.clientUpdatedAt || 0;
+    if(doc.reservedTrades && typeof doc.reservedTrades === "object") cloudReserved = doc.reservedTrades;
+    if(!cloudReady || ts <= lastCloudTs) return;
+    var data = doc.save || doc;
+    if(JSON.stringify(sanitizeSaveData(data)) === JSON.stringify(sanitizeSaveData(currentSaveData()))){
+      lastCloudTs = ts; return;
+    }
+    if(view === "opening"){ pendingRemote = {data:data, ts:ts}; return; }
+    applyCloudData(data, ts);
+    notice("別の端末のデータを同期したよ！コンプ " + ownedKinds() + "/" + CARDS.length
+      + "・" + state.coins.toLocaleString() + " CC");
+  }, function(){});
+}
+function enableCloudSync(user, message){
+  cloudReady = true;
+  setSyncStatus(message || "ログイン中。データはアカウントに自動で同期されるよ。");
+  startCloudListener(user.uid);
+  initSocial();
+  updateAccountUI();
+}
+
+/* ---- ログイン直後のデータ引き継ぎ判定 ----
+   クラウドに既存データがあれば勝手に上書きしない。
+   ゲストデータと違う場合は必ず本人に選んでもらう。 */
+function handleSignedIn(user){
+  if(handlingSignIn) return;
+  handlingSignIn = true;
+  currentUser = user;
+  cloudReady = false;
+  setSyncStatus("アカウントのデータを読み込んでいるよ…");
+  updateAccountUI();
+  var guestData = sanitizeSaveData(currentSaveData());
+  var meta = cloudMeta();
+  fbDb.collection("users").doc(user.uid).get().then(function(snap){
+    handlingSignIn = false;
+    if(!currentUser || currentUser.uid !== user.uid) return;
+    if(snap.exists){
+      var doc = snap.data() || {};
+      cloudReserved = (doc.reservedTrades && typeof doc.reservedTrades === "object") ? doc.reservedTrades : {};
+      var cloudData = sanitizeSaveData(doc.save || doc);
+      var cloudTs = doc.clientUpdatedAt || 0;
+      lastCloudTs = cloudTs;
+      if(meta.uid === user.uid && meta.ts && meta.ts > cloudTs){
+        /* 前回ログイン中にオフラインで進めた分を送る */
+        enableCloudSync(user);
+        uploadCloudData();
+        authMessage("ログインしたよ！この端末の新しいデータをアカウントに同期したよ。");
+        return;
+      }
+      if(!isMeaningfulData(guestData)
+          || JSON.stringify(guestData) === JSON.stringify(cloudData)){
+        applyCloudData(cloudData, cloudTs);
+        enableCloudSync(user);
+        authMessage("ログインしたよ！コレクション " + ownedKinds() + "種・"
+          + state.coins.toLocaleString() + " CCを引き継いだよ。");
+        notice("ログインしたよ！データを引き継いだよ。");
+        return;
+      }
+      showCloudChoice({
+        uid: user.uid, cloudData: cloudData, cloudTs: cloudTs, guestData: guestData
+      });
+      return;
+    }
+    cloudReserved = {};
+    if(isMeaningfulData(guestData) && meta.uid !== user.uid){
+      showCloudChoice({uid: user.uid, cloudData: null, cloudTs: 0, guestData: guestData});
+      return;
+    }
+    enableCloudSync(user);
+    uploadCloudData();
+    authMessage("ログインしたよ！データはアカウントに保存されるよ。");
+  }).catch(function(){
+    handlingSignIn = false;
+    if(!currentUser || currentUser.uid !== user.uid) return;
+    if(meta.uid === user.uid){
+      /* 以前このアカウントで同期済みなら、オフラインでも同期キューに入れてよい */
+      enableCloudSync(user, "オフラインのため同期待ちだよ。このブラウザに保存して、つながったら自動で同期するよ。");
+    }else{
+      setSyncStatus("今はアカウントのデータを読めなかったよ。ゲストデータでそのまま遊べるよ。ネットにつながったら、もう一度ログインし直してね。");
+      authMessage("ログインはできたけど、データの読み込みに失敗したよ。ゲストデータはそのまま残っているよ。");
+      updateAccountUI();
+    }
+  });
+}
+function showCloudChoice(choice){
+  pendingCloudChoice = choice;
+  cloudReady = false;
+  var hasCloud = !!choice.cloudData;
+  $("cloudChoiceTitle").textContent = hasCloud ? "どちらのデータを使う？" : "ゲストデータを引き継ぐ？";
+  $("cloudChoiceRows").innerHTML = dataSummaryRows("今のゲストデータ", choice.guestData)
+    + (hasCloud ? dataSummaryRows("アカウントのデータ", choice.cloudData) : "");
+  $("cloudChoiceNote").textContent = hasCloud
+    ? "アカウントにもデータが保存されているよ。勝手に上書きはしないから、使う方を選んでね。「アカウントのデータを使う」がおすすめだよ。"
+    : "このアカウントにはまだデータが保存されていないよ。今のゲストデータをアカウントに引き継いで保存する？";
+  $("cloudChoicePrimaryBtn").textContent = hasCloud
+    ? "アカウントのデータを使う（おすすめ）" : "ゲストデータを引き継いで保存する";
+  $("cloudChoiceSecondaryBtn").textContent = hasCloud
+    ? "今のゲストデータでアカウントを置き換える" : "引き継がず、新しく始める";
+  $("cloudChoiceModal").hidden = false;
+  $("cloudChoicePrimaryBtn").focus({preventScroll:true});
+  setSyncStatus("データの引き継ぎ方法を選んでね。選ぶまでは同期しないよ。");
+}
+function closeCloudChoice(){
+  pendingCloudChoice = null;
+  $("cloudChoiceModal").hidden = true;
+}
+$("cloudChoicePrimaryBtn").addEventListener("click", function(){
+  var choice = pendingCloudChoice;
+  if(!choice || !currentUser) return;
+  closeCloudChoice();
+  if(choice.cloudData){
+    applyCloudData(choice.cloudData, choice.cloudTs);
+    enableCloudSync(currentUser);
+    authMessage("アカウントのデータを引き継いだよ！コレクション " + ownedKinds() + "種・"
+      + state.coins.toLocaleString() + " CCだよ。");
+  }else{
+    enableCloudSync(currentUser);
+    uploadCloudData();
+    authMessage("ゲストデータをアカウントに引き継いだよ！別のブラウザでもログインすれば続きが遊べるよ。");
+  }
+  notice("ログインしたよ！データを引き継いだよ。");
+});
+$("cloudChoiceSecondaryBtn").addEventListener("click", function(){
+  var choice = pendingCloudChoice;
+  if(!choice || !currentUser) return;
+  closeCloudChoice();
+  if(choice.cloudData){
+    enableCloudSync(currentUser);
+    uploadCloudData();
+    authMessage("今のゲストデータでアカウントを置き換えたよ。");
+  }else{
+    applyCloudData(sanitizeSaveData(null), 0);
+    enableCloudSync(currentUser);
+    uploadCloudData();
+    authMessage("新しく始めるよ。ゲストデータは使わない設定にしたよ。");
+  }
+});
+$("cloudChoiceLaterBtn").addEventListener("click", function(){
+  closeCloudChoice();
+  authMessage("ログインをやめたよ。ゲストデータはそのまま残っているよ。");
+  if(fbAuth) fbAuth.signOut();
+});
+
+/* ---- 認証フォーム ---- */
+function setAuthMode(mode){
+  authMode = mode;
+  $("authTabLogin").setAttribute("aria-selected", mode === "login" ? "true" : "false");
+  $("authTabRegister").setAttribute("aria-selected", mode === "register" ? "true" : "false");
+  $("authSubmitBtn").textContent = mode === "login" ? "ログインする" : "アカウント登録する";
+  $("authPassword").setAttribute("autocomplete", mode === "login" ? "current-password" : "new-password");
+}
+$("authTabLogin").addEventListener("click", function(){ setAuthMode("login"); authMessage(""); });
+$("authTabRegister").addEventListener("click", function(){ setAuthMode("register"); authMessage(""); });
+function firebaseErrorMessage(err){
+  var code = err && err.code ? err.code : "";
+  var map = {
+    "auth/invalid-email": "メールアドレスの形が違うみたい。確認してね。",
+    "auth/missing-email": "メールアドレスを入力してね。",
+    "auth/missing-password": "パスワードを入力してね。",
+    "auth/weak-password": "パスワードは6文字以上にしてね。",
+    "auth/email-already-in-use": "そのメールアドレスはもう登録されているよ。「ログイン」タブからログインしてね。",
+    "auth/invalid-credential": "メールアドレスかパスワードが違うみたい。初めての人は「新規登録」タブから登録してね。",
+    "auth/user-not-found": "そのメールアドレスのアカウントが見つからなかったよ。初めての人は「新規登録」タブから登録してね。",
+    "auth/wrong-password": "パスワードが違うみたい。忘れたら下の再設定メールを使ってね。",
+    "auth/too-many-requests": "試行回数が多すぎるみたい。少し待ってからもう一度試してね。",
+    "auth/network-request-failed": "ネットにつながっていないみたい。接続を確認してね。ゲストではそのまま遊べるよ。",
+    "auth/operation-not-allowed": "メール／パスワードのログインが有効になっていないみたい。",
+    "auth/unauthorized-domain": "このサイトのドメインがFirebaseで許可されていないみたい。FirebaseコンソールのAuthentication→設定→承認済みドメインに、このサイトのドメインを追加してね。",
+    "permission-denied": "Firestoreのセキュリティルールで止められたよ。ルールの更新が必要かもしれないよ。"
+  };
+  return map[code] || "うまくいかなかったよ。もう一度試してね。ゲストではそのまま遊べるよ。";
+}
+function setAuthBusy(busy){
+  authBusy = busy;
+  $("authSubmitBtn").disabled = busy;
+  $("authResetBtn").disabled = busy;
+  $("authEmail").disabled = busy;
+  $("authPassword").disabled = busy;
+}
+$("authForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  if(authBusy) return;
+  var email = $("authEmail").value.trim();
+  var password = $("authPassword").value;
+  if(!email || email.indexOf("@") < 1){ authMessage("メールアドレスを入力してね。"); return; }
+  if(password.length < 6){ authMessage("パスワードは6文字以上にしてね。"); return; }
+  if(!firebaseReady || !fbAuth){
+    authMessage("今はログイン機能に接続できないよ。ネット接続を確認して、少し待ってから試してね。ゲストではそのまま遊べるよ。");
+    loadFirebaseSdk();
+    return;
+  }
+  setAuthBusy(true);
+  authMessage(authMode === "register" ? "アカウントを作っているよ…" : "ログインしているよ…");
+  var promise = authMode === "register"
+    ? fbAuth.createUserWithEmailAndPassword(email, password)
+    : fbAuth.signInWithEmailAndPassword(email, password);
+  promise.then(function(){
+    setAuthBusy(false);
+    $("authPassword").value = "";
+    /* 続きは onAuthStateChanged → handleSignedIn で行う */
+  }).catch(function(err){
+    setAuthBusy(false);
+    authMessage(firebaseErrorMessage(err));
+  });
+});
+$("authResetBtn").addEventListener("click", function(){
+  if(authBusy) return;
+  var email = $("authEmail").value.trim();
+  if(!email || email.indexOf("@") < 1){
+    authMessage("再設定メールを送るメールアドレスを、上の欄に入力してね。");
+    $("authEmail").focus();
+    return;
+  }
+  if(!firebaseReady || !fbAuth){
+    authMessage("今はログイン機能に接続できないよ。ネット接続を確認してね。");
+    loadFirebaseSdk();
+    return;
+  }
+  setAuthBusy(true);
+  fbAuth.sendPasswordResetEmail(email).then(function(){
+    setAuthBusy(false);
+    authMessage("パスワード再設定メールを送ったよ。メールの中のリンクから新しいパスワードを設定してね。届かないときは迷惑メールも確認してね。");
+  }).catch(function(err){
+    setAuthBusy(false);
+    if(err && (err.code === "auth/user-not-found" || err.code === "auth/invalid-credential")){
+      authMessage("登録されているメールアドレスなら、パスワード再設定メールが届くよ。迷惑メールも確認してね。");
+    }else{
+      authMessage(firebaseErrorMessage(err));
+    }
+  });
+});
+$("authLogoutBtn").addEventListener("click", function(){
+  if(!fbAuth) return;
+  var btn = $("authLogoutBtn");
+  btn.disabled = true;
+  var flush = cloudReady ? uploadCloudData() : Promise.resolve(false);
+  Promise.race([flush, new Promise(function(r){ setTimeout(r, 3000); })])
+    .then(function(){ return fbAuth.signOut(); })
+    .then(function(){
+      btn.disabled = false;
+      authMessage("ログアウトしたよ。データはアカウントに保存されているから、またログインすれば引き継げるよ。今のデータのままゲストでも遊べるよ。");
+      notice("ログアウトしたよ。ゲストでそのまま遊べるよ。");
+    })
+    .catch(function(){
+      btn.disabled = false;
+      authMessage("ログアウトに失敗したよ。もう一度試してね。");
+    });
+});
+$("accountBtn").addEventListener("click", function(){
+  showView("menu");
+  setTimeout(function(){
+    var panel = $("accountPanel");
+    if(panel) panel.scrollIntoView({behavior:"smooth", block:"start"});
+    if(!currentUser) $("authEmail").focus({preventScroll:true});
+  }, 60);
+});
+$("friendsLoginBtn").addEventListener("click", function(){
+  showView("menu");
+  setTimeout(function(){
+    var panel = $("accountPanel");
+    if(panel) panel.scrollIntoView({behavior:"smooth", block:"start"});
+    $("authEmail").focus({preventScroll:true});
+  }, 60);
+});
+document.addEventListener("visibilitychange", function(){
+  if(document.visibilityState === "hidden" && currentUser && cloudReady){
+    if(cloudSaveTimer){ clearTimeout(cloudSaveTimer); cloudSaveTimer = null; }
+    uploadCloudData();
+  }
+});
+
+/* ---- Firebase SDKの読み込み（失敗してもゲストで遊べる） ---- */
+var firebaseLoading = false;
+function loadFirebaseSdk(){
+  if(firebaseReady || firebaseLoading) return;
+  if(typeof firebase !== "undefined" && firebase.initializeApp){ initFirebase(); return; }
+  firebaseLoading = true;
+  var base = "https://www.gstatic.com/firebasejs/10.14.1/";
+  var files = ["firebase-app-compat.js", "firebase-auth-compat.js", "firebase-firestore-compat.js"];
+  var i = 0;
+  function next(){
+    if(i >= files.length){
+      firebaseLoading = false;
+      initFirebase();
+      return;
+    }
+    var script = document.createElement("script");
+    script.src = base + files[i++];
+    script.onload = next;
+    script.onerror = function(){
+      firebaseLoading = false;
+      firebaseLoadFailed = true;
+      setSyncStatus("今はログイン機能に接続できないよ。ゲストでそのまま遊べるよ。");
+      updateAccountUI();
+    };
+    document.head.appendChild(script);
+  }
+  next();
+}
+function initFirebase(){
+  if(firebaseReady) return;
+  try{
+    if(!firebase.apps || !firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
+    fbAuth = firebase.auth();
+    fbDb = firebase.firestore();
+    try{
+      fbDb.enablePersistence({synchronizeTabs:true}).catch(function(){});
+    }catch(e){}
+    firebaseReady = true;
+    firebaseLoadFailed = false;
+    fbAuth.onAuthStateChanged(function(user){
+      if(user){
+        if(!currentUser || currentUser.uid !== user.uid) handleSignedIn(user);
+      }else{
+        var wasLoggedIn = !!currentUser;
+        currentUser = null;
+        cloudReady = false;
+        pendingRemote = null;
+        if(cloudUnsubscribe){ cloudUnsubscribe(); cloudUnsubscribe = null; }
+        stopSocial();
+        clearCloudMeta();
+        syncStatusText = "";
+        setSyncStatus("ログインすると自動で同期されるよ。");
+        updateAccountUI();
+        if(view === "friends") renderSocial();
+        if(wasLoggedIn) renderHead();
+      }
+    });
+  }catch(e){
+    firebaseLoadFailed = true;
+    setSyncStatus("今はログイン機能に接続できないよ。ゲストでそのまま遊べるよ。");
+    updateAccountUI();
+  }
+}
+window.addEventListener("online", function(){
+  if(firebaseLoadFailed){ firebaseLoadFailed = false; loadFirebaseSdk(); }
+  else if(currentUser && !cloudReady && !pendingCloudChoice && fbDb) handleSignedIn(currentUser);
+  else if(currentUser && cloudReady) uploadCloudData();
+});
+window.addEventListener("offline", function(){
+  if(currentUser) setSyncStatus("オフラインだよ。データはこのブラウザに保存して、つながったら自動で同期するよ。");
+});
+
+/* ================================================================
+   フレンド・メッセージ・カード交換・ブロック
+   ================================================================ */
+function pairId(a, b){ return [a, b].sort().join("_"); }
+function otherUid(users){
+  return users.filter(function(u){ return u !== currentUser.uid; })[0] || "";
+}
+function formatFriendCode(code){
+  code = String(code || "").replace(/[^A-Za-z0-9]/g, "").toUpperCase();
+  return code.length === 8 ? code.slice(0,4) + "-" + code.slice(4) : code;
+}
+function normalizeFriendCode(code){
+  return String(code || "").replace(/[^A-Za-z0-9]/g, "").toUpperCase();
+}
+function randomFriendCode(){
+  var chars = "ABCDEFGHJKMNPQRSTUVWXYZ23456789", out = "";
+  for(var i = 0; i < 8; i++) out += chars[Math.floor(Math.random() * chars.length)];
+  return out;
+}
+function profileName(uid){
+  var p = profileCache[uid];
+  return p && p.name ? p.name : "プレイヤー";
+}
+function profileCode(uid){
+  var p = profileCache[uid];
+  return p && p.code ? formatFriendCode(p.code) : "";
+}
+function fetchProfile(uid){
+  if(profileCache[uid]) return Promise.resolve(profileCache[uid]);
+  return fbDb.collection("profiles").doc(uid).get().then(function(snap){
+    var p = snap.exists ? snap.data() : {uid:uid, name:"プレイヤー", code:""};
+    profileCache[uid] = p;
+    return p;
+  }).catch(function(){
+    return {uid:uid, name:"プレイヤー", code:""};
+  });
+}
+function fetchProfiles(uids){
+  var uniq = {};
+  uids.forEach(function(u){ if(u) uniq[u] = true; });
+  return Promise.all(Object.keys(uniq).map(fetchProfile));
+}
+function ensureProfile(){
+  var uid = currentUser.uid;
+  return fbDb.collection("profiles").doc(uid).get().then(function(snap){
+    if(snap.exists){
+      myProfile = snap.data();
+      profileCache[uid] = myProfile;
+      return myProfile;
+    }
+    /* フレンドコードを codes/{code} で確保してからプロフィールを作る */
+    function tryCreate(attempt){
+      var code = randomFriendCode();
+      var profile = {
+        uid: uid, code: code, name: "プレイヤー",
+        createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+      };
+      var batch = fbDb.batch();
+      batch.set(fbDb.collection("codes").doc(code), {
+        uid: uid, createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+      batch.set(fbDb.collection("profiles").doc(uid), profile);
+      return batch.commit().then(function(){
+        myProfile = {uid:uid, code:code, name:"プレイヤー"};
+        profileCache[uid] = myProfile;
+        return myProfile;
+      }).catch(function(err){
+        if(attempt < 5 && err && err.code !== "permission-denied") return tryCreate(attempt + 1);
+        throw err;
+      });
+    }
+    return tryCreate(0);
+  });
+}
+function socialError(err){
+  if(err && err.code === "permission-denied"){
+    return "Firestoreのセキュリティルールで止められたよ。フレンド機能用のルール更新が必要かもしれないよ。";
+  }
+  if(err && err.code === "unavailable"){
+    return "ネットにつながっていないみたい。接続を確認してね。";
+  }
+  return "うまくいかなかったよ。もう一度試してね。";
+}
+function initSocial(){
+  if(!currentUser || !fbDb || socialReady) { renderSocial(); return; }
+  ensureProfile().then(function(){
+    if(!currentUser) return;
+    socialReady = true;
+    startSocialListeners();
+    reconcileSocial();
+    renderSocial();
+  }).catch(function(err){
+    socialMessage(socialError(err));
+    renderSocial();
+  });
+}
+function stopSocial(){
+  socialUnsubs.forEach(function(u){ try{ u(); }catch(e){} });
+  socialUnsubs = [];
+  if(chatUnsub){ chatUnsub(); chatUnsub = null; }
+  socialReady = false;
+  myProfile = null;
+  socialFriends = []; socialIncomingReq = []; socialOutgoingReq = [];
+  socialIncomingTrades = []; socialOutgoingTrades = []; socialChats = []; socialBlocks = [];
+  chatFriendUid = null; chatMessages = [];
+  confirmArmed = {};
+}
+function docsToList(snap){
+  var list = [];
+  snap.forEach(function(doc){
+    var d = doc.data() || {};
+    d._id = doc.id;
+    list.push(d);
+  });
+  list.sort(function(a,b){ return tsMillis(b.createdAt || b.updatedAt) - tsMillis(a.createdAt || a.updatedAt); });
+  return list;
+}
+function startSocialListeners(){
+  var uid = currentUser.uid;
+  function listen(query, apply){
+    var unsub = query.onSnapshot(function(snap){
+      apply(docsToList(snap));
+    }, function(err){
+      socialMessage(socialError(err));
+    });
+    socialUnsubs.push(unsub);
+  }
+  listen(fbDb.collection("friendships").where("users", "array-contains", uid), function(list){
+    socialFriends = list;
+    fetchProfiles(list.map(function(f){ return otherUid(f.users); })).then(renderSocial);
+    renderSocial();
+  });
+  listen(fbDb.collection("friendRequests").where("toUid", "==", uid).where("status", "==", "pending"),
+    function(list){
+      socialIncomingReq = list;
+      fetchProfiles(list.map(function(r){ return r.fromUid; })).then(renderSocial);
+      renderSocial();
+    });
+  listen(fbDb.collection("friendRequests").where("fromUid", "==", uid).where("status", "==", "pending"),
+    function(list){
+      socialOutgoingReq = list;
+      fetchProfiles(list.map(function(r){ return r.toUid; })).then(renderSocial);
+      renderSocial();
+    });
+  listen(fbDb.collection("trades").where("toUid", "==", uid).where("status", "==", "pending"),
+    function(list){
+      socialIncomingTrades = list;
+      fetchProfiles(list.map(function(t){ return t.fromUid; })).then(renderSocial);
+      renderSocial();
+    });
+  listen(fbDb.collection("trades").where("fromUid", "==", uid), function(list){
+    socialOutgoingTrades = list.slice(0, 30);
+    fetchProfiles(list.map(function(t){ return t.toUid; })).then(renderSocial);
+    renderSocial();
+    /* 承認された交換は自分の所持枚数へ反映する／終わった交換の確保を外す */
+    list.forEach(function(t){
+      if(t.status === "accepted" && !t.fromApplied) applyAcceptedTrade(t);
+      else if((t.status === "rejected" || t.status === "cancelled" || t.status === "completed")
+          && cloudReserved[t._id]) releaseReservation(t._id);
+    });
+  });
+  listen(fbDb.collection("chats").where("users", "array-contains", uid), function(list){
+    socialChats = list;
+    renderSocial();
+  });
+  listen(fbDb.collection("blocks").where("blockerUid", "==", uid), function(list){
+    socialBlocks = list;
+    fetchProfiles(list.map(function(b){ return b.blockedUid; })).then(renderSocial);
+    renderSocial();
+  });
+}
+function reconcileSocial(){
+  /* 承認済み申請なのにフレンド関係が無い場合に補う */
+  var uid = currentUser.uid;
+  fbDb.collection("friendRequests").where("toUid", "==", uid).where("status", "==", "accepted")
+    .get().then(function(snap){
+      snap.forEach(function(doc){
+        var r = doc.data();
+        ensureFriendship(r.fromUid, doc.id);
+      });
+    }).catch(function(){});
+  fbDb.collection("friendRequests").where("fromUid", "==", uid).where("status", "==", "accepted")
+    .get().then(function(snap){
+      snap.forEach(function(doc){
+        var r = doc.data();
+        ensureFriendship(r.toUid, doc.id);
+      });
+    }).catch(function(){});
+}
+function ensureFriendship(other, requestId){
+  var id = pairId(currentUser.uid, other);
+  var ref = fbDb.collection("friendships").doc(id);
+  return ref.get().then(function(snap){
+    if(snap.exists) return;
+    return ref.set({
+      users: [currentUser.uid, other].sort(),
+      requestId: requestId,
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+  }).catch(function(){});
+}
+function isFriend(uid){
+  return socialFriends.some(function(f){ return otherUid(f.users) === uid; });
+}
+function isBlockedByMe(uid){
+  return socialBlocks.some(function(b){ return b.blockedUid === uid; });
+}
+function reservedCountFor(cardId){
+  return Object.keys(cloudReserved).filter(function(id){ return cloudReserved[id] === cardId; }).length;
+}
+function availableDuplicates(cardId){
+  return Math.max(0, (state.owned[cardId] || 0) - 1 - reservedCountFor(cardId));
+}
+function cardLabelForViewer(cardId){
+  var card = BY_ID[cardId];
+  if(!card) return "カード";
+  if(state.owned[cardId]) return card.rarity + "「" + card.name + "」";
+  return "No." + card.no + "のカード（未入手・シークレット）";
+}
+
+/* ---- フレンド画面の描画 ---- */
+function renderSocial(){
+  updateSocialBadge();
+  if(!currentUser) return;
+  var codeEl = $("myFriendCode");
+  if(codeEl) codeEl.textContent = myProfile ? formatFriendCode(myProfile.code) : "準備中…";
+  var nick = $("nicknameInput");
+  if(nick && myProfile && document.activeElement !== nick) nick.value = myProfile.name || "";
+  renderRequests();
+  renderFriendList();
+  renderTradeForm();
+  renderTrades();
+  renderBlocks();
+  renderChat();
+}
+function emptyNote(text){ return '<p class="status">' + esc(text) + "</p>"; }
+function renderRequests(){
+  var inc = $("incomingRequests"), out = $("outgoingRequests");
+  if(!inc || !out) return;
+  inc.innerHTML = socialIncomingReq.length ? socialIncomingReq.map(function(r){
+    return '<div class="social-row"><div class="grow"><div class="name">'
+      + esc(r.fromName || profileName(r.fromUid)) + '</div><div class="meta">コード '
+      + esc(formatFriendCode(r.fromCode || profileCode(r.fromUid))) + "・" + esc(fmtWhen(r.createdAt))
+      + '</div></div><div class="social-btns">'
+      + '<button type="button" class="primary" data-accept-req="' + esc(r._id) + '">承認する</button>'
+      + '<button type="button" data-reject-req="' + esc(r._id) + '">拒否する</button>'
+      + "</div></div>";
+  }).join("") : emptyNote("まだ申請は届いていないよ。");
+  out.innerHTML = socialOutgoingReq.length ? socialOutgoingReq.map(function(r){
+    return '<div class="social-row"><div class="grow"><div class="name">'
+      + esc(r.toName || profileName(r.toUid)) + '</div><div class="meta">コード '
+      + esc(formatFriendCode(r.toCode || profileCode(r.toUid))) + "・承認待ち・" + esc(fmtWhen(r.createdAt))
+      + '</div></div><div class="social-btns">'
+      + '<button type="button" data-cancel-req="' + esc(r._id) + '">申請を取り消す</button>'
+      + "</div></div>";
+  }).join("") : emptyNote("送った申請はないよ。");
+  inc.querySelectorAll("[data-accept-req]").forEach(function(b){
+    b.addEventListener("click", function(){ respondRequest(b.getAttribute("data-accept-req"), true); });
+  });
+  inc.querySelectorAll("[data-reject-req]").forEach(function(b){
+    b.addEventListener("click", function(){ respondRequest(b.getAttribute("data-reject-req"), false); });
+  });
+  out.querySelectorAll("[data-cancel-req]").forEach(function(b){
+    b.addEventListener("click", function(){ cancelRequest(b.getAttribute("data-cancel-req")); });
+  });
+}
+function unreadFor(uid){
+  var chat = socialChats.filter(function(c){ return otherUid(c.users) === uid; })[0];
+  if(!chat || !chat.lastSender || chat.lastSender === currentUser.uid) return 0;
+  var readAt = (chat.lastRead && chat.lastRead[currentUser.uid]) || 0;
+  return tsMillis(chat.updatedAt) > readAt ? 1 : 0;
+}
+function renderFriendList(){
+  var el = $("friendList");
+  if(!el) return;
+  if(!socialFriends.length){
+    el.innerHTML = emptyNote("まだフレンドがいないよ。コードを交換して申請してみよう！");
+    return;
+  }
+  el.innerHTML = socialFriends.map(function(f){
+    var uid = otherUid(f.users);
+    var unread = unreadFor(uid);
+    var armedBlock = confirmArmed["block:" + uid];
+    var armedRemove = confirmArmed["remove:" + uid];
+    return '<div class="social-row"><div class="grow"><div class="name">'
+      + esc(profileName(uid)) + (unread ? ' <span class="unread-dot">新着</span>' : "")
+      + '</div><div class="meta">コード ' + esc(profileCode(uid)) + "</div></div>"
+      + '<div class="social-btns">'
+      + '<button type="button" class="primary" data-chat="' + esc(uid) + '">メッセージ</button>'
+      + '<button type="button" class="gold" data-trade-with="' + esc(uid) + '">カード交換</button>'
+      + '<button type="button" data-remove-friend="' + esc(uid) + '">'
+      + (armedRemove ? "本当に解除する？" : "フレンド解除") + "</button>"
+      + '<button type="button" class="danger" data-block="' + esc(uid) + '">'
+      + (armedBlock ? "本当にブロックする？" : "ブロック") + "</button>"
+      + "</div></div>";
+  }).join("");
+  el.querySelectorAll("[data-chat]").forEach(function(b){
+    b.addEventListener("click", function(){ openChat(b.getAttribute("data-chat")); });
+  });
+  el.querySelectorAll("[data-trade-with]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var sel = $("tradeFriendSelect");
+      if(sel) sel.value = b.getAttribute("data-trade-with");
+      $("tradePanel").scrollIntoView({behavior:"smooth", block:"start"});
+    });
+  });
+  el.querySelectorAll("[data-remove-friend]").forEach(function(b){
+    b.addEventListener("click", function(){ removeFriend(b.getAttribute("data-remove-friend")); });
+  });
+  el.querySelectorAll("[data-block]").forEach(function(b){
+    b.addEventListener("click", function(){ blockUser(b.getAttribute("data-block")); });
+  });
+}
+function renderBlocks(){
+  var el = $("blockList");
+  if(!el) return;
+  el.innerHTML = socialBlocks.length ? socialBlocks.map(function(b){
+    return '<div class="social-row"><div class="grow"><div class="name">'
+      + esc(profileName(b.blockedUid)) + '</div><div class="meta">コード '
+      + esc(profileCode(b.blockedUid)) + '</div></div><div class="social-btns">'
+      + '<button type="button" data-unblock="' + esc(b.blockedUid) + '">ブロック解除</button>'
+      + "</div></div>";
+  }).join("") : emptyNote("ブロックしている人はいないよ。");
+  el.querySelectorAll("[data-unblock]").forEach(function(btn){
+    btn.addEventListener("click", function(){ unblockUser(btn.getAttribute("data-unblock")); });
+  });
+}
+function renderTradeForm(){
+  var friendSel = $("tradeFriendSelect"), offerSel = $("tradeOfferSelect"), reqSel = $("tradeRequestSelect");
+  if(!friendSel || !offerSel || !reqSel) return;
+  var keepFriend = friendSel.value, keepOffer = offerSel.value, keepReq = reqSel.value;
+  friendSel.innerHTML = socialFriends.length
+    ? socialFriends.map(function(f){
+        var uid = otherUid(f.users);
+        return '<option value="' + esc(uid) + '">' + esc(profileName(uid))
+          + "（" + esc(profileCode(uid)) + "）</option>";
+      }).join("")
+    : '<option value="">フレンドがいないよ</option>';
+  var offers = CARDS.filter(function(c){ return availableDuplicates(c.id) > 0; });
+  offerSel.innerHTML = offers.length
+    ? offers.map(function(c){
+        return '<option value="' + esc(c.id) + '">' + esc(c.rarity + "「" + c.name + "」")
+          + "（所持" + state.owned[c.id] + "枚・出せる" + availableDuplicates(c.id) + "枚）</option>";
+      }).join("")
+    : '<option value="">出せるダブりカードがないよ</option>';
+  reqSel.innerHTML = CARDS.map(function(c){
+    var label = state.owned[c.id]
+      ? c.rarity + "「" + c.name + "」（所持" + state.owned[c.id] + "枚）"
+      : "No." + c.no + "のカード（未入手・シークレット）";
+    return '<option value="' + esc(c.id) + '">' + esc(label) + "</option>";
+  }).join("");
+  if(keepFriend) friendSel.value = keepFriend;
+  if(keepOffer) offerSel.value = keepOffer;
+  if(keepReq) reqSel.value = keepReq;
+  $("tradeSubmitBtn").disabled = !socialFriends.length || !offers.length;
+}
+function tradeStatusLabel(t, mine){
+  var map = {
+    pending: mine ? "相手の返事待ち" : "返事待ち",
+    accepted: "承認済み（反映中）",
+    rejected: "拒否された",
+    cancelled: "キャンセル済み",
+    completed: "交換完了"
+  };
+  return map[t.status] || t.status;
+}
+function renderTrades(){
+  var inc = $("incomingTrades"), out = $("outgoingTrades");
+  if(!inc || !out) return;
+  inc.innerHTML = socialIncomingTrades.length ? socialIncomingTrades.map(function(t){
+    var canAccept = availableDuplicates(t.requestCardId) > 0;
+    return '<div class="social-row"><div class="grow"><div class="name">'
+      + esc(t.fromName || profileName(t.fromUid)) + " からの提案</div>"
+      + '<div class="trade-cards"><span>もらえる：' + esc(cardLabelForViewer(t.offerCardId)) + "</span>"
+      + '<span class="trade-arrow">⇄</span><span>わたす：' + esc(cardLabelForViewer(t.requestCardId))
+      + "（所持" + (state.owned[t.requestCardId] || 0) + "枚）</span></div>"
+      + '<div class="meta">' + esc(fmtWhen(t.createdAt))
+      + (canAccept ? "" : "・わたすカードのダブりがないと承認できないよ") + "</div></div>"
+      + '<div class="social-btns">'
+      + '<button type="button" class="primary" data-accept-trade="' + esc(t._id) + '"'
+      + (canAccept ? "" : " disabled") + ">承認して交換する</button>"
+      + '<button type="button" data-reject-trade="' + esc(t._id) + '">拒否する</button>'
+      + "</div></div>";
+  }).join("") : emptyNote("届いた提案はないよ。");
+  out.innerHTML = socialOutgoingTrades.length ? socialOutgoingTrades.map(function(t){
+    return '<div class="social-row"><div class="grow"><div class="name">'
+      + esc(t.toName || profileName(t.toUid)) + " への提案</div>"
+      + '<div class="trade-cards"><span>出す：' + esc(cardLabelForViewer(t.offerCardId)) + "</span>"
+      + '<span class="trade-arrow">⇄</span><span>欲しい：' + esc(cardLabelForViewer(t.requestCardId))
+      + "</span></div>"
+      + '<div class="meta">' + esc(tradeStatusLabel(t, true)) + "・" + esc(fmtWhen(t.createdAt)) + "</div></div>"
+      + '<div class="social-btns">'
+      + (t.status === "pending"
+          ? '<button type="button" data-cancel-trade="' + esc(t._id) + '">キャンセルする</button>' : "")
+      + "</div></div>";
+  }).join("") : emptyNote("送った提案はないよ。");
+  inc.querySelectorAll("[data-accept-trade]").forEach(function(b){
+    b.addEventListener("click", function(){ acceptTrade(b.getAttribute("data-accept-trade")); });
+  });
+  inc.querySelectorAll("[data-reject-trade]").forEach(function(b){
+    b.addEventListener("click", function(){ rejectTrade(b.getAttribute("data-reject-trade")); });
+  });
+  out.querySelectorAll("[data-cancel-trade]").forEach(function(b){
+    b.addEventListener("click", function(){ cancelTrade(b.getAttribute("data-cancel-trade")); });
+  });
+}
+function renderChat(){
+  var panel = $("chatPanel");
+  if(!panel) return;
+  if(!chatFriendUid){ panel.hidden = true; return; }
+  panel.hidden = false;
+  $("chatTitle").textContent = profileName(chatFriendUid) + " とのメッセージ";
+  var list = $("chatList");
+  list.innerHTML = chatMessages.length ? chatMessages.map(function(m){
+    var mine = m.fromUid === currentUser.uid;
+    return '<div class="chat-msg' + (mine ? " mine" : "") + '">' + esc(m.text)
+      + '<span class="when">' + esc(fmtWhen(m.createdAt)) + "</span></div>";
+  }).join("") : emptyNote("まだメッセージはないよ。最初の一言を送ってみよう！");
+  list.scrollTop = list.scrollHeight;
+}
+
+/* ---- フレンド申請まわり ---- */
+$("copyFriendCodeBtn").addEventListener("click", function(){
+  if(!myProfile){ socialMessage("フレンドコードを準備中だよ。少し待ってね。"); return; }
+  var code = formatFriendCode(myProfile.code);
+  function done(){ socialMessage("フレンドコード " + code + " をコピーしたよ！友だちに教えてね。"); }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(code).then(done, function(){
+      socialMessage("コピーできなかったよ。コードは " + code + " だよ。");
+    });
+  }else{
+    socialMessage("フレンドコードは " + code + " だよ。");
+  }
+});
+$("refreshSocialBtn").addEventListener("click", function(){
+  if(!currentUser){ socialMessage("ログインすると使えるよ。"); return; }
+  if(!cloudReady && !pendingCloudChoice && fbDb) handleSignedIn(currentUser);
+  else if(!socialReady) initSocial();
+  socialMessage("最新の状態に更新したよ。");
+  renderSocial();
+});
+$("nicknameForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  if(!currentUser || !myProfile){ socialMessage("ログインしてから試してね。"); return; }
+  var name = $("nicknameInput").value.trim().slice(0, 16);
+  if(!name){ socialMessage("ニックネームを入力してね。"); return; }
+  fbDb.collection("profiles").doc(currentUser.uid).set({
+    name: name, updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+  }, {merge:true}).then(function(){
+    myProfile.name = name;
+    profileCache[currentUser.uid] = myProfile;
+    socialMessage("ニックネームを「" + name + "」に保存したよ。");
+    renderSocial();
+  }).catch(function(err){ socialMessage(socialError(err)); });
+});
+$("friendSearchForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  if(!currentUser){ socialMessage("ログインすると使えるよ。"); return; }
+  var code = normalizeFriendCode($("friendCodeInput").value);
+  var result = $("friendSearchResult");
+  if(code.length !== 8){
+    result.innerHTML = emptyNote("フレンドコードは8文字だよ。ハイフンはあってもなくても大丈夫。");
+    return;
+  }
+  result.innerHTML = emptyNote("探しているよ…");
+  fbDb.collection("profiles").where("code", "==", code).limit(5).get().then(function(snap){
+    if(snap.empty){
+      result.innerHTML = emptyNote("そのコードの人が見つからなかったよ。コードを確認してね。");
+      return;
+    }
+    var found = null;
+    snap.forEach(function(doc){ if(!found) found = doc.data(); });
+    profileCache[found.uid] = found;
+    if(found.uid === currentUser.uid){
+      result.innerHTML = emptyNote("それは自分のコードだよ！友だちのコードを入力してね。");
+      return;
+    }
+    var already = isFriend(found.uid);
+    var sent = socialOutgoingReq.some(function(r){ return r.toUid === found.uid; });
+    var received = socialIncomingReq.some(function(r){ return r.fromUid === found.uid; });
+    var blocked = isBlockedByMe(found.uid);
+    var action = "";
+    if(blocked) action = '<span class="meta">ブロック中だよ。下の「ブロック中」から解除できるよ。</span>';
+    else if(already) action = '<span class="meta">もうフレンドだよ！</span>';
+    else if(sent) action = '<span class="meta">申請済み・承認待ちだよ。</span>';
+    else if(received) action = '<span class="meta">相手から申請が届いているよ。上の「届いた申請」から承認してね。</span>';
+    else action = '<button type="button" class="primary" id="sendRequestBtn">フレンド申請する</button>';
+    result.innerHTML = '<div class="social-row"><div class="grow"><div class="name">'
+      + esc(found.name || "プレイヤー") + '</div><div class="meta">コード '
+      + esc(formatFriendCode(found.code)) + '</div></div><div class="social-btns">'
+      + action + "</div></div>";
+    var btn = $("sendRequestBtn");
+    if(btn) btn.addEventListener("click", function(){ sendFriendRequest(found); });
+  }).catch(function(err){
+    result.innerHTML = emptyNote(socialError(err));
+  });
+});
+function sendFriendRequest(target){
+  if(!myProfile){ socialMessage("準備中だよ。少し待ってから試してね。"); return; }
+  fbDb.collection("friendRequests").add({
+    fromUid: currentUser.uid, toUid: target.uid,
+    fromName: myProfile.name || "プレイヤー", fromCode: myProfile.code,
+    toName: target.name || "プレイヤー", toCode: target.code,
+    status: "pending",
+    createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+  }).then(function(){
+    socialMessage((target.name || "相手") + " にフレンド申請を送ったよ。承認されたらフレンド一覧に出るよ。");
+    $("friendSearchResult").innerHTML = emptyNote("申請済み・承認待ちだよ。");
+  }).catch(function(err){ socialMessage(socialError(err)); });
+}
+function respondRequest(id, accept){
+  var req = socialIncomingReq.filter(function(r){ return r._id === id; })[0];
+  if(!req) return;
+  fbDb.collection("friendRequests").doc(id).set({
+    status: accept ? "accepted" : "rejected",
+    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+  }, {merge:true}).then(function(){
+    if(accept){
+      return ensureFriendship(req.fromUid, id).then(function(){
+        socialMessage((req.fromName || "相手") + " とフレンドになったよ！メッセージやカード交換ができるよ。");
+        notice("フレンドが増えたよ！");
+      });
+    }
+    socialMessage("申請を拒否したよ。");
+  }).catch(function(err){ socialMessage(socialError(err)); });
+}
+function cancelRequest(id){
+  fbDb.collection("friendRequests").doc(id).set({
+    status: "cancelled",
+    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+  }, {merge:true}).then(function(){
+    socialMessage("申請を取り消したよ。");
+  }).catch(function(err){ socialMessage(socialError(err)); });
+}
+function armConfirm(key){
+  if(confirmArmed[key]){ delete confirmArmed[key]; return true; }
+  confirmArmed[key] = true;
+  setTimeout(function(){ delete confirmArmed[key]; renderSocial(); }, 4000);
+  renderSocial();
+  return false;
+}
+function removeFriend(uid){
+  if(!armConfirm("remove:" + uid)){
+    socialMessage("フレンド解除は、もう一度ボタンを押すと実行されるよ。");
+    return;
+  }
+  fbDb.collection("friendships").doc(pairId(currentUser.uid, uid)).delete().then(function(){
+    if(chatFriendUid === uid) closeChat();
+    socialMessage(profileName(uid) + " とのフレンドを解除したよ。");
+  }).catch(function(err){ socialMessage(socialError(err)); });
+}
+function blockUser(uid){
+  if(!armConfirm("block:" + uid)){
+    socialMessage("ブロックすると、相手とは申請・メッセージ・交換ができなくなるよ。よければもう一度押してね。");
+    return;
+  }
+  var batch = fbDb.batch();
+  batch.set(fbDb.collection("blocks").doc(currentUser.uid + "_" + uid), {
+    blockerUid: currentUser.uid, blockedUid: uid,
+    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+  });
+  batch.delete(fbDb.collection("friendships").doc(pairId(currentUser.uid, uid)));
+  batch.commit().then(function(){
+    if(chatFriendUid === uid) closeChat();
+    socialMessage(profileName(uid) + " をブロックしたよ。下の「ブロック中」から解除できるよ。");
+  }).catch(function(err){ socialMessage(socialError(err)); });
+}
+function unblockUser(uid){
+  fbDb.collection("blocks").doc(currentUser.uid + "_" + uid).delete().then(function(){
+    socialMessage(profileName(uid) + " のブロックを解除したよ。フレンドに戻るには、もう一度申請・承認が必要だよ。");
+  }).catch(function(err){ socialMessage(socialError(err)); });
+}
+
+/* ---- メッセージ ---- */
+function openChat(uid){
+  chatFriendUid = uid;
+  chatMessages = [];
+  renderChat();
+  $("chatPanel").scrollIntoView({behavior:"smooth", block:"start"});
+  if(chatUnsub) chatUnsub();
+  var id = pairId(currentUser.uid, uid);
+  /* チャットの箱を先に作ってからメッセージを読む（ルール判定のため） */
+  fbDb.collection("chats").doc(id).set({
+    users: [currentUser.uid, uid].sort()
+  }, {merge:true}).catch(function(err){ socialMessage(socialError(err)); });
+  chatUnsub = fbDb.collection("chats").doc(id).collection("messages")
+    .orderBy("createdAt", "asc").limitToLast(100)
+    .onSnapshot(function(snap){
+      chatMessages = [];
+      snap.forEach(function(doc){
+        var d = doc.data() || {}; d._id = doc.id;
+        chatMessages.push(d);
+      });
+      renderChat();
+      markChatRead(uid);
+    }, function(err){ socialMessage(socialError(err)); });
+  markChatRead(uid);
+}
+function markChatRead(uid){
+  var id = pairId(currentUser.uid, uid);
+  var chat = socialChats.filter(function(c){ return c._id === id; })[0];
+  if(!chat) return;
+  var readAt = (chat.lastRead && chat.lastRead[currentUser.uid]) || 0;
+  if(tsMillis(chat.updatedAt) <= readAt) return;
+  var update = {};
+  update["lastRead." + currentUser.uid] = Date.now();
+  fbDb.collection("chats").doc(id).set(update, {merge:true}).catch(function(){});
+}
+function closeChat(){
+  chatFriendUid = null;
+  chatMessages = [];
+  if(chatUnsub){ chatUnsub(); chatUnsub = null; }
+  renderChat();
+}
+$("chatCloseBtn").addEventListener("click", closeChat);
+$("chatTradeBtn").addEventListener("click", function(){
+  if(chatFriendUid){
+    var sel = $("tradeFriendSelect");
+    if(sel) sel.value = chatFriendUid;
+  }
+  $("tradePanel").scrollIntoView({behavior:"smooth", block:"start"});
+});
+$("chatForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  if(!currentUser || !chatFriendUid) return;
+  var text = $("chatInput").value.trim().slice(0, 500);
+  if(!text) return;
+  if(!isFriend(chatFriendUid)){
+    socialMessage("フレンド同士だけメッセージできるよ。");
+    return;
+  }
+  var id = pairId(currentUser.uid, chatFriendUid);
+  var chatRef = fbDb.collection("chats").doc(id);
+  var btn = $("chatSendBtn");
+  btn.disabled = true;
+  var batch = fbDb.batch();
+  batch.set(chatRef, {
+    users: [currentUser.uid, chatFriendUid].sort(),
+    lastMessage: text.slice(0, 80),
+    lastSender: currentUser.uid,
+    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+  }, {merge:true});
+  batch.set(chatRef.collection("messages").doc(), {
+    fromUid: currentUser.uid, toUid: chatFriendUid, text: text,
+    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+  });
+  batch.commit().then(function(){
+    btn.disabled = false;
+    $("chatInput").value = "";
+  }).catch(function(err){
+    btn.disabled = false;
+    socialMessage(socialError(err));
+  });
+});
+
+/* ---- カード交換 ----
+   出すカードはダブり（2枚以上）だけ。提案時に自分のダブりを1枚確保し、
+   承認した相手が自分の所持枚数を増減、提案者は次に開いたとき
+   （またはその場で）自分の所持枚数を増減して完了する。 */
+$("tradeForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  if(!currentUser || !myProfile) return;
+  var toUid = $("tradeFriendSelect").value;
+  var offerId = $("tradeOfferSelect").value;
+  var requestId = $("tradeRequestSelect").value;
+  if(!toUid || !isFriend(toUid)){ socialMessage("交換するフレンドを選んでね。"); return; }
+  if(!offerId || availableDuplicates(offerId) <= 0){
+    socialMessage("出すカードは、ダブっているカード（2枚以上）から選んでね。持っていないカードは出せないよ。");
+    return;
+  }
+  if(!requestId){ socialMessage("欲しいカードを選んでね。"); return; }
+  if(offerId === requestId){ socialMessage("出すカードと欲しいカードが同じだよ。別のカードを選んでね。"); return; }
+  var tradeRef = fbDb.collection("trades").doc();
+  var reserved = {};
+  Object.keys(cloudReserved).forEach(function(k){ reserved[k] = cloudReserved[k]; });
+  reserved[tradeRef.id] = offerId;
+  var btn = $("tradeSubmitBtn");
+  btn.disabled = true;
+  var batch = fbDb.batch();
+  batch.set(tradeRef, {
+    fromUid: currentUser.uid, toUid: toUid,
+    fromName: myProfile.name || "プレイヤー", toName: profileName(toUid),
+    offerCardId: offerId, requestCardId: requestId,
+    status: "pending", fromApplied: false, toApplied: false,
+    createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+  });
+  batch.set(fbDb.collection("users").doc(currentUser.uid), {
+    reservedTrades: reserved
+  }, {merge:true});
+  batch.commit().then(function(){
+    btn.disabled = false;
+    cloudReserved = reserved;
+    socialMessage(profileName(toUid) + " に交換を提案したよ。承認されたら自動で交換が完了するよ。");
+    renderSocial();
+  }).catch(function(err){
+    btn.disabled = false;
+    socialMessage(socialError(err));
+  });
+});
+function acceptTrade(id){
+  var trade = socialIncomingTrades.filter(function(t){ return t._id === id; })[0];
+  if(!trade || !currentUser) return;
+  if(availableDuplicates(trade.requestCardId) <= 0){
+    socialMessage("わたすカードのダブり（2枚以上・他の交換で確保中ではない分）がないと承認できないよ。");
+    return;
+  }
+  if(!BY_ID[trade.offerCardId] || !BY_ID[trade.requestCardId]){
+    socialMessage("この交換のカードが見つからなかったよ。");
+    return;
+  }
+  /* 自分の所持枚数を増減し、交換の承認と一緒に保存する */
+  state.owned[trade.requestCardId]--;
+  if(state.owned[trade.requestCardId] <= 0) delete state.owned[trade.requestCardId];
+  state.owned[trade.offerCardId] = (state.owned[trade.offerCardId] || 0) + 1;
+  try{ localStorage.setItem(SAVE_KEY, JSON.stringify(currentSaveData())); }catch(e){}
+  var ts = Date.now();
+  lastCloudTs = ts;
+  setCloudMeta(currentUser.uid, ts);
+  var batch = fbDb.batch();
+  batch.set(fbDb.collection("trades").doc(id), {
+    status: "accepted", toApplied: true,
+    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+  }, {merge:true});
+  batch.set(fbDb.collection("users").doc(currentUser.uid), {
+    save: currentSaveData(), clientUpdatedAt: ts,
+    updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
+    appVersion: APP_VERSION, email: currentUser.email || null
+  }, {merge:true});
+  batch.commit().then(function(){
+    socialMessage("交換が成立したよ！" + cardLabelForViewer(trade.offerCardId) + " をもらったよ。");
+    notice("カード交換が成立したよ！");
+    rerenderAfterDataChange();
+  }).catch(function(err){
+    /* 失敗したら所持枚数を戻す */
+    state.owned[trade.requestCardId] = (state.owned[trade.requestCardId] || 0) + 1;
+    state.owned[trade.offerCardId]--;
+    if(state.owned[trade.offerCardId] <= 0) delete state.owned[trade.offerCardId];
+    try{ localStorage.setItem(SAVE_KEY, JSON.stringify(currentSaveData())); }catch(e){}
+    socialMessage(socialError(err));
+    rerenderAfterDataChange();
+  });
+}
+function rejectTrade(id){
+  fbDb.collection("trades").doc(id).set({
+    status: "rejected",
+    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+  }, {merge:true}).then(function(){
+    socialMessage("交換の提案を拒否したよ。");
+  }).catch(function(err){ socialMessage(socialError(err)); });
+}
+function cancelTrade(id){
+  var reserved = {};
+  Object.keys(cloudReserved).forEach(function(k){
+    if(k !== id) reserved[k] = cloudReserved[k];
+  });
+  var batch = fbDb.batch();
+  batch.set(fbDb.collection("trades").doc(id), {
+    status: "cancelled",
+    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+  }, {merge:true});
+  batch.set(fbDb.collection("users").doc(currentUser.uid), {
+    reservedTrades: reserved
+  }, {merge:true});
+  batch.commit().then(function(){
+    cloudReserved = reserved;
+    socialMessage("交換の提案をキャンセルしたよ。確保していたダブりは戻ったよ。");
+    renderSocial();
+  }).catch(function(err){ socialMessage(socialError(err)); });
+}
+var applyingTrades = {};
+function applyAcceptedTrade(trade){
+  if(!currentUser || applyingTrades[trade._id]) return;
+  if(!BY_ID[trade.offerCardId] || !BY_ID[trade.requestCardId]) return;
+  if((state.owned[trade.offerCardId] || 0) < 1) return;
+  applyingTrades[trade._id] = true;
+  state.owned[trade.offerCardId]--;
+  if(state.owned[trade.offerCardId] <= 0) delete state.owned[trade.offerCardId];
+  state.owned[trade.requestCardId] = (state.owned[trade.requestCardId] || 0) + 1;
+  try{ localStorage.setItem(SAVE_KEY, JSON.stringify(currentSaveData())); }catch(e){}
+  var reserved = {};
+  Object.keys(cloudReserved).forEach(function(k){
+    if(k !== trade._id) reserved[k] = cloudReserved[k];
+  });
+  var ts = Date.now();
+  lastCloudTs = ts;
+  setCloudMeta(currentUser.uid, ts);
+  var batch = fbDb.batch();
+  batch.set(fbDb.collection("trades").doc(trade._id), {
+    status: "completed", fromApplied: true,
+    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+  }, {merge:true});
+  batch.set(fbDb.collection("users").doc(currentUser.uid), {
+    save: currentSaveData(), clientUpdatedAt: ts, reservedTrades: reserved,
+    updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
+    appVersion: APP_VERSION, email: currentUser.email || null
+  }, {merge:true});
+  batch.commit().then(function(){
+    delete applyingTrades[trade._id];
+    cloudReserved = reserved;
+    socialMessage("交換が完了したよ！" + cardLabelForViewer(trade.requestCardId) + " をもらったよ。");
+    notice("カード交換が完了したよ！");
+    rerenderAfterDataChange();
+  }).catch(function(){
+    delete applyingTrades[trade._id];
+    /* 失敗したら戻して、次回また試す */
+    state.owned[trade.offerCardId] = (state.owned[trade.offerCardId] || 0) + 1;
+    state.owned[trade.requestCardId]--;
+    if(state.owned[trade.requestCardId] <= 0) delete state.owned[trade.requestCardId];
+    try{ localStorage.setItem(SAVE_KEY, JSON.stringify(currentSaveData())); }catch(e){}
+    rerenderAfterDataChange();
+  });
+}
+function releaseReservation(tradeId){
+  if(!currentUser || !fbDb) return;
+  var reserved = {};
+  Object.keys(cloudReserved).forEach(function(k){
+    if(k !== tradeId) reserved[k] = cloudReserved[k];
+  });
+  cloudReserved = reserved;
+  fbDb.collection("users").doc(currentUser.uid).set({
+    reservedTrades: reserved
+  }, {merge:true}).catch(function(){});
+  renderSocial();
+}
+
+setAuthMode("login");
+updateAccountUI();
+loadFirebaseSdk();
+
+
 renderHead();
 renderPacks();
 
@@ -2300,7 +4728,7 @@ $("downloadBtn").addEventListener("click", function(){
     body.classList.remove("opening-mode");
     if(LOADING_HTML) body.insertAdjacentHTML("afterbegin", LOADING_HTML);
     ["packsView"].forEach(function(id){ clone.querySelector("#" + id).hidden = false; });
-    ["dexView", "dailyView", "ccshopView", "itemshopView", "menuView", "openingView", "modal", "checkoutModal"].forEach(function(id){
+    ["dexView", "dailyView", "ccshopView", "itemshopView", "friendsView", "menuView", "openingView", "modal", "checkoutModal", "shareModal", "importModal", "cloudChoiceModal"].forEach(function(id){
       clone.querySelector("#" + id).hidden = true;
     });
     var n = clone.querySelector("#notice"); n.hidden = true; n.textContent = "";
@@ -2309,8 +4737,49 @@ $("downloadBtn").addEventListener("click", function(){
     clone.querySelector("#openingStatus").textContent = "";
     clone.querySelector("#modalCard").innerHTML = "";
     clone.querySelector("#modalInfo").innerHTML = "";
+    /* 引き継ぎコードや検索の入力、シェア画像のプレビューはファイルに入れない */
+    clone.querySelectorAll("textarea, input").forEach(function(el){
+      el.value = ""; el.textContent = ""; el.removeAttribute("value");
+    });
+    clone.querySelectorAll("select").forEach(function(el){ el.selectedIndex = 0; });
+    var shareImg = clone.querySelector("#shareImg");
+    if(shareImg){ shareImg.removeAttribute("src"); shareImg.hidden = true; }
+    /* ログイン情報（メールアドレス等）はダウンロードファイルに入れない */
+    var acctBtn = clone.querySelector("#accountBtn");
+    if(acctBtn){ acctBtn.textContent = "ログイン／登録"; acctBtn.classList.remove("logged-in");
+      acctBtn.setAttribute("aria-label", "ログインまたは新規登録する"); }
+    var acctStatus = clone.querySelector("#accountStatus");
+    if(acctStatus) acctStatus.textContent = "ゲストでプレイ中";
+    var syncStatus = clone.querySelector("#syncStatus");
+    if(syncStatus) syncStatus.textContent = "ログインすると自動で同期されるよ。";
+    var authForms = clone.querySelector("#authForms");
+    if(authForms) authForms.hidden = false;
+    var logoutBtn = clone.querySelector("#authLogoutBtn");
+    if(logoutBtn) logoutBtn.hidden = true;
+    var authMsg = clone.querySelector("#authMsg");
+    if(authMsg){ authMsg.hidden = true; authMsg.textContent = ""; }
+    /* フレンドコード・チャット等の個人データもファイルに入れない */
+    ["myFriendCode"].forEach(function(id){
+      var el = clone.querySelector("#" + id); if(el) el.textContent = "--------";
+    });
+    ["friendSearchResult","incomingRequests","outgoingRequests","friendList","chatList",
+     "incomingTrades","outgoingTrades","blockList"].forEach(function(id){
+      var el = clone.querySelector("#" + id); if(el) el.innerHTML = "";
+    });
+    ["tradeFriendSelect","tradeOfferSelect","tradeRequestSelect"].forEach(function(id){
+      var el = clone.querySelector("#" + id); if(el) el.innerHTML = "";
+    });
+    var chatPanel = clone.querySelector("#chatPanel"); if(chatPanel) chatPanel.hidden = true;
+    var friendsGuest = clone.querySelector("#friendsGuest"); if(friendsGuest) friendsGuest.hidden = false;
+    var friendsMain = clone.querySelector("#friendsMain"); if(friendsMain) friendsMain.hidden = true;
+    var socialMsg = clone.querySelector("#socialMsg");
+    if(socialMsg){ socialMsg.hidden = true; socialMsg.textContent = ""; }
+    var transferMsg = clone.querySelector("#transferMsg");
+    if(transferMsg){ transferMsg.hidden = true; transferMsg.textContent = ""; }
+    var copyBtn = clone.querySelector("#transferCopyBtn");
+    if(copyBtn) copyBtn.disabled = true;
     clone.querySelector("#navPacks").setAttribute("aria-selected", "true");
-    ["navDex", "navDaily", "navCcShop", "navItemShop", "navMenu"].forEach(function(id){
+    ["navDex", "navDaily", "navCcShop", "navItemShop", "navFriends", "navMenu"].forEach(function(id){
       clone.querySelector("#" + id).setAttribute("aria-selected", "false");
     });
     var dl = clone.querySelector("#downloadBtn");
