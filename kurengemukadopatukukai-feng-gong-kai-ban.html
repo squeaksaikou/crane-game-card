@@ -612,7 +612,7 @@ main{padding-bottom:calc(104px + max(env(safe-area-inset-bottom,0px), var(--bott
     <ellipse cx="76" cy="128" rx="15" ry="10" fill="rgba(255,255,255,.55)" transform="rotate(-24 76 128)"/>
   </svg>
   <p class="game-title">クレーンゲーム<br>カードパック開封</p>
-  <span class="ver" id="loadingVer">Ver.1.6.0</span>
+  <span class="ver" id="loadingVer">Ver.1.6.1</span>
   <div class="load-bar" role="progressbar" aria-label="ロードの進み具合" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="loadBar"><div id="loadFill"></div></div>
   <p class="load-text" id="loadText">ロード中… 0%</p>
   <p class="load-hint">タップでスキップ</p>
@@ -798,11 +798,11 @@ main{padding-bottom:calc(104px + max(env(safe-area-inset-bottom,0px), var(--bott
   <section id="friendsView" aria-label="フレンド" hidden>
     <div class="view-head">
       <h1>フレンド</h1>
-      <p class="sub">フレンドコードでつながって、メッセージとカード交換ができるよ</p>
+      <p class="sub">フレンドコードでつながって、DMとカード交換ができるよ</p>
     </div>
     <section class="panel" id="friendsGuest" aria-label="ログイン案内">
       <h2 style="margin-top:0">ログインすると使えるよ</h2>
-      <p class="status">フレンド・メッセージ・カード交換は、メールでログインした人同士の機能だよ。ログインしなくてもパック開封や図鑑は今まで通り遊べるよ。</p>
+      <p class="status">フレンド・DM・カード交換は、メールでログインした人同士の機能だよ。ログインしなくてもパック開封や図鑑は今まで通り遊べるよ。</p>
       <button type="button" class="app-btn" id="friendsLoginBtn">ログイン／登録する</button>
     </section>
     <div id="friendsMain" hidden>
@@ -840,18 +840,23 @@ main{padding-bottom:calc(104px + max(env(safe-area-inset-bottom,0px), var(--bott
       </section>
       <section class="panel" aria-label="フレンド一覧">
         <h2 style="margin-top:0">フレンド一覧</h2>
-        <div id="friendList"><p class="status">まだフレンドがいないよ。コードを交換して申請してみよう！</p></div>
+        <div id="friendList"><p class="status">フレンドを読み込み中…</p></div>
       </section>
-      <section class="panel" id="chatPanel" aria-label="メッセージ" hidden>
-        <h2 style="margin-top:0" id="chatTitle">メッセージ</h2>
+      <section class="panel" aria-label="DM">
+        <h2 style="margin-top:0">DM</h2>
+        <p class="status">フレンドを選ぶと、1対1でDMできるよ。</p>
+        <div id="dmList"><p class="status">DMを読み込み中…</p></div>
+      </section>
+      <section class="panel" id="chatPanel" aria-label="DM" hidden>
+        <h2 style="margin-top:0" id="chatTitle">DM</h2>
         <div class="chat-list" id="chatList" aria-live="polite"></div>
         <form class="chat-send" id="chatForm">
-          <input type="text" id="chatInput" maxlength="500" autocomplete="off" placeholder="メッセージを入力">
+          <input type="text" id="chatInput" maxlength="500" autocomplete="off" placeholder="DMを入力">
           <button type="submit" id="chatSendBtn">送る</button>
         </form>
         <div class="social-btns" style="margin-top:12px">
           <button type="button" class="gold" id="chatTradeBtn">このフレンドとカード交換を提案</button>
-          <button type="button" id="chatCloseBtn">チャットを閉じる</button>
+          <button type="button" id="chatCloseBtn">DMを閉じる</button>
         </div>
       </section>
       <section class="panel" id="tradePanel" aria-label="カード交換">
@@ -873,7 +878,7 @@ main{padding-bottom:calc(104px + max(env(safe-area-inset-bottom,0px), var(--bott
       </section>
       <section class="panel" aria-label="ブロック中">
         <h2 style="margin-top:0">ブロック中</h2>
-        <p class="status">ブロックした相手とは、フレンド申請・メッセージ・カード交換ができなくなるよ。</p>
+        <p class="status">ブロックした相手とは、フレンド申請・DM・カード交換ができなくなるよ。</p>
         <div id="blockList"><p class="status">ブロックしている人はいないよ。</p></div>
       </section>
     </div>
@@ -887,7 +892,7 @@ main{padding-bottom:calc(104px + max(env(safe-area-inset-bottom,0px), var(--bott
     </div>
     <section class="panel account-panel" id="accountPanel" aria-label="アカウント">
       <h2>アカウント</h2>
-      <p class="status">ログインは任意だよ。ログインしなくてもゲストで今まで通り遊べるよ。ログインすると、コレクション・CC・連続記録・アイテム・ミッション・お気に入りがアカウントに保存されて、別のブラウザや端末でも同じメールでログインすれば引き継げるよ。ログインすると、下の「フレンド」からフレンド申請・メッセージ・カード交換もできるよ。</p>
+      <p class="status">ログインは任意だよ。ログインしなくてもゲストで今まで通り遊べるよ。ログインすると、コレクション・CC・連続記録・アイテム・ミッション・お気に入りがアカウントに保存されて、別のブラウザや端末でも同じメールでログインすれば引き継げるよ。ログインすると、下の「フレンド」からフレンド申請・DM・カード交換もできるよ。</p>
       <p class="account-status" id="accountStatus" role="status">ゲストでプレイ中</p>
       <p class="sync-status" id="syncStatus" role="status">ログインすると自動で同期されるよ。</p>
       <div id="authForms">
@@ -918,7 +923,7 @@ main{padding-bottom:calc(104px + max(env(safe-area-inset-bottom,0px), var(--bott
       アイテムショップ<small>CCで便利アイテムを買えるよ</small>
     </button>
     <section class="panel" aria-label="アプリ">
-      <div class="ver-row"><span>アプリ</span><span class="ver-pill" id="menuVer">Ver.1.6.0</span></div>
+      <div class="ver-row"><span>アプリ</span><span class="ver-pill" id="menuVer">Ver.1.6.1</span></div>
       <p class="status">ホーム画面に追加すると、アプリみたいにアイコンから開けるよ。ダウンロードしたファイルは、ネットがなくても遊べるオフライン版だよ。</p>
       <button type="button" class="app-btn" id="installBtn">ホーム画面に追加する</button>
       <button type="button" class="app-btn gold" id="downloadBtn">オフライン版をダウンロード</button>
@@ -954,7 +959,7 @@ main{padding-bottom:calc(104px + max(env(safe-area-inset-bottom,0px), var(--bott
         <li>パックの<b>「提供割合を見る」</b>で、レア度の出る確率が確認できるよ。図鑑では検索・並び替え・お気に入り（ハート）・コンプ率が見られるよ</li>
         <li>開封結果やカードは<b>シェア画像</b>にして保存・共有できるよ。機種変更のときは<b>メニューの引き継ぎコード</b>を使ってね</li>
         <li>画面上の<b>「ログイン／登録」</b>からメールでログインすると、コレクションやCCがアカウントに同期されて、別のブラウザでも引き継げるよ（ログインしなくても遊べるよ）</li>
-        <li>ログインしたら<b>フレンド</b>でコードを交換して申請・承認すると、メッセージとダブりカードの交換ができるよ</li>
+        <li>ログインしたら<b>フレンド</b>でコードを交換して申請・承認すると、DMとダブりカードの交換ができるよ</li>
       </ol>
       <p class="status">集めたカード・CC・連続記録はこのブラウザに保存されるよ。ログイン中はアカウントにも同期されるよ。サイトを離れても消えないから、安心して集めてね。</p>
     </section>
@@ -1066,8 +1071,8 @@ main{padding-bottom:calc(104px + max(env(safe-area-inset-bottom,0px), var(--bott
 "use strict";
 /* バージョン。アップデートのたびにこの数字を増やす（例: 1.0.0 → 1.1.0 → 1.2.0）。
    ロード画面・メニュー・ダウンロードファイル名に自動で出る。
-   data:application/javascript;base64,Lyog44Kv44Os44O844Oz44Ky44O844Og44Kr44O844OJ44OR44OD44Kv6ZaL5bCBIOOCquODleODqeOCpOODs+eUqCBTZXJ2aWNlIFdvcmtlcgogICBpbmRleC5odG1sIOOBqOWQjOOBmOWgtOaJgO+8iOODq+ODvOODiO+8ieOBq+e9ruOBj+OBk+OBqOOBp+ODmuODvOOCuOWFqOS9k+OCkuaLheW9k+OBp+OBjeOCi+OAggogICBHaXRIdWIgUGFnZXMg44G45LiK44GS44KL44Go44GN44KC44Or44O844OI44GuIHN3LmpzIOOCkuS4gOe3kuOBq+S4iuOBkuOCi+OBk+OBqOOAggogICDjgqLjg4Pjg5fjg4fjg7zjg4jjgZfjgZ/jgokgQVBQX1ZFUlNJT04g44Go5ZCI44KP44Gb44GmIENBQ0hFIOOBruaVsOWtl+OCguWil+OChOOBmeOAgiAqLwp2YXIgQ0FDSEUgPSAiY3JhbmUtY2FyZC12MS42LjAiOwp2YXIgQ09SRSA9IFsiLi8iLCAiaW5kZXguaHRtbCIsICJhc3NldHMvbWFuaWZlc3Qud2VibWFuaWZlc3QiLAogICJhc3NldHMvaWNvbi0xOTIucG5nIiwgImFzc2V0cy9pY29uLTUxMi5wbmciLCAiYXNzZXRzL2ljb24tbWFza2FibGUtNTEyLnBuZyIsCiAgImFzc2V0cy9hcHBsZS10b3VjaC1pY29uLnBuZyIsICJhc3NldHMvbmluamEtc2UubTRhIiwKICAiYXNzZXRzL2NyeXN0YWwtY3ViZS1zZS5tNGEiLAogICJhc3NldHMvcmFrdWNoYXJlLXNlLm00YSJdOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJpbnN0YWxsIiwgZnVuY3Rpb24gKGUpIHsKICBlLndhaXRVbnRpbCgKICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7CiAgICAgIC8qIDHjgaTmrKDjgZHjgabjgoLjgqTjg7Pjgrnjg4jjg7zjg6voh6rkvZPjga/lpLHmlZfjgZXjgZvjgarjgYQgKi8KICAgICAgcmV0dXJuIFByb21pc2UuYWxsKENPUkUubWFwKGZ1bmN0aW9uICh1KSB7CiAgICAgICAgcmV0dXJuIGMuYWRkKHUpLmNhdGNoKGZ1bmN0aW9uICgpIHt9KTsKICAgICAgfSkpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLnNraXBXYWl0aW5nKCk7IH0pCiAgKTsKfSk7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImFjdGl2YXRlIiwgZnVuY3Rpb24gKGUpIHsKICBlLndhaXRVbnRpbCgKICAgIGNhY2hlcy5rZXlzKCkudGhlbihmdW5jdGlvbiAoa2V5cykgewogICAgICByZXR1cm4gUHJvbWlzZS5hbGwoa2V5cy5tYXAoZnVuY3Rpb24gKGspIHsKICAgICAgICByZXR1cm4gayA9PT0gQ0FDSEUgPyBudWxsIDogY2FjaGVzLmRlbGV0ZShrKTsKICAgICAgfSkpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLmNsaWVudHMuY2xhaW0oKTsgfSkKICApOwp9KTsKCi8qIOODmuODvOOCuOacrOS9k++8iEhUTUzvvInjga/jg43jg4Pjg4jlhKrlhYjvvJrjgqLjg4Pjg5fjg4fjg7zjg4jjgYzjgZnjgZDlj43mmKDjgZXjgozjgIEKICAg5Y+k44GE54mI77yI44OR44OD44Kv44GM44Kk44Op44K544OI6KGo56S644Gq44Gp77yJ44GM44Kt44Oj44OD44K344Ol44GL44KJ5Ye644Gm44GT44Gq44GE44CCCiAgIOODjeODg+ODiOOBjOOBquOBhOOBqOOBjeOBoOOBkeOCreODo+ODg+OCt+ODpeOBruODmuODvOOCuOOBp+mBiuOBueOCi+OAggogICDlhpnnnJ/jgarjganjga7jg5XjgqHjgqTjg6vjga/jgq3jg6Pjg4Pjgrfjg6XlhKrlhYjjgafpgJ/jgY/ooajnpLrjgZfjgIHoo4/jgafmnIDmlrDjgavmm7TmlrDjgZnjgovjgIIgKi8Kc2VsZi5hZGRFdmVudExpc3RlbmVyKCJmZXRjaCIsIGZ1bmN0aW9uIChlKSB7CiAgaWYgKGUucmVxdWVzdC5tZXRob2QgIT09ICJHRVQiKSByZXR1cm47CiAgdmFyIHVybCA9IG5ldyBVUkwoZS5yZXF1ZXN0LnVybCk7CiAgaWYgKHVybC5vcmlnaW4gIT09IHNlbGYubG9jYXRpb24ub3JpZ2luKSByZXR1cm47CiAgdmFyIGlzUGFnZSA9IGUucmVxdWVzdC5tb2RlID09PSAibmF2aWdhdGUiIHx8CiAgICAvXC5odG1sJC8udGVzdCh1cmwucGF0aG5hbWUpIHx8IC9cLyQvLnRlc3QodXJsLnBhdGhuYW1lKTsKICBpZiAoaXNQYWdlKSB7CiAgICBlLnJlc3BvbmRXaXRoKAogICAgICBmZXRjaChlLnJlcXVlc3QpLnRoZW4oZnVuY3Rpb24gKHJlcykgewogICAgICAgIGlmIChyZXMgJiYgcmVzLm9rKSB7CiAgICAgICAgICB2YXIgY29weSA9IHJlcy5jbG9uZSgpOwogICAgICAgICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGMpIHsgYy5wdXQoZS5yZXF1ZXN0LCBjb3B5KTsgfSk7CiAgICAgICAgfQogICAgICAgIHJldHVybiByZXM7CiAgICAgIH0pLmNhdGNoKGZ1bmN0aW9uICgpIHsKICAgICAgICByZXR1cm4gY2FjaGVzLm1hdGNoKGUucmVxdWVzdCwgeyBpZ25vcmVTZWFyY2g6IHRydWUgfSkKICAgICAgICAgIC50aGVuKGZ1bmN0aW9uIChoaXQpIHsgcmV0dXJuIGhpdCB8fCBjYWNoZXMubWF0Y2goImluZGV4Lmh0bWwiKTsgfSk7CiAgICAgIH0pCiAgICApOwogICAgcmV0dXJuOwogIH0KICBlLnJlc3BvbmRXaXRoKAogICAgY2FjaGVzLm1hdGNoKGUucmVxdWVzdCwgeyBpZ25vcmVTZWFyY2g6IHRydWUgfSkudGhlbihmdW5jdGlvbiAoaGl0KSB7CiAgICAgIHZhciBuZXR3b3JrID0gZmV0Y2goZS5yZXF1ZXN0KS50aGVuKGZ1bmN0aW9uIChyZXMpIHsKICAgICAgICBpZiAocmVzICYmIHJlcy5vaykgewogICAgICAgICAgdmFyIGNvcHkgPSByZXMuY2xvbmUoKTsKICAgICAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7IGMucHV0KGUucmVxdWVzdCwgY29weSk7IH0pOwogICAgICAgIH0KICAgICAgICByZXR1cm4gcmVzOwogICAgICB9KS5jYXRjaChmdW5jdGlvbiAoKSB7IHJldHVybiBoaXQ7IH0pOwogICAgICByZXR1cm4gaGl0IHx8IG5ldHdvcms7CiAgICB9KQogICk7Cn0pOwo= とルートの sw.js の CACHE の数字も合わせて増やすこと。 */
-var APP_VERSION = "1.6.0";
+   data:application/javascript;base64,Lyog44Kv44Os44O844Oz44Ky44O844Og44Kr44O844OJ44OR44OD44Kv6ZaL5bCBIOOCquODleODqeOCpOODs+eUqCBTZXJ2aWNlIFdvcmtlcgogICBpbmRleC5odG1sIOOBqOWQjOOBmOWgtOaJgO+8iOODq+ODvOODiO+8ieOBq+e9ruOBj+OBk+OBqOOBp+ODmuODvOOCuOWFqOS9k+OCkuaLheW9k+OBp+OBjeOCi+OAggogICBHaXRIdWIgUGFnZXMg44G45LiK44GS44KL44Go44GN44KC44Or44O844OI44GuIHN3LmpzIOOCkuS4gOe3kuOBq+S4iuOBkuOCi+OBk+OBqOOAggogICDjgqLjg4Pjg5fjg4fjg7zjg4jjgZfjgZ/jgokgQVBQX1ZFUlNJT04g44Go5ZCI44KP44Gb44GmIENBQ0hFIOOBruaVsOWtl+OCguWil+OChOOBmeOAgiAqLwp2YXIgQ0FDSEUgPSAiY3JhbmUtY2FyZC12MS42LjEiOwp2YXIgQ09SRSA9IFsiLi8iLCAiaW5kZXguaHRtbCIsICJhc3NldHMvbWFuaWZlc3Qud2VibWFuaWZlc3QiLAogICJhc3NldHMvaWNvbi0xOTIucG5nIiwgImFzc2V0cy9pY29uLTUxMi5wbmciLCAiYXNzZXRzL2ljb24tbWFza2FibGUtNTEyLnBuZyIsCiAgImFzc2V0cy9hcHBsZS10b3VjaC1pY29uLnBuZyIsICJhc3NldHMvbmluamEtc2UubTRhIiwKICAiYXNzZXRzL2NyeXN0YWwtY3ViZS1zZS5tNGEiLAogICJhc3NldHMvcmFrdWNoYXJlLXNlLm00YSJdOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJpbnN0YWxsIiwgZnVuY3Rpb24gKGUpIHsKICBlLndhaXRVbnRpbCgKICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7CiAgICAgIC8qIDHjgaTmrKDjgZHjgabjgoLjgqTjg7Pjgrnjg4jjg7zjg6voh6rkvZPjga/lpLHmlZfjgZXjgZvjgarjgYQgKi8KICAgICAgcmV0dXJuIFByb21pc2UuYWxsKENPUkUubWFwKGZ1bmN0aW9uICh1KSB7CiAgICAgICAgcmV0dXJuIGMuYWRkKHUpLmNhdGNoKGZ1bmN0aW9uICgpIHt9KTsKICAgICAgfSkpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLnNraXBXYWl0aW5nKCk7IH0pCiAgKTsKfSk7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImFjdGl2YXRlIiwgZnVuY3Rpb24gKGUpIHsKICBlLndhaXRVbnRpbCgKICAgIGNhY2hlcy5rZXlzKCkudGhlbihmdW5jdGlvbiAoa2V5cykgewogICAgICByZXR1cm4gUHJvbWlzZS5hbGwoa2V5cy5tYXAoZnVuY3Rpb24gKGspIHsKICAgICAgICByZXR1cm4gayA9PT0gQ0FDSEUgPyBudWxsIDogY2FjaGVzLmRlbGV0ZShrKTsKICAgICAgfSkpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLmNsaWVudHMuY2xhaW0oKTsgfSkKICApOwp9KTsKCi8qIOODmuODvOOCuOacrOS9k++8iEhUTUzvvInjga/jg43jg4Pjg4jlhKrlhYjvvJrjgqLjg4Pjg5fjg4fjg7zjg4jjgYzjgZnjgZDlj43mmKDjgZXjgozjgIEKICAg5Y+k44GE54mI77yI44OR44OD44Kv44GM44Kk44Op44K544OI6KGo56S644Gq44Gp77yJ44GM44Kt44Oj44OD44K344Ol44GL44KJ5Ye644Gm44GT44Gq44GE44CCCiAgIOODjeODg+ODiOOBjOOBquOBhOOBqOOBjeOBoOOBkeOCreODo+ODg+OCt+ODpeOBruODmuODvOOCuOOBp+mBiuOBueOCi+OAggogICDlhpnnnJ/jgarjganjga7jg5XjgqHjgqTjg6vjga/jgq3jg6Pjg4Pjgrfjg6XlhKrlhYjjgafpgJ/jgY/ooajnpLrjgZfjgIHoo4/jgafmnIDmlrDjgavmm7TmlrDjgZnjgovjgIIgKi8Kc2VsZi5hZGRFdmVudExpc3RlbmVyKCJmZXRjaCIsIGZ1bmN0aW9uIChlKSB7CiAgaWYgKGUucmVxdWVzdC5tZXRob2QgIT09ICJHRVQiKSByZXR1cm47CiAgdmFyIHVybCA9IG5ldyBVUkwoZS5yZXF1ZXN0LnVybCk7CiAgaWYgKHVybC5vcmlnaW4gIT09IHNlbGYubG9jYXRpb24ub3JpZ2luKSByZXR1cm47CiAgdmFyIGlzUGFnZSA9IGUucmVxdWVzdC5tb2RlID09PSAibmF2aWdhdGUiIHx8CiAgICAvXC5odG1sJC8udGVzdCh1cmwucGF0aG5hbWUpIHx8IC9cLyQvLnRlc3QodXJsLnBhdGhuYW1lKTsKICBpZiAoaXNQYWdlKSB7CiAgICBlLnJlc3BvbmRXaXRoKAogICAgICBmZXRjaChlLnJlcXVlc3QpLnRoZW4oZnVuY3Rpb24gKHJlcykgewogICAgICAgIGlmIChyZXMgJiYgcmVzLm9rKSB7CiAgICAgICAgICB2YXIgY29weSA9IHJlcy5jbG9uZSgpOwogICAgICAgICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGMpIHsgYy5wdXQoZS5yZXF1ZXN0LCBjb3B5KTsgfSk7CiAgICAgICAgfQogICAgICAgIHJldHVybiByZXM7CiAgICAgIH0pLmNhdGNoKGZ1bmN0aW9uICgpIHsKICAgICAgICByZXR1cm4gY2FjaGVzLm1hdGNoKGUucmVxdWVzdCwgeyBpZ25vcmVTZWFyY2g6IHRydWUgfSkKICAgICAgICAgIC50aGVuKGZ1bmN0aW9uIChoaXQpIHsgcmV0dXJuIGhpdCB8fCBjYWNoZXMubWF0Y2goImluZGV4Lmh0bWwiKTsgfSk7CiAgICAgIH0pCiAgICApOwogICAgcmV0dXJuOwogIH0KICBlLnJlc3BvbmRXaXRoKAogICAgY2FjaGVzLm1hdGNoKGUucmVxdWVzdCwgeyBpZ25vcmVTZWFyY2g6IHRydWUgfSkudGhlbihmdW5jdGlvbiAoaGl0KSB7CiAgICAgIHZhciBuZXR3b3JrID0gZmV0Y2goZS5yZXF1ZXN0KS50aGVuKGZ1bmN0aW9uIChyZXMpIHsKICAgICAgICBpZiAocmVzICYmIHJlcy5vaykgewogICAgICAgICAgdmFyIGNvcHkgPSByZXMuY2xvbmUoKTsKICAgICAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7IGMucHV0KGUucmVxdWVzdCwgY29weSk7IH0pOwogICAgICAgIH0KICAgICAgICByZXR1cm4gcmVzOwogICAgICB9KS5jYXRjaChmdW5jdGlvbiAoKSB7IHJldHVybiBoaXQ7IH0pOwogICAgICByZXR1cm4gaGl0IHx8IG5ldHdvcms7CiAgICB9KQogICk7Cn0pOwo= とルートの sw.js の CACHE の数字も合わせて増やすこと。 */
+var APP_VERSION = "1.6.1";
 var PACKS = [
   {id:"three", name:"3本爪パック", short:"3本爪", desc:"確率機の王道。デカクレαやジェミニ、みにっちゃシリーズ、minicle、Gキャッチャーミニライト、CLAW-mini、ALPHA、ミニショップなど、3本爪の筐体が全部ここに入ってるよ。", accent:"#ff4fa3", accent2:"#22b8f0", claw:"3本爪", cover:"jp3-41"},
   {id:"two", name:"2本爪パック", short:"2本爪", desc:"実力機の世界。UFOキャッチャー7やカプリチオセサミ2、School Kidsなど。", accent:"#3ddc84", accent2:"#22b8f0", claw:"2本爪", cover:"two-03"},
@@ -3281,6 +3286,8 @@ var socialReady = false, myProfile = null;
 var socialFriends = [], socialIncomingReq = [], socialOutgoingReq = [];
 var socialIncomingTrades = [], socialOutgoingTrades = [], socialChats = [], socialBlocks = [];
 var profileCache = {}, socialUnsubs = [], chatUnsub = null, chatFriendUid = null, chatMessages = [];
+var friendshipsLoaded = false, ensureFriendshipInFlight = {}, removedThisSession = {};
+var chatOpenSeq = 0, socialRepairErrorAt = 0;
 var confirmArmed = {}; /* ブロック・解除の2回押し確認 */
 
 function cloudMeta(){
@@ -3814,7 +3821,7 @@ function profileCode(uid){
   return p && p.code ? formatFriendCode(p.code) : "";
 }
 function fetchProfile(uid){
-  if(profileCache[uid]) return Promise.resolve(profileCache[uid]);
+  if(profileCache[uid] && profileCache[uid].code) return Promise.resolve(profileCache[uid]);
   return fbDb.collection("profiles").doc(uid).get().then(function(snap){
     var p = snap.exists ? snap.data() : {uid:uid, name:"プレイヤー", code:""};
     profileCache[uid] = p;
@@ -3876,7 +3883,7 @@ function initSocial(){
     if(!currentUser) return;
     socialReady = true;
     startSocialListeners();
-    reconcileSocial();
+    reconcileSocial().catch(function(err){ socialMessage(socialError(err)); });
     renderSocial();
   }).catch(function(err){
     socialMessage(socialError(err));
@@ -3892,6 +3899,8 @@ function stopSocial(){
   socialFriends = []; socialIncomingReq = []; socialOutgoingReq = [];
   socialIncomingTrades = []; socialOutgoingTrades = []; socialChats = []; socialBlocks = [];
   chatFriendUid = null; chatMessages = [];
+  friendshipsLoaded = false; ensureFriendshipInFlight = {}; removedThisSession = {};
+  chatOpenSeq++;
   confirmArmed = {};
 }
 function docsToList(snap){
@@ -3906,19 +3915,21 @@ function docsToList(snap){
 }
 function startSocialListeners(){
   var uid = currentUser.uid;
-  function listen(query, apply){
+  function listen(query, apply, onError){
     var unsub = query.onSnapshot(function(snap){
       apply(docsToList(snap));
     }, function(err){
+      if(onError) onError(err);
       socialMessage(socialError(err));
     });
     socialUnsubs.push(unsub);
   }
   listen(fbDb.collection("friendships").where("users", "array-contains", uid), function(list){
     socialFriends = list;
+    friendshipsLoaded = true;
     fetchProfiles(list.map(function(f){ return otherUid(f.users); })).then(renderSocial);
     renderSocial();
-  });
+  }, function(){ friendshipsLoaded = true; renderSocial(); });
   listen(fbDb.collection("friendRequests").where("toUid", "==", uid).where("status", "==", "pending"),
     function(list){
       socialIncomingReq = list;
@@ -3931,6 +3942,12 @@ function startSocialListeners(){
       fetchProfiles(list.map(function(r){ return r.toUid; })).then(renderSocial);
       renderSocial();
     });
+  /* 承認済み申請を見張って、フレンド関係が無ければその場で補う。
+     相手が承認した瞬間にこちら側にもフレンド／DMが出るようにするため */
+  listen(fbDb.collection("friendRequests").where("toUid", "==", uid).where("status", "==", "accepted"),
+    function(list){ repairAcceptedRequests(list, "fromUid"); });
+  listen(fbDb.collection("friendRequests").where("fromUid", "==", uid).where("status", "==", "accepted"),
+    function(list){ repairAcceptedRequests(list, "toUid"); });
   listen(fbDb.collection("trades").where("toUid", "==", uid).where("status", "==", "pending"),
     function(list){
       socialIncomingTrades = list;
@@ -3958,35 +3975,84 @@ function startSocialListeners(){
     renderSocial();
   });
 }
+function repairAcceptedRequests(list, otherKey){
+  fetchProfiles(list.map(function(r){ return r[otherKey]; })).then(renderSocial);
+  list.forEach(function(r){
+    var other = r[otherKey];
+    if(!other || isBlockedByMe(other)) return;
+    ensureFriendship(other, r._id).catch(function(err){
+      var now = Date.now();
+      if(now - socialRepairErrorAt > 10000){
+        socialRepairErrorAt = now;
+        socialMessage("フレンド一覧への保存に失敗したよ。「最新に更新」を押してみてね。" + socialError(err));
+      }
+    });
+  });
+}
 function reconcileSocial(){
   /* 承認済み申請なのにフレンド関係が無い場合に補う */
+  if(!currentUser || !fbDb) return Promise.resolve();
   var uid = currentUser.uid;
-  fbDb.collection("friendRequests").where("toUid", "==", uid).where("status", "==", "accepted")
-    .get().then(function(snap){
+  function repair(query, otherKey){
+    return query.get().then(function(snap){
+      var jobs = [];
       snap.forEach(function(doc){
-        var r = doc.data();
-        ensureFriendship(r.fromUid, doc.id);
+        var r = doc.data() || {};
+        var other = r[otherKey];
+        if(other && !isBlockedByMe(other)) jobs.push(ensureFriendship(other, doc.id));
       });
-    }).catch(function(){});
-  fbDb.collection("friendRequests").where("fromUid", "==", uid).where("status", "==", "accepted")
-    .get().then(function(snap){
-      snap.forEach(function(doc){
-        var r = doc.data();
-        ensureFriendship(r.toUid, doc.id);
-      });
-    }).catch(function(){});
+      return Promise.all(jobs);
+    });
+  }
+  return Promise.all([
+    repair(fbDb.collection("friendRequests").where("toUid", "==", uid).where("status", "==", "accepted"), "fromUid"),
+    repair(fbDb.collection("friendRequests").where("fromUid", "==", uid).where("status", "==", "accepted"), "toUid")
+  ]);
+}
+function rememberFriend(other, requestId){
+  if(isFriend(other)) return;
+  socialFriends.push({
+    _id: pairId(currentUser.uid, other),
+    users: [currentUser.uid, other].sort(),
+    requestId: requestId
+  });
+  fetchProfile(other).then(renderSocial);
+  renderSocial();
 }
 function ensureFriendship(other, requestId){
+  if(!currentUser || !fbDb || !other || other === currentUser.uid){
+    return Promise.reject(new Error("invalid friendship"));
+  }
+  if(removedThisSession[other]) return Promise.resolve(false);
+  if(isFriend(other)) return Promise.resolve(true);
   var id = pairId(currentUser.uid, other);
+  if(ensureFriendshipInFlight[id]) return ensureFriendshipInFlight[id];
   var ref = fbDb.collection("friendships").doc(id);
-  return ref.get().then(function(snap){
-    if(snap.exists) return;
-    return ref.set({
-      users: [currentUser.uid, other].sort(),
-      requestId: requestId,
-      createdAt: firebase.firestore.FieldValue.serverTimestamp()
-    });
-  }).catch(function(){});
+  /* 先に get して存在確認してはいけない：Firestoreルールは
+     「メンバーだけ読める」なので、まだ無いドキュメントの get は
+     permission-denied になり、作成まで進めずフレンド一覧が空のままになる。
+     先に create（set）を試し、既にある場合だけ get で確認する */
+  var job = ref.set({
+    users: [currentUser.uid, other].sort(),
+    requestId: requestId,
+    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+  }).then(function(){
+    rememberFriend(other, requestId);
+    return true;
+  }).catch(function(err){
+    return ref.get().then(function(snap){
+      if(snap.exists){ rememberFriend(other, requestId); return true; }
+      throw err;
+    }, function(){ throw err; });
+  }).then(function(v){
+    delete ensureFriendshipInFlight[id];
+    return v;
+  }, function(err){
+    delete ensureFriendshipInFlight[id];
+    throw err;
+  });
+  ensureFriendshipInFlight[id] = job;
+  return job;
 }
 function isFriend(uid){
   return socialFriends.some(function(f){ return otherUid(f.users) === uid; });
@@ -4017,6 +4083,7 @@ function renderSocial(){
   if(nick && myProfile && document.activeElement !== nick) nick.value = myProfile.name || "";
   renderRequests();
   renderFriendList();
+  renderDmList();
   renderTradeForm();
   renderTrades();
   renderBlocks();
@@ -4062,6 +4129,10 @@ function unreadFor(uid){
 function renderFriendList(){
   var el = $("friendList");
   if(!el) return;
+  if(!friendshipsLoaded){
+    el.innerHTML = emptyNote("フレンドを読み込み中…");
+    return;
+  }
   if(!socialFriends.length){
     el.innerHTML = emptyNote("まだフレンドがいないよ。コードを交換して申請してみよう！");
     return;
@@ -4075,7 +4146,7 @@ function renderFriendList(){
       + esc(profileName(uid)) + (unread ? ' <span class="unread-dot">新着</span>' : "")
       + '</div><div class="meta">コード ' + esc(profileCode(uid)) + "</div></div>"
       + '<div class="social-btns">'
-      + '<button type="button" class="primary" data-chat="' + esc(uid) + '">メッセージ</button>'
+      + '<button type="button" class="primary" data-chat="' + esc(uid) + '">DMする</button>'
       + '<button type="button" class="gold" data-trade-with="' + esc(uid) + '">カード交換</button>'
       + '<button type="button" data-remove-friend="' + esc(uid) + '">'
       + (armedRemove ? "本当に解除する？" : "フレンド解除") + "</button>"
@@ -4098,6 +4169,39 @@ function renderFriendList(){
   });
   el.querySelectorAll("[data-block]").forEach(function(b){
     b.addEventListener("click", function(){ blockUser(b.getAttribute("data-block")); });
+  });
+}
+function renderDmList(){
+  var el = $("dmList");
+  if(!el) return;
+  if(!friendshipsLoaded){
+    el.innerHTML = emptyNote("DMを読み込み中…");
+    return;
+  }
+  if(!socialFriends.length){
+    el.innerHTML = emptyNote("フレンドになると、ここからDMできるよ。");
+    return;
+  }
+  var rows = socialFriends.slice().sort(function(a, b){
+    var ca = socialChats.filter(function(c){ return otherUid(c.users) === otherUid(a.users); })[0];
+    var cb = socialChats.filter(function(c){ return otherUid(c.users) === otherUid(b.users); })[0];
+    return tsMillis(cb && cb.updatedAt) - tsMillis(ca && ca.updatedAt);
+  });
+  el.innerHTML = rows.map(function(f){
+    var uid = otherUid(f.users);
+    var chat = socialChats.filter(function(c){ return otherUid(c.users) === uid; })[0];
+    var unread = unreadFor(uid);
+    var last = chat && chat.lastMessage ? chat.lastMessage : "まだDMはないよ";
+    return '<div class="social-row"><div class="grow"><div class="name">'
+      + esc(profileName(uid)) + (unread ? ' <span class="unread-dot">新着</span>' : "")
+      + '</div><div class="meta">' + esc(last)
+      + (chat && chat.updatedAt ? "・" + esc(fmtWhen(chat.updatedAt)) : "")
+      + '</div></div><div class="social-btns">'
+      + '<button type="button" class="primary" data-dm="' + esc(uid) + '">DMを開く</button>'
+      + "</div></div>";
+  }).join("");
+  el.querySelectorAll("[data-dm]").forEach(function(b){
+    b.addEventListener("click", function(){ openChat(b.getAttribute("data-dm")); });
   });
 }
 function renderBlocks(){
@@ -4198,13 +4302,13 @@ function renderChat(){
   if(!panel) return;
   if(!chatFriendUid){ panel.hidden = true; return; }
   panel.hidden = false;
-  $("chatTitle").textContent = profileName(chatFriendUid) + " とのメッセージ";
+  $("chatTitle").textContent = profileName(chatFriendUid) + " とのDM";
   var list = $("chatList");
   list.innerHTML = chatMessages.length ? chatMessages.map(function(m){
     var mine = m.fromUid === currentUser.uid;
     return '<div class="chat-msg' + (mine ? " mine" : "") + '">' + esc(m.text)
       + '<span class="when">' + esc(fmtWhen(m.createdAt)) + "</span></div>";
-  }).join("") : emptyNote("まだメッセージはないよ。最初の一言を送ってみよう！");
+  }).join("") : emptyNote("まだDMはないよ。最初の一言を送ってみよう！");
   list.scrollTop = list.scrollHeight;
 }
 
@@ -4223,10 +4327,13 @@ $("copyFriendCodeBtn").addEventListener("click", function(){
 });
 $("refreshSocialBtn").addEventListener("click", function(){
   if(!currentUser){ socialMessage("ログインすると使えるよ。"); return; }
-  if(!cloudReady && !pendingCloudChoice && fbDb) handleSignedIn(currentUser);
-  else if(!socialReady) initSocial();
-  socialMessage("最新の状態に更新したよ。");
-  renderSocial();
+  if(!cloudReady && !pendingCloudChoice && fbDb){ handleSignedIn(currentUser); return; }
+  if(!socialReady){ initSocial(); return; }
+  socialMessage("最新の状態に更新しているよ…");
+  reconcileSocial().then(function(){
+    socialMessage("最新の状態に更新したよ。");
+    renderSocial();
+  }).catch(function(err){ socialMessage(socialError(err)); });
 });
 $("nicknameForm").addEventListener("submit", function(e){
   e.preventDefault();
@@ -4270,9 +4377,9 @@ $("friendSearchForm").addEventListener("submit", function(e){
     var blocked = isBlockedByMe(found.uid);
     var action = "";
     if(blocked) action = '<span class="meta">ブロック中だよ。下の「ブロック中」から解除できるよ。</span>';
-    else if(already) action = '<span class="meta">もうフレンドだよ！</span>';
+    else if(already) action = '<span class="meta">もうフレンドだよ！</span><button type="button" class="primary" id="openDmBtn">DMする</button>';
     else if(sent) action = '<span class="meta">申請済み・承認待ちだよ。</span>';
-    else if(received) action = '<span class="meta">相手から申請が届いているよ。上の「届いた申請」から承認してね。</span>';
+    else if(received) action = '<span class="meta">相手から申請が届いているよ。下の「届いた申請」から承認してね。</span>';
     else action = '<button type="button" class="primary" id="sendRequestBtn">フレンド申請する</button>';
     result.innerHTML = '<div class="social-row"><div class="grow"><div class="name">'
       + esc(found.name || "プレイヤー") + '</div><div class="meta">コード '
@@ -4280,12 +4387,15 @@ $("friendSearchForm").addEventListener("submit", function(e){
       + action + "</div></div>";
     var btn = $("sendRequestBtn");
     if(btn) btn.addEventListener("click", function(){ sendFriendRequest(found); });
+    var dmBtn = $("openDmBtn");
+    if(dmBtn) dmBtn.addEventListener("click", function(){ openChat(found.uid); });
   }).catch(function(err){
     result.innerHTML = emptyNote(socialError(err));
   });
 });
 function sendFriendRequest(target){
   if(!myProfile){ socialMessage("準備中だよ。少し待ってから試してね。"); return; }
+  delete removedThisSession[target.uid];
   fbDb.collection("friendRequests").add({
     fromUid: currentUser.uid, toUid: target.uid,
     fromName: myProfile.name || "プレイヤー", fromCode: myProfile.code,
@@ -4306,9 +4416,12 @@ function respondRequest(id, accept){
     updatedAt: firebase.firestore.FieldValue.serverTimestamp()
   }, {merge:true}).then(function(){
     if(accept){
+      delete removedThisSession[req.fromUid];
       return ensureFriendship(req.fromUid, id).then(function(){
-        socialMessage((req.fromName || "相手") + " とフレンドになったよ！メッセージやカード交換ができるよ。");
+        socialMessage((req.fromName || "相手") + " とフレンドになったよ！DMやカード交換ができるよ。");
         notice("フレンドが増えたよ！");
+      }, function(err){
+        socialMessage("申請は承認できたけど、フレンド一覧への保存に失敗したよ。「最新に更新」を押してみてね。" + socialError(err));
       });
     }
     socialMessage("申請を拒否したよ。");
@@ -4334,14 +4447,20 @@ function removeFriend(uid){
     socialMessage("フレンド解除は、もう一度ボタンを押すと実行されるよ。");
     return;
   }
+  removedThisSession[uid] = true;
   fbDb.collection("friendships").doc(pairId(currentUser.uid, uid)).delete().then(function(){
+    socialFriends = socialFriends.filter(function(f){ return otherUid(f.users) !== uid; });
     if(chatFriendUid === uid) closeChat();
     socialMessage(profileName(uid) + " とのフレンドを解除したよ。");
-  }).catch(function(err){ socialMessage(socialError(err)); });
+    renderSocial();
+  }).catch(function(err){
+    delete removedThisSession[uid];
+    socialMessage(socialError(err));
+  });
 }
 function blockUser(uid){
   if(!armConfirm("block:" + uid)){
-    socialMessage("ブロックすると、相手とは申請・メッセージ・交換ができなくなるよ。よければもう一度押してね。");
+    socialMessage("ブロックすると、相手とは申請・DM・交換ができなくなるよ。よければもう一度押してね。");
     return;
   }
   var batch = fbDb.batch();
@@ -4350,10 +4469,16 @@ function blockUser(uid){
     createdAt: firebase.firestore.FieldValue.serverTimestamp()
   });
   batch.delete(fbDb.collection("friendships").doc(pairId(currentUser.uid, uid)));
+  removedThisSession[uid] = true;
   batch.commit().then(function(){
+    socialFriends = socialFriends.filter(function(f){ return otherUid(f.users) !== uid; });
     if(chatFriendUid === uid) closeChat();
     socialMessage(profileName(uid) + " をブロックしたよ。下の「ブロック中」から解除できるよ。");
-  }).catch(function(err){ socialMessage(socialError(err)); });
+    renderSocial();
+  }).catch(function(err){
+    delete removedThisSession[uid];
+    socialMessage(socialError(err));
+  });
 }
 function unblockUser(uid){
   fbDb.collection("blocks").doc(currentUser.uid + "_" + uid).delete().then(function(){
@@ -4361,30 +4486,36 @@ function unblockUser(uid){
   }).catch(function(err){ socialMessage(socialError(err)); });
 }
 
-/* ---- メッセージ ---- */
+/* ---- DM ---- */
 function openChat(uid){
   chatFriendUid = uid;
   chatMessages = [];
+  var seq = ++chatOpenSeq;
   renderChat();
   $("chatPanel").scrollIntoView({behavior:"smooth", block:"start"});
-  if(chatUnsub) chatUnsub();
+  if(chatUnsub){ chatUnsub(); chatUnsub = null; }
   var id = pairId(currentUser.uid, uid);
-  /* チャットの箱を先に作ってからメッセージを読む（ルール判定のため） */
+  /* DMの箱を作ってからメッセージを読む。作る前に読むと
+     ルール判定（箱のメンバーか）で permission-denied になることがある */
   fbDb.collection("chats").doc(id).set({
     users: [currentUser.uid, uid].sort()
-  }, {merge:true}).catch(function(err){ socialMessage(socialError(err)); });
-  chatUnsub = fbDb.collection("chats").doc(id).collection("messages")
-    .orderBy("createdAt", "asc").limitToLast(100)
-    .onSnapshot(function(snap){
-      chatMessages = [];
-      snap.forEach(function(doc){
-        var d = doc.data() || {}; d._id = doc.id;
-        chatMessages.push(d);
-      });
-      renderChat();
-      markChatRead(uid);
-    }, function(err){ socialMessage(socialError(err)); });
-  markChatRead(uid);
+  }, {merge:true}).then(function(){
+    if(seq !== chatOpenSeq || chatFriendUid !== uid) return;
+    chatUnsub = fbDb.collection("chats").doc(id).collection("messages")
+      .orderBy("createdAt", "asc").limitToLast(100)
+      .onSnapshot(function(snap){
+        chatMessages = [];
+        snap.forEach(function(doc){
+          var d = doc.data() || {}; d._id = doc.id;
+          chatMessages.push(d);
+        });
+        renderChat();
+        markChatRead(uid);
+      }, function(err){ socialMessage(socialError(err)); });
+    markChatRead(uid);
+  }).catch(function(err){
+    if(seq === chatOpenSeq) socialMessage(socialError(err));
+  });
 }
 function markChatRead(uid){
   var id = pairId(currentUser.uid, uid);
@@ -4397,6 +4528,7 @@ function markChatRead(uid){
   fbDb.collection("chats").doc(id).set(update, {merge:true}).catch(function(){});
 }
 function closeChat(){
+  chatOpenSeq++;
   chatFriendUid = null;
   chatMessages = [];
   if(chatUnsub){ chatUnsub(); chatUnsub = null; }
@@ -4416,7 +4548,7 @@ $("chatForm").addEventListener("submit", function(e){
   var text = $("chatInput").value.trim().slice(0, 500);
   if(!text) return;
   if(!isFriend(chatFriendUid)){
-    socialMessage("フレンド同士だけメッセージできるよ。");
+    socialMessage("フレンド同士だけDMできるよ。フレンド一覧を読み込み中なら、少し待ってから送ってね。");
     return;
   }
   var id = pairId(currentUser.uid, chatFriendUid);
@@ -4762,7 +4894,7 @@ $("downloadBtn").addEventListener("click", function(){
     ["myFriendCode"].forEach(function(id){
       var el = clone.querySelector("#" + id); if(el) el.textContent = "--------";
     });
-    ["friendSearchResult","incomingRequests","outgoingRequests","friendList","chatList",
+    ["friendSearchResult","incomingRequests","outgoingRequests","friendList","dmList","chatList",
      "incomingTrades","outgoingTrades","blockList"].forEach(function(id){
       var el = clone.querySelector("#" + id); if(el) el.innerHTML = "";
     });
@@ -4770,6 +4902,7 @@ $("downloadBtn").addEventListener("click", function(){
       var el = clone.querySelector("#" + id); if(el) el.innerHTML = "";
     });
     var chatPanel = clone.querySelector("#chatPanel"); if(chatPanel) chatPanel.hidden = true;
+    var chatTitle = clone.querySelector("#chatTitle"); if(chatTitle) chatTitle.textContent = "DM";
     var friendsGuest = clone.querySelector("#friendsGuest"); if(friendsGuest) friendsGuest.hidden = false;
     var friendsMain = clone.querySelector("#friendsMain"); if(friendsMain) friendsMain.hidden = true;
     var socialMsg = clone.querySelector("#socialMsg");
