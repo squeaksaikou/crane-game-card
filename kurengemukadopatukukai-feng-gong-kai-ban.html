@@ -85,14 +85,16 @@ h1{font-size:clamp(22px,5vw,30px);margin:0;line-height:1.25;font-weight:800}
 .open-btn:disabled{opacity:.5}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .filters button{border-radius:999px;padding:8px 16px;border:1.5px solid var(--border);background:var(--surface);color:var(--dim);font-weight:800}
-.dex-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
-@media(min-width:640px){.dex-grid{grid-template-columns:repeat(3,1fr)}}
-@media(min-width:900px){.dex-grid{grid-template-columns:repeat(4,1fr)}}
-.done-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
-@media(min-width:640px){.done-grid{grid-template-columns:repeat(3,1fr)}}
-@media(min-width:900px){.done-grid{grid-template-columns:repeat(5,1fr)}}
+/* 図鑑・結果のカードは、金（UR）などの光やバッジ、なぞったときの傾きが
+   端で切れないよう、グリッドの内側に余白を持たせる */
+.dex-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px;margin-top:8px;padding:16px 10px 10px}
+@media(min-width:640px){.dex-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:900px){.dex-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.done-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px;margin-top:8px;padding:16px 10px 10px}
+@media(min-width:640px){.done-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:900px){.done-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
 .card-btn{display:block;width:100%;padding:0;border:none;background:none;text-align:left}
-.rel{position:relative}
+.rel{position:relative;min-width:0}
 .badge{position:absolute;z-index:30;pointer-events:none;border-radius:8px;padding:3px 9px;font-size:13px;font-weight:800;box-shadow:0 6px 14px rgba(0,0,0,.3)}
 .badge-new{left:-6px;top:-8px;transform:rotate(-6deg);background:var(--accent2);color:#fff}
 .badge-dup{right:-6px;top:-8px;border-radius:999px;background:#ffd23f;color:#4a3200}
@@ -115,7 +117,7 @@ h1{font-size:clamp(22px,5vw,30px);margin:0;line-height:1.25;font-weight:800}
   background:radial-gradient(120% 70% at 50% 0%, var(--glow) 0%, transparent 55%),linear-gradient(170deg,#1b2660,#0c1236 58%,#16205c)}
 .tcard .lights{display:flex;justify-content:space-between;padding:7px 10px 0}
 .tcard .lights i{width:7px;height:7px;border-radius:50%;display:block;box-shadow:0 0 7px currentColor}
-.tcard .chead{display:flex;align-items:center;gap:6px;padding:5px 10px 6px}
+.tcard .chead{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:5px 10px 6px}
 .rarity{border-radius:7px;padding:2px 8px;font-size:13px;font-weight:800;color:#141b45}
 .stars{color:#ffd23f;font-size:12px;letter-spacing:1px;text-shadow:0 1px 3px rgba(0,0,0,.6)}
 .cardno{margin-left:auto;font-size:11px;font-weight:800;opacity:.85}
@@ -125,9 +127,9 @@ h1{font-size:clamp(22px,5vw,30px);margin:0;line-height:1.25;font-weight:800}
 .pack-art>img{width:100%;height:176px;display:block;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
 .sealed .pack-body>img{width:100%;height:52%;display:block;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
 .tcard .cbody{padding:8px 11px 10px}
-.tcard .cname{font-weight:800;line-height:1.3;font-size:15px}
+.tcard .cname{font-weight:800;line-height:1.3;font-size:15px;overflow-wrap:anywhere}
 .tcard.large .cname{font-size:19px}
-.tcard .cmaker{font-size:12px;font-weight:700;opacity:.9;margin-top:2px}
+.tcard .cmaker{font-size:12px;font-weight:700;opacity:.9;margin-top:2px;overflow-wrap:anywhere}
 .tcard .cnote{font-size:12px;font-weight:700;line-height:1.55;margin-top:6px;opacity:.95}
 .holo{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;mix-blend-mode:color-dodge;
   background:
@@ -218,7 +220,7 @@ h1{font-size:clamp(22px,5vw,30px);margin:0;line-height:1.25;font-weight:800}
 @keyframes tearOff{0%{transform:translate(0,0) rotate(0);opacity:1}35%{transform:translate(14px,-46px) rotate(9deg);opacity:1}100%{transform:translate(150px,-190px) rotate(38deg);opacity:0}}
 @keyframes packDrop{0%{transform:translateY(0) scale(1);opacity:1}100%{transform:translateY(90px) scale(.92);opacity:0}}
 .stack-zone{padding:8px 4px 0}
-.stack-wrap{position:relative;margin:0 auto;width:min(372px,94vw);padding:46px 34px 14px 12px}
+.stack-wrap{position:relative;margin:0 auto;width:min(400px,100%);padding:56px 38px 26px 26px}
 .stack{position:relative;aspect-ratio:63/88;animation:stackRise .55s cubic-bezier(.2,.9,.3,1.15)}
 @keyframes stackRise{from{transform:translateY(70px) scale(.94);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
 .stack-layer{position:absolute;inset:0;transition:transform .45s ease,filter .45s ease}
@@ -237,7 +239,9 @@ h1{font-size:clamp(22px,5vw,30px);margin:0;line-height:1.25;font-weight:800}
 h2{font-size:21px;margin:22px 0 0}
 .modal{position:fixed;inset:0;z-index:50;background:rgba(5,8,30,.62);display:flex;align-items:flex-end;justify-content:center;padding:16px;padding-bottom:max(16px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 .modal[hidden]{display:none}
-.modal-box{width:min(400px,100%);max-height:100%;overflow-y:auto;padding:6px 4px}
+/* 詳細表示の大きいカードは、ゆらゆら・拡大・光で元の枠より外へ出る。
+   スクロールする箱の内側に十分な余白を取り、端が切れないようにする */
+.modal-box{width:min(440px,100%);max-height:100%;overflow-y:auto;overflow-x:clip;padding:36px 28px 12px}
 .modal-info{background:var(--surface);border:1.5px solid var(--border);border-radius:18px;padding:16px;margin-top:12px}
 .modal-info h3{margin:0;font-size:18px}
 .modal-info p{margin:6px 0 0;font-weight:700;color:var(--dim);font-size:14px;line-height:1.6}
@@ -373,6 +377,32 @@ main{padding-bottom:calc(104px + max(env(safe-area-inset-bottom,0px), var(--bott
   background:var(--surface2);color:var(--dim)}
 .menu-action.shop{border-style:solid;color:var(--text)}
 .menu-action.shop small{color:var(--dim)}
+/* ---- ミッション ---- */
+.mission-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.mission-head h2{margin:0}
+.mission-count{margin-left:auto;border-radius:999px;padding:4px 14px;font-weight:800;font-size:13px;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff}
+.mission-ready-note{margin:10px 0 0;border-radius:14px;padding:10px 14px;font-weight:800;font-size:14px;line-height:1.6;
+  color:#4a3200;background:linear-gradient(90deg,#fff3a6,#ffd23f);box-shadow:0 8px 18px rgba(245,179,1,.35)}
+.mission-list{display:grid;gap:12px;margin-top:14px}
+@media(min-width:760px){.mission-list{grid-template-columns:1fr 1fr}}
+.mission{display:flex;gap:12px;background:var(--bg);border:1.5px solid var(--border);border-radius:18px;padding:14px}
+.mission.ready{border-color:var(--gold);box-shadow:0 10px 24px rgba(245,179,1,.35)}
+.mission.claimed{opacity:.62}
+.mission-icon{flex:none;width:48px;height:48px;border-radius:16px;display:flex;align-items:center;justify-content:center;
+  color:#fff;box-shadow:0 8px 16px rgba(8,12,45,.25)}
+.mission-icon svg{width:26px;height:26px}
+.mission-main{flex:1;min-width:0}
+.mission-main h3{margin:0;font-size:16px;line-height:1.35}
+.mission-main p{margin:3px 0 0;color:var(--dim);font-weight:700;font-size:13px;line-height:1.55}
+.m-progress{height:9px;border-radius:999px;background:var(--surface2);overflow:hidden;margin-top:9px}
+.m-progress>div{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--accent2),#ffd23f);transition:width .5s ease}
+.mission-foot{display:flex;align-items:center;gap:10px;margin-top:9px}
+.mission-prog{font-weight:800;font-size:13px;color:var(--dim);white-space:nowrap}
+.mission-claim{margin-left:auto;border:none;border-radius:999px;padding:9px 16px;font-weight:800;font-size:14px;white-space:nowrap;
+  color:#4a3200;background:linear-gradient(90deg,#f5b301,#ffd23f);box-shadow:0 6px 14px rgba(245,179,1,.45)}
+.mission-claim:active{transform:scale(.97)}
+.mission-claim:disabled{background:var(--surface2);color:var(--dim);box-shadow:none}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
@@ -394,7 +424,7 @@ main{padding-bottom:calc(104px + max(env(safe-area-inset-bottom,0px), var(--bott
     <ellipse cx="76" cy="128" rx="15" ry="10" fill="rgba(255,255,255,.55)" transform="rotate(-24 76 128)"/>
   </svg>
   <p class="game-title">クレーンゲーム<br>カードパック開封</p>
-  <span class="ver" id="loadingVer">Ver.1.1.4</span>
+  <span class="ver" id="loadingVer">Ver.1.4.0</span>
   <div class="load-bar" role="progressbar" aria-label="ロードの進み具合" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="loadBar"><div id="loadFill"></div></div>
   <p class="load-text" id="loadText">ロード中… 0%</p>
   <p class="load-hint">タップでスキップ</p>
@@ -432,7 +462,7 @@ main{padding-bottom:calc(104px + max(env(safe-area-inset-bottom,0px), var(--bott
     </div>
     <h2 class="step"><span class="num">1</span>枚数を選ぶ</h2>
     <div class="sizes" role="group" aria-label="パックの枚数を選ぶ" id="sizeGroup"></div>
-    <p class="status" id="packNote">10枚パックは無料で、引くと150 CC貯まるよ。50枚・100枚パックはCC有料。10枚ごとにレア確定、ダブりもCCに変わる。</p>
+    <p class="status" id="packNote">10枚パックは無料だけど、CCは増えないよ（ダブりもCCにならない）。CCは毎日ポイントやミッションで貯めて、50枚・100枚パックに使おう。10枚ごとにレア確定。50枚・100枚パックのダブりは少しCCに戻るけど、パック代を超えることはないよ。</p>
     <h2 class="step"><span class="num">2</span>パックを選ぶ</h2>
     <div class="pack-grid" id="packGrid"></div>
   </section>
@@ -453,7 +483,7 @@ main{padding-bottom:calc(104px + max(env(safe-area-inset-bottom,0px), var(--bott
   <section id="dailyView" aria-label="毎日ポイント" hidden>
     <div class="view-head">
       <h1>毎日ポイント</h1>
-      <p class="sub">毎日開いて受け取ると、Crane Coin（CC）がどんどん増えるよ</p>
+      <p class="sub">毎日ポイントとミッションで、Crane Coin（CC）を貯めよう</p>
     </div>
     <section class="panel daily" aria-label="デイリーボーナス">
       <div class="daily-top">
@@ -469,13 +499,22 @@ main{padding-bottom:calc(104px + max(env(safe-area-inset-bottom,0px), var(--bott
       <button type="button" class="claim" id="claimBtn">今日のポイントを受け取る　+100CC</button>
       <p class="small-note" id="dailyNote">集めたカード・CC・連続記録はこのブラウザに保存されるよ。毎日開いて続けよう！</p>
     </section>
+    <section class="panel" aria-label="ミッション">
+      <div class="mission-head">
+        <h2>ミッション</h2>
+        <span class="mission-count" id="missionCount"></span>
+      </div>
+      <p class="status">パックを開けたり、カードを集めたりすると進むよ。達成したら報酬のCrane Coin（CC）を受け取ろう！</p>
+      <p class="mission-ready-note" id="missionReadyNote" role="status" hidden></p>
+      <div class="mission-list" id="missionList"></div>
+    </section>
     <section class="panel" aria-label="Crane Coin（CC）の貯め方">
       <h2 style="margin-top:0">Crane Coin（CC）の貯め方</h2>
       <ul class="earn-list">
-        <li><span>無料の10枚パックを引く</span><b>+150 CC</b></li>
         <li><span>紹介コードを入力する（1回だけ）</span><b>+1,000 CC</b></li>
         <li><span>毎日ポイントを受け取る</span><b>+100〜700 CC</b></li>
-        <li><span>ダブったカード</span><b>レア度でCCに変換</b></li>
+        <li><span>50枚・100枚パックのダブり</span><b>最大でパック代の7割まで</b></li>
+        <li><span>ミッションを達成する</span><b>+100〜3,000 CC</b></li>
       </ul>
       <p class="status">貯めたCCで、50枚パック（1,000 CC）や100枚パック（1,800 CC）が引けるよ。アイテムショップで便利アイテムも買えるよ。</p>
     </section>
@@ -532,12 +571,12 @@ main{padding-bottom:calc(104px + max(env(safe-area-inset-bottom,0px), var(--bott
       アイテムショップ<small>CCで便利アイテムを買えるよ</small>
     </button>
     <section class="panel" aria-label="アプリ">
-      <div class="ver-row"><span>アプリ</span><span class="ver-pill" id="menuVer">Ver.1.1.4</span></div>
+      <div class="ver-row"><span>アプリ</span><span class="ver-pill" id="menuVer">Ver.1.4.0</span></div>
       <p class="status">ホーム画面に追加すると、アプリみたいにアイコンから開けるよ。ダウンロードしたファイルは、ネットがなくても遊べるオフライン版だよ。</p>
       <button type="button" class="app-btn" id="installBtn">ホーム画面に追加する</button>
       <button type="button" class="app-btn gold" id="downloadBtn">オフライン版をダウンロード</button>
       <p class="status" id="appNote">ダウンロード版の集めたカードは、そのファイルを開いたブラウザに保存されるよ。</p>
-      <button type="button" class="menu-action shop" id="soundBtn" aria-pressed="true">音：ON<small>パックを裂く音と、カードをめくる音が鳴るよ</small></button>
+      <button type="button" class="menu-action shop" id="soundBtn" aria-pressed="true">音：ON<small>パックを裂く音・カードをめくる音・レア演出の音が鳴るよ。金（UR）ほど壮大だよ！</small></button>
     </section>
     <section class="panel" aria-label="遊び方">
       <h2 style="margin-top:0">遊び方</h2>
@@ -546,6 +585,7 @@ main{padding-bottom:calc(104px + max(env(safe-area-inset-bottom,0px), var(--bott
         <li>パックをタップして上を裂くと、カードが1枚ずつ出てくる。後ろほどレア！</li>
         <li>集めたカードは<b>図鑑</b>で見られる。タップで大きく表示。まだ持っていないカードはシルエットだけ見えるよ</li>
         <li><b>毎日</b>ポイントを受け取って、Crane Coin（CC）を貯めよう</li>
+        <li><b>ミッション</b>を達成すると、報酬のCCがもらえるよ。進み具合は「毎日」で見られるよ</li>
         <li><b>CCShop</b>でCCの購入画面や紹介コード、<b>アイテム</b>ショップで便利アイテムが見られるよ</li>
       </ol>
       <p class="status">集めたカード・CC・連続記録はこのブラウザに保存されるよ。サイトを離れても消えないから、安心して集めてね。</p>
@@ -619,16 +659,15 @@ main{padding-bottom:calc(104px + max(env(safe-area-inset-bottom,0px), var(--bott
 "use strict";
 /* バージョン。アップデートのたびにこの数字を増やす（例: 1.0.0 → 1.1.0 → 1.2.0）。
    ロード画面・メニュー・ダウンロードファイル名に自動で出る。
-   data:application/javascript;base64,Lyog44Kv44Os44O844Oz44Ky44O844Og44Kr44O844OJ44OR44OD44Kv6ZaL5bCBIOOCquODleODqeOCpOODs+eUqCBTZXJ2aWNlIFdvcmtlcgogICBpbmRleC5odG1sIOOBqOWQjOOBmOWgtOaJgO+8iOODq+ODvOODiO+8ieOBq+e9ruOBj+OBk+OBqOOBp+ODmuODvOOCuOWFqOS9k+OCkuaLheW9k+OBp+OBjeOCi+OAggogICBHaXRIdWIgUGFnZXMg44G45LiK44GS44KL44Go44GN44KC44Or44O844OI44GuIHN3LmpzIOOCkuS4gOe3kuOBq+S4iuOBkuOCi+OBk+OBqOOAggogICDjgqLjg4Pjg5fjg4fjg7zjg4jjgZfjgZ/jgokgQVBQX1ZFUlNJT04g44Go5ZCI44KP44Gb44GmIENBQ0hFIOOBruaVsOWtl+OCguWil+OChOOBmeOAgiAqLwp2YXIgQ0FDSEUgPSAiY3JhbmUtY2FyZC12MS4xLjQiOwp2YXIgQ09SRSA9IFsiLi8iLCAiaW5kZXguaHRtbCIsICJhc3NldHMvbWFuaWZlc3Qud2VibWFuaWZlc3QiLAogICJhc3NldHMvaWNvbi0xOTIucG5nIiwgImFzc2V0cy9pY29uLTUxMi5wbmciLCAiYXNzZXRzL2ljb24tbWFza2FibGUtNTEyLnBuZyIsCiAgImFzc2V0cy9hcHBsZS10b3VjaC1pY29uLnBuZyJdOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJpbnN0YWxsIiwgZnVuY3Rpb24gKGUpIHsKICBlLndhaXRVbnRpbCgKICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7CiAgICAgIC8qIDHjgaTmrKDjgZHjgabjgoLjgqTjg7Pjgrnjg4jjg7zjg6voh6rkvZPjga/lpLHmlZfjgZXjgZvjgarjgYQgKi8KICAgICAgcmV0dXJuIFByb21pc2UuYWxsKENPUkUubWFwKGZ1bmN0aW9uICh1KSB7CiAgICAgICAgcmV0dXJuIGMuYWRkKHUpLmNhdGNoKGZ1bmN0aW9uICgpIHt9KTsKICAgICAgfSkpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLnNraXBXYWl0aW5nKCk7IH0pCiAgKTsKfSk7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImFjdGl2YXRlIiwgZnVuY3Rpb24gKGUpIHsKICBlLndhaXRVbnRpbCgKICAgIGNhY2hlcy5rZXlzKCkudGhlbihmdW5jdGlvbiAoa2V5cykgewogICAgICByZXR1cm4gUHJvbWlzZS5hbGwoa2V5cy5tYXAoZnVuY3Rpb24gKGspIHsKICAgICAgICByZXR1cm4gayA9PT0gQ0FDSEUgPyBudWxsIDogY2FjaGVzLmRlbGV0ZShrKTsKICAgICAgfSkpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLmNsaWVudHMuY2xhaW0oKTsgfSkKICApOwp9KTsKCi8qIOODmuODvOOCuOacrOS9k++8iEhUTUzvvInjga/jg43jg4Pjg4jlhKrlhYjvvJrjgqLjg4Pjg5fjg4fjg7zjg4jjgYzjgZnjgZDlj43mmKDjgZXjgozjgIEKICAg5Y+k44GE54mI77yI44OR44OD44Kv44GM44Kk44Op44K544OI6KGo56S644Gq44Gp77yJ44GM44Kt44Oj44OD44K344Ol44GL44KJ5Ye644Gm44GT44Gq44GE44CCCiAgIOODjeODg+ODiOOBjOOBquOBhOOBqOOBjeOBoOOBkeOCreODo+ODg+OCt+ODpeOBruODmuODvOOCuOOBp+mBiuOBueOCi+OAggogICDlhpnnnJ/jgarjganjga7jg5XjgqHjgqTjg6vjga/jgq3jg6Pjg4Pjgrfjg6XlhKrlhYjjgafpgJ/jgY/ooajnpLrjgZfjgIHoo4/jgafmnIDmlrDjgavmm7TmlrDjgZnjgovjgIIgKi8Kc2VsZi5hZGRFdmVudExpc3RlbmVyKCJmZXRjaCIsIGZ1bmN0aW9uIChlKSB7CiAgaWYgKGUucmVxdWVzdC5tZXRob2QgIT09ICJHRVQiKSByZXR1cm47CiAgdmFyIHVybCA9IG5ldyBVUkwoZS5yZXF1ZXN0LnVybCk7CiAgaWYgKHVybC5vcmlnaW4gIT09IHNlbGYubG9jYXRpb24ub3JpZ2luKSByZXR1cm47CiAgdmFyIGlzUGFnZSA9IGUucmVxdWVzdC5tb2RlID09PSAibmF2aWdhdGUiIHx8CiAgICAvXC5odG1sJC8udGVzdCh1cmwucGF0aG5hbWUpIHx8IC9cLyQvLnRlc3QodXJsLnBhdGhuYW1lKTsKICBpZiAoaXNQYWdlKSB7CiAgICBlLnJlc3BvbmRXaXRoKAogICAgICBmZXRjaChlLnJlcXVlc3QpLnRoZW4oZnVuY3Rpb24gKHJlcykgewogICAgICAgIGlmIChyZXMgJiYgcmVzLm9rKSB7CiAgICAgICAgICB2YXIgY29weSA9IHJlcy5jbG9uZSgpOwogICAgICAgICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGMpIHsgYy5wdXQoZS5yZXF1ZXN0LCBjb3B5KTsgfSk7CiAgICAgICAgfQogICAgICAgIHJldHVybiByZXM7CiAgICAgIH0pLmNhdGNoKGZ1bmN0aW9uICgpIHsKICAgICAgICByZXR1cm4gY2FjaGVzLm1hdGNoKGUucmVxdWVzdCwgeyBpZ25vcmVTZWFyY2g6IHRydWUgfSkKICAgICAgICAgIC50aGVuKGZ1bmN0aW9uIChoaXQpIHsgcmV0dXJuIGhpdCB8fCBjYWNoZXMubWF0Y2goImluZGV4Lmh0bWwiKTsgfSk7CiAgICAgIH0pCiAgICApOwogICAgcmV0dXJuOwogIH0KICBlLnJlc3BvbmRXaXRoKAogICAgY2FjaGVzLm1hdGNoKGUucmVxdWVzdCwgeyBpZ25vcmVTZWFyY2g6IHRydWUgfSkudGhlbihmdW5jdGlvbiAoaGl0KSB7CiAgICAgIHZhciBuZXR3b3JrID0gZmV0Y2goZS5yZXF1ZXN0KS50aGVuKGZ1bmN0aW9uIChyZXMpIHsKICAgICAgICBpZiAocmVzICYmIHJlcy5vaykgewogICAgICAgICAgdmFyIGNvcHkgPSByZXMuY2xvbmUoKTsKICAgICAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7IGMucHV0KGUucmVxdWVzdCwgY29weSk7IH0pOwogICAgICAgIH0KICAgICAgICByZXR1cm4gcmVzOwogICAgICB9KS5jYXRjaChmdW5jdGlvbiAoKSB7IHJldHVybiBoaXQ7IH0pOwogICAgICByZXR1cm4gaGl0IHx8IG5ldHdvcms7CiAgICB9KQogICk7Cn0pOwo= とルートの sw.js の CACHE の数字も合わせて増やすこと。 */
-var APP_VERSION = "1.1.4";
+   data:application/javascript;base64,Lyog44Kv44Os44O844Oz44Ky44O844Og44Kr44O844OJ44OR44OD44Kv6ZaL5bCBIOOCquODleODqeOCpOODs+eUqCBTZXJ2aWNlIFdvcmtlcgogICBpbmRleC5odG1sIOOBqOWQjOOBmOWgtOaJgO+8iOODq+ODvOODiO+8ieOBq+e9ruOBj+OBk+OBqOOBp+ODmuODvOOCuOWFqOS9k+OCkuaLheW9k+OBp+OBjeOCi+OAggogICBHaXRIdWIgUGFnZXMg44G45LiK44GS44KL44Go44GN44KC44Or44O844OI44GuIHN3LmpzIOOCkuS4gOe3kuOBq+S4iuOBkuOCi+OBk+OBqOOAggogICDjgqLjg4Pjg5fjg4fjg7zjg4jjgZfjgZ/jgokgQVBQX1ZFUlNJT04g44Go5ZCI44KP44Gb44GmIENBQ0hFIOOBruaVsOWtl+OCguWil+OChOOBmeOAgiAqLwp2YXIgQ0FDSEUgPSAiY3JhbmUtY2FyZC12MS40LjAiOwp2YXIgQ09SRSA9IFsiLi8iLCAiaW5kZXguaHRtbCIsICJhc3NldHMvbWFuaWZlc3Qud2VibWFuaWZlc3QiLAogICJhc3NldHMvaWNvbi0xOTIucG5nIiwgImFzc2V0cy9pY29uLTUxMi5wbmciLCAiYXNzZXRzL2ljb24tbWFza2FibGUtNTEyLnBuZyIsCiAgImFzc2V0cy9hcHBsZS10b3VjaC1pY29uLnBuZyJdOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJpbnN0YWxsIiwgZnVuY3Rpb24gKGUpIHsKICBlLndhaXRVbnRpbCgKICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7CiAgICAgIC8qIDHjgaTmrKDjgZHjgabjgoLjgqTjg7Pjgrnjg4jjg7zjg6voh6rkvZPjga/lpLHmlZfjgZXjgZvjgarjgYQgKi8KICAgICAgcmV0dXJuIFByb21pc2UuYWxsKENPUkUubWFwKGZ1bmN0aW9uICh1KSB7CiAgICAgICAgcmV0dXJuIGMuYWRkKHUpLmNhdGNoKGZ1bmN0aW9uICgpIHt9KTsKICAgICAgfSkpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLnNraXBXYWl0aW5nKCk7IH0pCiAgKTsKfSk7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImFjdGl2YXRlIiwgZnVuY3Rpb24gKGUpIHsKICBlLndhaXRVbnRpbCgKICAgIGNhY2hlcy5rZXlzKCkudGhlbihmdW5jdGlvbiAoa2V5cykgewogICAgICByZXR1cm4gUHJvbWlzZS5hbGwoa2V5cy5tYXAoZnVuY3Rpb24gKGspIHsKICAgICAgICByZXR1cm4gayA9PT0gQ0FDSEUgPyBudWxsIDogY2FjaGVzLmRlbGV0ZShrKTsKICAgICAgfSkpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLmNsaWVudHMuY2xhaW0oKTsgfSkKICApOwp9KTsKCi8qIOODmuODvOOCuOacrOS9k++8iEhUTUzvvInjga/jg43jg4Pjg4jlhKrlhYjvvJrjgqLjg4Pjg5fjg4fjg7zjg4jjgYzjgZnjgZDlj43mmKDjgZXjgozjgIEKICAg5Y+k44GE54mI77yI44OR44OD44Kv44GM44Kk44Op44K544OI6KGo56S644Gq44Gp77yJ44GM44Kt44Oj44OD44K344Ol44GL44KJ5Ye644Gm44GT44Gq44GE44CCCiAgIOODjeODg+ODiOOBjOOBquOBhOOBqOOBjeOBoOOBkeOCreODo+ODg+OCt+ODpeOBruODmuODvOOCuOOBp+mBiuOBueOCi+OAggogICDlhpnnnJ/jgarjganjga7jg5XjgqHjgqTjg6vjga/jgq3jg6Pjg4Pjgrfjg6XlhKrlhYjjgafpgJ/jgY/ooajnpLrjgZfjgIHoo4/jgafmnIDmlrDjgavmm7TmlrDjgZnjgovjgIIgKi8Kc2VsZi5hZGRFdmVudExpc3RlbmVyKCJmZXRjaCIsIGZ1bmN0aW9uIChlKSB7CiAgaWYgKGUucmVxdWVzdC5tZXRob2QgIT09ICJHRVQiKSByZXR1cm47CiAgdmFyIHVybCA9IG5ldyBVUkwoZS5yZXF1ZXN0LnVybCk7CiAgaWYgKHVybC5vcmlnaW4gIT09IHNlbGYubG9jYXRpb24ub3JpZ2luKSByZXR1cm47CiAgdmFyIGlzUGFnZSA9IGUucmVxdWVzdC5tb2RlID09PSAibmF2aWdhdGUiIHx8CiAgICAvXC5odG1sJC8udGVzdCh1cmwucGF0aG5hbWUpIHx8IC9cLyQvLnRlc3QodXJsLnBhdGhuYW1lKTsKICBpZiAoaXNQYWdlKSB7CiAgICBlLnJlc3BvbmRXaXRoKAogICAgICBmZXRjaChlLnJlcXVlc3QpLnRoZW4oZnVuY3Rpb24gKHJlcykgewogICAgICAgIGlmIChyZXMgJiYgcmVzLm9rKSB7CiAgICAgICAgICB2YXIgY29weSA9IHJlcy5jbG9uZSgpOwogICAgICAgICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGMpIHsgYy5wdXQoZS5yZXF1ZXN0LCBjb3B5KTsgfSk7CiAgICAgICAgfQogICAgICAgIHJldHVybiByZXM7CiAgICAgIH0pLmNhdGNoKGZ1bmN0aW9uICgpIHsKICAgICAgICByZXR1cm4gY2FjaGVzLm1hdGNoKGUucmVxdWVzdCwgeyBpZ25vcmVTZWFyY2g6IHRydWUgfSkKICAgICAgICAgIC50aGVuKGZ1bmN0aW9uIChoaXQpIHsgcmV0dXJuIGhpdCB8fCBjYWNoZXMubWF0Y2goImluZGV4Lmh0bWwiKTsgfSk7CiAgICAgIH0pCiAgICApOwogICAgcmV0dXJuOwogIH0KICBlLnJlc3BvbmRXaXRoKAogICAgY2FjaGVzLm1hdGNoKGUucmVxdWVzdCwgeyBpZ25vcmVTZWFyY2g6IHRydWUgfSkudGhlbihmdW5jdGlvbiAoaGl0KSB7CiAgICAgIHZhciBuZXR3b3JrID0gZmV0Y2goZS5yZXF1ZXN0KS50aGVuKGZ1bmN0aW9uIChyZXMpIHsKICAgICAgICBpZiAocmVzICYmIHJlcy5vaykgewogICAgICAgICAgdmFyIGNvcHkgPSByZXMuY2xvbmUoKTsKICAgICAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7IGMucHV0KGUucmVxdWVzdCwgY29weSk7IH0pOwogICAgICAgIH0KICAgICAgICByZXR1cm4gcmVzOwogICAgICB9KS5jYXRjaChmdW5jdGlvbiAoKSB7IHJldHVybiBoaXQ7IH0pOwogICAgICByZXR1cm4gaGl0IHx8IG5ldHdvcms7CiAgICB9KQogICk7Cn0pOwo= とルートの sw.js の CACHE の数字も合わせて増やすこと。 */
+var APP_VERSION = "1.4.0";
 var PACKS = [
-  {id:"jp3", name:"日本3本爪パック", short:"日本3本爪", desc:"確率機の王道。デカクレαやジェミニ、みにっちゃシリーズ、minicle、ミニベイビーフォーユー2、Gキャッチャーミニライト、MINI CRANEなど日本のゲーセンの顔ぶれ。", accent:"#ff4fa3", accent2:"#ffd23f", claw:"3本爪", cover:"jp3-41"},
-  {id:"overseas", name:"海外3本爪パック", short:"海外3本爪", desc:"CLAW-miniやALPHAなど、海外の小型3本爪が中心。", accent:"#22b8f0", accent2:"#9b6bff", claw:"3本爪", cover:"overseas-72"},
+  {id:"three", name:"3本爪パック", short:"3本爪", desc:"確率機の王道。デカクレαやジェミニ、みにっちゃシリーズ、minicle、Gキャッチャーミニライト、CLAW-mini、ALPHA、ミニショップなど、3本爪の筐体が全部ここに入ってるよ。", accent:"#ff4fa3", accent2:"#22b8f0", claw:"3本爪", cover:"jp3-41"},
   {id:"two", name:"2本爪パック", short:"2本爪", desc:"実力機の世界。UFOキャッチャー7やカプリチオセサミ2、School Kidsなど。", accent:"#3ddc84", accent2:"#22b8f0", claw:"2本爪", cover:"two-03"},
   {id:"kuji", name:"くじキャッチャーパック", short:"くじ", desc:"ジョニーとトイアーミー。くじを掴んでプッシャーで押し出すタイプ。", accent:"#f5b301", accent2:"#ff7a45", claw:"くじ", cover:"kuji-16"},
   {id:"clip", name:"クリップ式パック", short:"クリップ", desc:"クリップを上から押して景品を落とすタイプ。kokadoのNINJAとネイルシリーズ。", accent:"#e63b5f", accent2:"#ffd23f", claw:"クリップ", cover:"clip-01"}
 ];
-var ROWS = {"jp3": [["UFOキャッチャートリプル", "セガ", "SR", "トリプル3本爪の代表格。大きな獲得口が目印。", "jp3-x01"], ["UFOキャッチャートリプルツイン", "セガ", "R", "2ブース並んだトリプル。並んで遊べる。", "jp3-x02"], ["UFOキャッチャートリプルツイン second", "セガ", "R", "トリプルツインの後継機。", "jp3-x03"], ["UFOキャッチャートリプルツイン コンパクト", "セガ", "U", "省スペース化したトリプルツイン。", "jp3-x04"], ["トリプルキャッチャーメガ", "アトラス", "U", "昔ながらのゲーセンでよく見る3本爪。", "jp3-x05"], ["トリプルキャッチャーメガダッシュ", "アトラス", "R", "大型景品向けのメガサイズ。", "jp3-06"], ["ラッキークレーンDX II", "アトラス", "C", "アトラスのラッキークレーンシリーズ。", "jp3-x06"], ["デカクレα", "北日本通信工業", "U", "看板の「α」が目印。赤と白の筐体に黄色いボールがいっぱい入った大型3本爪。", "jp3-08"], ["みにっちゃシリーズ", "サファリゲームズ", "U", "上1ブース＋下2ブースの2段式みにっちゃ。黄色いパネルと赤いEXITドア、「TAITO STATION」の看板が目印。", "jp3-09"], ["ちびサークル", "加賀アミューズメント株式会社", "C", "クリーム色の2ブースにオレンジのLED。「とれやすい！」の看板が目印のちびサークル。", "jp3-10"], ["ミニキャッチャーツインジェミニ（赤）", "北日本通信工業", "C", "赤い「mini catcher twin GEMINI」の看板が目印の小型ツイン。", "jp3-11"], ["サリーC", "kokado", "C", "「Amusement Street」のパネルと3つのボタンが目印の小型3本爪。", "jp3-12"], ["トリプルクレーンミニ", "スタンバイ", "R", "白い筐体の小型3本爪トリプルクレーンミニ。クリスタルなレバーとレインボーに光る丸いボタンが目印。", "jp3-14"], ["トリプルクレーン・シアター", "スタンバイ", "C", "演出に振ったシアター仕様。", "jp3-x07"], ["トリプルクレーン・ファイブ", "スタンバイ", "C", "5本のアームが並ぶトリプルクレーン・ファイブ。", "jp3-x08"], ["ハッピークレーン2", "ユーエス産業", "SR", "小型3本爪筐体。", "jp3-x09"], ["Qクレーン", "FDEK", "UR", "小型3本爪のQクレーン。", "jp3-x10"], ["トリプルキャッチャー", "アトラス", "R", "2004年登場、トリプルキャッチャーシリーズの初代機。", "jp3-x11"], ["サブマリンキャッチャー", "ユーエス産業", "UR", "水槽の中の伊勢エビやカニを狙う伝説の3本爪。", "jp3-x12"], ["らくチャレキュート", "ユーエス産業", "U", "小型2段式4ブースの3本爪。", "jp3-23"], ["トリプルキャッチャーアイス", "アトラス", "R", "-25℃の冷凍機能でアイス景品を狙える4人用。", "jp3-x13"], ["ミニキャッチャーツインジェミニ（青）", "北日本通信工業", "U", "青い「mini catcher twin GEMINI」の看板とKNTロゴが目印。", "jp3-26"], ["ハッピークレーン2", "ユーエス産業", "U", "白い筐体にティール色の縁、フィールドは緑の人工芝。空っぽの状態のハッピークレーン2。", "jp3-29"], ["もっとデカクレ", "北日本通信工業", "SR", "でっかい景品を狙うデカクレシリーズ。", "jp3-x14"], ["ジェミニアイス", "北日本通信工業", "R", "冷凍機能付きのジェミニ。アイス景品用。", "jp3-x15"], ["ジェミニMAX", "北日本通信工業", "R", "カーボン柄のパネルが目印のジェミニ系。クリスタルなジョイスティックと「つかむ」ボタン。", "jp3-32"], ["みにっちゃ！5", "サファリゲームズ", "U", "紫の看板と大きなクロームのアームが目印の小型3本爪。", "jp3-33"], ["みにっちゃ！6", "サファリゲームズ", "U", "ハニカム柄のパネルとカウンター付きアームの小型3本爪。", "jp3-34"], ["INS SQUARE PLUS", "Dreamfuns", "R", "青いネオンで台湾夜市風に飾られた3本爪。", "jp3-37"], ["ChibiPocket", "PLABO", "C", "2ブース並んだ小型3本爪。赤い景品口が目印。", "jp3-38"], ["GALAXY CRANE", "Andamiro Japan", "U", "上下2段・4ブースの白い小型3本爪。", "jp3-39"], ["HAPPY BABY", "メーカー不明", "U", "ピンクに光る小型3本爪。クリスタルなレバーと丸いボタン。", "jp3-40"], ["CRYSTAL CUBE T", "メーカー不明", "SR", "赤いLEDラインと丸い景品口が目印の透明な小型3本爪。", "jp3-41"], ["MINI CRANE", "EXCEL", "R", "黄色と青とピンクの小型3本爪。ルーレットチャンスでクレーンPOWER MAXやサービスゲームが当たる。", "jp3-44"], ["minicle", "namco", "SR", "ピンクのパネルにクリスタルなレバーと丸いボタン。BANDAI NAMCO Amusementのロゴが目印。", "two-13"], ["ミニベイビーフォーユー2", "メーカー不明", "U", "緑のパネルに大きな緑のレバー。プレイ回数とプレイ時間が表示される。", "two-33"], ["Gキャッチャーミニライト", "CUE・Paokai", "SR", "背の高い白い筐体に青いカプセル。両脇のLEDが紫に光るGキャッチャーミニライト。", "overseas-05"], ["サリーシリーズ", "kokado", "U", "食品コーナーでカップ麺を狙う大型3本爪のサリーシリーズ。", "jp3-45"], ["GIGOクレーン", "メーカー不明", "R", "青いパネルに001・002の番号が入った2ブースのGIGOクレーン。", "jp3-46"], ["ネオミニ", "SNK", "UR", "赤と黄色のレトロな小型筐体。SNKのロゴとドーム型の天井が目印。", "jp3-47"], ["トリプルクレーンミニクリスタル", "Standby・Tongru", "R", "白い筐体が3台並んだトリプルクレーンミニクリスタル。", "jp3-49"], ["ミニプラネット", "Tongru", "R", "レインボーLEDに光る2段式の小型3本爪。「ミニプラネット」の表示が目印。", "jp3-50"], ["ぴよりーな1号", "ひよこのおかげ", "R", "白い筐体に黄色いひよこのイラストと黄色い操作パネル。ひよこのぬいぐるみがいっぱい入った小型3本爪。", "jp3-54"], ["ちびくれα", "北日本通信工業", "U", "シルバーの3本爪アームのアップ。細長い爪で小さい景品を狙う小型機。", "jp3-55"], ["ミニショップ", "Paokai・ユーエス産業", "UR", "黄色い看板とピンクのクマ、「Mini Shop」のロゴが目印。白い小型3本爪が2台並んだミニショップ。", "jp3-56"]], "overseas": [["Q Crane Plus WMH-395SN", "Paokai", "UR", "ぬいぐるみ側とキャンディ側を持つ2in1筐体。", "overseas-x01"], ["Shining Crane II WMH-280", "Paokai", "U", "光る筐体のシャイニング系。", "overseas-x02"], ["Crystal Train WMH-802", "Paokai", "R", "列車型のクリスタルトレイン。", "overseas-x03"], ["Toy Claw WMH-2802", "Paokai", "U", "Paokaiの定番トイクロー。", "overseas-x04"], ["Amazing Mini WMH-158D", "Paokai", "C", "小型のアメージングミニ。", "overseas-x05"], ["Shining Cube WMH-808N", "Paokai", "R", "キューブ型に光るシャイニングキューブ。", "overseas-x06"], ["Fantasy Store WMH-208", "Paokai", "U", "お店みたいなファンタジーストア。", "overseas-x07"], ["Mini Window WMH-156S4N", "Paokai", "C", "4人で遊べるミニウィンドウ。", "overseas-x08"], ["Double Cute II WMH-103", "Paokai", "C", "ダブルブースのキュート系。", "overseas-x09"], ["TOY STORY", "Feiloli", "SR", "黄色い筐体が目印の台湾の3本爪。", "overseas-x10"], ["Giant House WMH-290G", "Feiloli", "R", "おうち型の大型ジャイアントハウス。", "overseas-x11"], ["KING KONG XL", "Feiloli", "R", "大型のキングコングXL。", "overseas-x12"], ["青LED 3本爪モデル", "Guangzhou Chuangke", "SR", "丸い景品口と青いLEDラインが特徴。", "overseas-x13"], ["Doctor Claw", "Tongru", "R", "Tongruのドクタークロー。", "overseas-x14"], ["E-Claw 900", "Elaut", "R", "ベルギーElautのE-Clawシリーズ。", "overseas-x15"], ["Cosmic XL", "Elaut", "SR", "大型のコズミックXL。", "overseas-x16"], ["The Big One X-treme", "Elaut", "UR", "世界最大級の巨大クレーン。", "overseas-x17"], ["Sweet Fun", "Wahlap", "C", "Wahlapのスイートファン。", "overseas-x18"], ["Fancy Mini WMH-156SLN", "Paokai", "C", "小さくて目立つファンシーミニ。", "overseas-x19"], ["Mini Doll WMH-166", "Paokai", "C", "小型のミニドール。", "overseas-x20"], ["Shining Shop WMH-88SN", "Paokai", "U", "お店みたいなシャイニングショップ。", "overseas-x21"], ["Q Car WMH-800", "Paokai", "U", "車型のQカー。", "overseas-x22"], ["Fancy Claw WMH-89", "Paokai", "C", "Paokaiの定番ファンシークロー。", "overseas-x23"], ["Amazing World WMH-90", "Paokai", "R", "光るアメージングワールド。", "overseas-x24"], ["Shining Maxi II WMH-280K", "Paokai", "R", "大型のシャイニングマキシII。", "overseas-x25"], ["Toy Soldier WMH-288", "Paokai", "U", "兵隊モチーフのトイソルジャー。", "overseas-x26"], ["Shining Crane WMH-288B1L", "Paokai", "R", "青く光るシャイニングクレーン。", "overseas-x27"], ["Cute Go! WMH-88SII", "Paokai", "C", "キュートな小型機キュートゴー。", "overseas-x28"], ["DREAM MALL WMH-160", "Paokai", "U", "モールみたいなドリームモール。", "overseas-x29"], ["MULTI FUN WMH-398", "Paokai", "SR", "いろんな遊び方のマルチファン。", "overseas-x30"], ["Macaron WMH-288B", "Paokai", "R", "マカロン柄のジャンボクレーン。", "overseas-x31"], ["Black Tie Toys WMH-288B1", "Paokai", "U", "黒と赤のブラックタイ・トイズ。", "overseas-x32"], ["Toy Claw WMH-2801", "Paokai", "U", "1人用トイクロー。", "overseas-x33"], ["Fantasy Store Jumbo WMH-208B1", "Paokai", "R", "大型化したファンタジーストア・ジャンボ。", "overseas-x34"], ["Tickets Carnival WMH-291P", "Paokai", "R", "チケット向けティケッツカーニバル。", "overseas-x35"], ["Gift Planet WS21", "Paokai", "U", "惑星モチーフのギフトプラネット。", "overseas-x36"], ["Shining Crane II WMH-280B1", "Paokai", "U", "シャイニングクレーンIIの280B1。", "overseas-x37"], ["Fancy Pixel WMH-209", "Paokai", "R", "ピクセル柄のファンシーピクセル。", "overseas-x38"], ["Candy Crane WMH-203", "Paokai", "C", "キャンディクレーンの203。", "overseas-x39"], ["Fancy Party", "Paokai", "C", "青いファンシーパーティー。", "overseas-x40"], ["Crazy Toy", "Andamiro", "R", "Andamiroのクレイジートイ。", "overseas-x41"], ["Dreamfuns（とれパラ）", "Dreamfuns", "U", "Dreamfunsの3本爪。", "overseas-x42"], ["Crazy Toy Jr.", "Andamiro", "C", "小型のクレイジートイJr.。", "overseas-x43"], ["Starry Sky", "Tongru", "C", "Tongruの小型スターリースカイ。", "overseas-x44"], ["The Smurfs", "Elaut", "SR", "スマーフテーマのElautクレーン。", "overseas-x45"], ["E-Claw 600", "Elaut", "R", "色が変わるLEDのE-Claw 600。", "overseas-x46"], ["E-Claw Cosmic", "Elaut", "SR", "大型景品向けE-Clawコズミック。", "overseas-x47"], ["E-Claw 2.0 900", "Elaut", "SR", "新型E-Claw 2.0の900。", "overseas-x48"], ["E-Claw 2.0 Cosmic", "Elaut", "UR", "E-Claw 2.0のコズミック。", "overseas-x49"], ["Big One X-treme II", "Elaut", "UR", "高さ3.7mのビッグワン・エクストリームII。", "overseas-x50"], ["Big-E", "Elaut", "R", "ElautのBig-E。", "overseas-x51"], ["Cosmic XL Bonus Game", "Elaut", "SR", "ボーナスホイール付きコズミックXL。", "overseas-x52"], ["Giga Cosmic", "Elaut", "SR", "巨大なギガコズミック。", "overseas-x53"], ["Toy Chest XL 41", "Smart Industries", "R", "41インチのトイチェストXL。", "overseas-x54"], ["Toy Chest XL 31", "Smart Industries", "U", "31インチのトイチェストXL。", "overseas-x55"], ["Pirates Chest 41", "Smart Industries", "R", "海賊テーマのパイレーツチェスト。", "overseas-x56"], ["PT Classic 31", "Smart Industries", "C", "PTクラシック31。", "overseas-x57"], ["PT Deluxe 31", "Smart Industries", "U", "PTデラックス31。", "overseas-x58"], ["PT Deluxe 61 Double", "Smart Industries", "R", "2ブースのPTデラックス61ダブル。", "overseas-x59"], ["Candy Crane House", "Smart Industries", "C", "おうち型キャンディクレーン。", "overseas-x60"], ["Ducky Ducks", "Smart Industries", "U", "アヒルテーマのダッキーダックス。", "overseas-x61"], ["Wawa Show", "Wahlap", "U", "Wahlapのワワショー。", "overseas-x62"], ["Wawa Show Big", "Wahlap", "R", "2人用のワワショービッグ。", "overseas-x63"], ["Wawa Show Mini", "Wahlap", "C", "4人用ワワショーミニ。", "overseas-x64"], ["TRI GRAB", "Wahlap", "SR", "3つのアームを同時に落とすトライグラブ。", "overseas-x65"], ["Police Car", "Coast to Coast", "R", "パトカー型のポリスカー。", "overseas-x66"], ["School Bus 6 Player", "Macrown", "R", "6人用スクールバス。", "overseas-x67"], ["Mushroom Castle", "Macrown", "U", "きのこのお城マッシュルームキャッスル。", "overseas-x68"], ["Magic Mirror", "Macrown", "U", "マジックミラー。", "overseas-x69"], ["CLAW-mini", "メーカー不明", "U", "黄色いLEDと「CLAW-mini」の看板。CLAW ONEのアームで小さい景品を狙う小型3本爪。", "overseas-72"], ["ALPHA", "Renhe Animation", "R", "黄色く光る「ALPHA」のパネルと緑の景品口。パステルカラーのボールがいっぱい。", "overseas-73"]], "two": [["UFOキャッチャー（初代）", "セガ", "SR", "1985年、すべての始まり。", "two-x01"], ["NEW UFOキャッチャー", "セガ", "U", "ぬいぐるみブームを支えた名機。", "two-x02"], ["UFOキャッチャー7", "セガ", "R", "オンクレでも現役。BGMも人気。", "two-03"], ["UFOキャッチャー8", "セガ", "U", "UFO KEYで設定が楽になった8。", "two-x03"], ["UFOキャッチャー9", "セガ", "SR", "今一番普及してる2本爪。", "two-x04"], ["UFOキャッチャー9 second", "セガ", "U", "9のマイナーチェンジ版。", "two-x05"], ["UFOキャッチャー9 third", "セガ", "R", "R形アームが使える9 third。", "two-x06"], ["UFOキャッチャー10", "セガ", "SR", "ブースごとに液晶が付いた最新機。", "two-x07"], ["UFOキャッチャーmini", "セガ", "C", "NEW UFOの半分の幅の小型機。", "two-x08"], ["BABY UFO", "セガ", "C", "小さい景品向けのベイビーUFO。", "two-x09"], ["UFOキャッチャー Duet", "セガ", "U", "上下2段ブースの小型機。", "two-x10"], ["UFOあらかると", "セガ", "C", "ハサミ形アームの変わり種。", "two-x11"], ["クレナハイブリッド", "バンダイナムコ", "R", "2本爪と3本爪を切り替えられる。", "two-x12"], ["クレナ2", "バンダイナムコ", "U", "クレナシリーズの2代目。", "two-x13"], ["クレナ3", "バンダイナムコ", "U", "クレナシリーズの3代目。", "two-x14"], ["クレナ3 ジャック", "バンダイナムコ", "R", "ジャックポット要素のあるクレナ3。", "two-x15"], ["クレナグラン", "バンダイナムコ", "R", "大型のクレナグラン。", "two-x16"], ["カプリチオG-one", "タイトー", "SR", "回転するクレーンが武器。", "two-19"], ["クラウン602", "タイトー", "UR", "1965年、国産初のクレーンゲーム機。伝説の一台。", "two-x17"], ["UFOキャッチャーDX", "セガ", "R", "1987年、初代のマイナーチェンジ機。", "two-x18"], ["UFOキャッチャーEX", "セガ", "SR", "アームに顔が表示される1994年のEX。", "two-x19"], ["UFOキャッチャー21", "セガ", "U", "1996年登場の21。", "two-x20"], ["UFOキャッチャー7 second", "セガ", "U", "白く明るくなった7のセカンド。", "two-x21"], ["クレナワイド", "バンダイナムコ", "R", "60cm幅までの景品に対応するワイド。", "two-x22"], ["クレナ2クイーン", "バンダイナムコ", "U", "立体フィールドが作れるクレナ2クイーン。", "two-x23"], ["クレナ2K", "バンダイナムコ", "U", "全照明LED化したクレナ2K。", "two-x24"], ["ビックレナ", "バンダイナムコ", "SR", "大型のビックレナ。", "two-x25"], ["カプリチオ", "タイトー", "SR", "1991年、カプリチオシリーズの初代機。", "two-x26"], ["カプリチオスピン", "タイトー", "U", "初めて回転機能が付いたカプリチオ。", "two-x27"], ["カプリチオセサミ2（ピンク）", "タイトー", "U", "ピンクのグラデーションと黄色いパネルが目印の2本爪。", "two-34"], ["カプリチオセサミ2", "タイトー", "U", "緑のグラデーション版。黄色い丸い景品口と「CAPRICCIO SESAME 2」の看板が目印。", "two-35"], ["School Kids（スクールキッズ）", "セガ・サンワイズ", "UR", "1993年にセガとサンワイズが共同製作した小型2本爪クレーンゲーム機。黄色い車体の車型筐体で、ピンクのカプセルを狙う。", "overseas-43"]], "kuji": [["ジョニー（ソイヤ）", "kokado", "SR", "プレイ中に「ソイヤ！！」と叫ぶ、プッシャー付きくじキャッチャーの代表機。", "kuji-x01"], ["ジョージ", "kokado", "SR", "ジョニーと並ぶプッシャー付きくじキャッチャー。", "kuji-x02"], ["ファンタジーワールド", "ユーエス産業", "R", "プッシャー付き確率機。くじとカプセルを押し出して取る。", "kuji-x03"], ["ファンタジースリム", "ユーエス産業", "U", "ファンタジーワールドのスリム版プッシャー付き確率機。", "kuji-x04"], ["トイファミリー", "Paokai", "SR", "TOY FAMILY WMH-395。ぬいぐるみ側とキャンディ側を持つ2in1で、キャンディ側がプッシャー式。", "kuji-15"], ["トイアーミー", "エターナルアミューズメント・Paokai", "UR", "TOY ARMY。兵隊モチーフの緑の筐体で、くじを掴んでプッシャーで押し出す。", "kuji-16"]], "clip": [["NINJA", "kokado", "R", "回転するクリップを上から押して、景品を落とすクリップ式。", "clip-01"], ["ネイルシリーズ", "メーカー不明", "SR", "クリップで吊るした景品を、真ん中のネイルで押して落とす。黄色い矢印とレインボーに光るボタンが目印。", "clip-02"]]};
+var ROWS = {"three": [["UFOキャッチャートリプル", "セガ", "SR", "トリプル3本爪の代表格。大きな獲得口が目印。", "jp3-x01"], ["UFOキャッチャートリプルツイン", "セガ", "R", "2ブース並んだトリプル。並んで遊べる。", "jp3-x02"], ["UFOキャッチャートリプルツイン second", "セガ", "R", "トリプルツインの後継機。", "jp3-x03"], ["UFOキャッチャートリプルツイン コンパクト", "セガ", "U", "省スペース化したトリプルツイン。", "jp3-x04"], ["トリプルキャッチャーメガ", "アトラス", "U", "昔ながらのゲーセンでよく見る3本爪。", "jp3-x05"], ["トリプルキャッチャーメガダッシュ", "アトラス", "R", "大型景品向けのメガサイズ。", "jp3-06"], ["ラッキークレーンDX II", "アトラス", "C", "アトラスのラッキークレーンシリーズ。", "jp3-x06"], ["デカクレα", "北日本通信工業", "U", "看板の「α」が目印。赤と白の筐体に黄色いボールがいっぱい入った大型3本爪。", "jp3-08"], ["みにっちゃシリーズ", "サファリゲームズ", "U", "上1ブース＋下2ブースの2段式みにっちゃ。黄色いパネルと赤いEXITドア、「TAITO STATION」の看板が目印。", "jp3-09"], ["ちびサークル", "加賀アミューズメント株式会社", "C", "クリーム色の2ブースにオレンジのLED。「とれやすい！」の看板が目印のちびサークル。", "jp3-10"], ["ミニキャッチャーツインジェミニ（赤）", "北日本通信工業", "C", "赤い「mini catcher twin GEMINI」の看板が目印の小型ツイン。", "jp3-11"], ["サリーC", "kokado", "C", "「Amusement Street」のパネルと3つのボタンが目印の小型3本爪。", "jp3-12"], ["トリプルクレーンミニ", "スタンバイ", "R", "白い筐体の小型3本爪トリプルクレーンミニ。クリスタルなレバーとレインボーに光る丸いボタンが目印。", "jp3-14"], ["トリプルクレーン・シアター", "スタンバイ", "C", "演出に振ったシアター仕様。", "jp3-x07"], ["トリプルクレーン・ファイブ", "スタンバイ", "C", "5本のアームが並ぶトリプルクレーン・ファイブ。", "jp3-x08"], ["ハッピークレーン2", "ユーエス産業", "SR", "小型3本爪筐体。", "jp3-x09"], ["Qクレーン", "FDEK", "UR", "小型3本爪のQクレーン。", "jp3-x10"], ["トリプルキャッチャー", "アトラス", "R", "2004年登場、トリプルキャッチャーシリーズの初代機。", "jp3-x11"], ["サブマリンキャッチャー", "ユーエス産業", "UR", "水槽の中の伊勢エビやカニを狙う伝説の3本爪。", "jp3-x12"], ["らくチャレキュート", "ユーエス産業", "U", "小型2段式4ブースの3本爪。", "jp3-23"], ["トリプルキャッチャーアイス", "アトラス", "R", "-25℃の冷凍機能でアイス景品を狙える4人用。", "jp3-x13"], ["ミニキャッチャーツインジェミニ（青）", "北日本通信工業", "UR", "青い「mini catcher twin GEMINI」の看板とKNTロゴが目印。", "jp3-26"], ["ハッピークレーン2", "ユーエス産業", "U", "白い筐体にティール色の縁、フィールドは緑の人工芝。空っぽの状態のハッピークレーン2。", "jp3-29"], ["もっとデカクレ", "北日本通信工業", "SR", "でっかい景品を狙うデカクレシリーズ。", "jp3-x14"], ["ジェミニアイス", "北日本通信工業", "R", "冷凍機能付きのジェミニ。アイス景品用。", "jp3-x15"], ["ジェミニMAX", "北日本通信工業", "UR", "カーボン柄のパネルが目印のジェミニ系。クリスタルなジョイスティックと「つかむ」ボタン。", "jp3-32"], ["みにっちゃ！5", "サファリゲームズ", "U", "紫の看板と大きなクロームのアームが目印の小型3本爪。", "jp3-33"], ["みにっちゃ！6", "サファリゲームズ", "U", "ハニカム柄のパネルとカウンター付きアームの小型3本爪。", "jp3-34"], ["INS SQUARE PLUS", "Dreamfuns", "R", "青いネオンで台湾夜市風に飾られた3本爪。", "jp3-37"], ["ChibiPocket", "大平技研工業", "SR", "2ブース並んだ小型3本爪。赤い景品口が目印。", "jp3-38"], ["GALAXY CRANE", "Andamiro Japan", "U", "上下2段・4ブースの白い小型3本爪。", "jp3-39"], ["HAPPY BABY", "メーカー不明", "U", "ピンクに光る小型3本爪。クリスタルなレバーと丸いボタン。", "jp3-40"], ["CRYSTAL CUBE T", "メーカー不明", "SR", "赤いLEDラインと丸い景品口が目印の透明な小型3本爪。", "jp3-41"], ["MINI CRANE", "EXCEL", "R", "黄色と青とピンクの小型3本爪。ルーレットチャンスでクレーンPOWER MAXやサービスゲームが当たる。", "jp3-44"], ["minicle", "namco", "SR", "ピンクのパネルにクリスタルなレバーと丸いボタン。BANDAI NAMCO Amusementのロゴが目印。", "two-13"], ["ミニベイビーフォーユー2", "メーカー不明", "U", "緑のパネルに大きな緑のレバー。プレイ回数とプレイ時間が表示される。", "two-33"], ["Gキャッチャーミニライト", "CUE・Paokai", "SR", "背の高い白い筐体に青いカプセル。両脇のLEDが紫に光るGキャッチャーミニライト。", "overseas-05"], ["サリーシリーズ", "kokado", "U", "食品コーナーでカップ麺を狙う大型3本爪のサリーシリーズ。", "jp3-45"], ["GIGOクレーン", "メーカー不明", "R", "青いパネルに001・002の番号が入った2ブースのGIGOクレーン。", "jp3-46"], ["ネオミニ", "SNK", "UR", "赤と黄色のレトロな小型筐体。SNKのロゴとドーム型の天井が目印。", "jp3-47"], ["トリプルクレーンミニクリスタル", "Standby・Tongru", "R", "白い筐体が3台並んだトリプルクレーンミニクリスタル。", "jp3-49"], ["ミニプラネット", "Tongru", "R", "レインボーLEDに光る2段式の小型3本爪。「ミニプラネット」の表示が目印。", "jp3-50"], ["ぴよりーな1号", "ひよこのおかげ", "R", "白い筐体に黄色いひよこのイラストと黄色い操作パネル。ひよこのぬいぐるみがいっぱい入った小型3本爪。", "jp3-54"], ["ちびくれα", "北日本通信工業", "U", "シルバーの3本爪アームのアップ。細長い爪で小さい景品を狙う小型機。", "jp3-55"], ["ミニショップ", "Paokai・ユーエス産業", "UR", "黄色い看板とピンクのクマ、「Mini Shop」のロゴが目印。白い小型3本爪が2台並んだミニショップ。", "jp3-56"], ["Q Crane Plus WMH-395SN", "Paokai", "UR", "ぬいぐるみ側とキャンディ側を持つ2in1筐体。", "overseas-x01"], ["Shining Crane II WMH-280", "Paokai", "U", "光る筐体のシャイニング系。", "overseas-x02"], ["Crystal Train WMH-802", "Paokai", "R", "列車型のクリスタルトレイン。", "overseas-x03"], ["Toy Claw WMH-2802", "Paokai", "U", "Paokaiの定番トイクロー。", "overseas-x04"], ["Amazing Mini WMH-158D", "Paokai", "C", "小型のアメージングミニ。", "overseas-x05"], ["Shining Cube WMH-808N", "Paokai", "R", "キューブ型に光るシャイニングキューブ。", "overseas-x06"], ["Fantasy Store WMH-208", "Paokai", "U", "お店みたいなファンタジーストア。", "overseas-x07"], ["Mini Window WMH-156S4N", "Paokai", "C", "4人で遊べるミニウィンドウ。", "overseas-x08"], ["Double Cute II WMH-103", "Paokai", "C", "ダブルブースのキュート系。", "overseas-x09"], ["TOY STORY", "Feiloli", "SR", "黄色い筐体が目印の台湾の3本爪。", "overseas-x10"], ["Giant House WMH-290G", "Feiloli", "R", "おうち型の大型ジャイアントハウス。", "overseas-x11"], ["KING KONG XL", "Feiloli", "R", "大型のキングコングXL。", "overseas-x12"], ["青LED 3本爪モデル", "Guangzhou Chuangke", "SR", "丸い景品口と青いLEDラインが特徴。", "overseas-x13"], ["Doctor Claw", "Tongru", "R", "Tongruのドクタークロー。", "overseas-x14"], ["E-Claw 900", "Elaut", "R", "ベルギーElautのE-Clawシリーズ。", "overseas-x15"], ["Cosmic XL", "Elaut", "SR", "大型のコズミックXL。", "overseas-x16"], ["The Big One X-treme", "Elaut", "UR", "世界最大級の巨大クレーン。", "overseas-x17"], ["Sweet Fun", "Wahlap", "C", "Wahlapのスイートファン。", "overseas-x18"], ["Fancy Mini WMH-156SLN", "Paokai", "C", "小さくて目立つファンシーミニ。", "overseas-x19"], ["Mini Doll WMH-166", "Paokai", "C", "小型のミニドール。", "overseas-x20"], ["Shining Shop WMH-88SN", "Paokai", "U", "お店みたいなシャイニングショップ。", "overseas-x21"], ["Q Car WMH-800", "Paokai", "U", "車型のQカー。", "overseas-x22"], ["Fancy Claw WMH-89", "Paokai", "C", "Paokaiの定番ファンシークロー。", "overseas-x23"], ["Amazing World WMH-90", "Paokai", "R", "光るアメージングワールド。", "overseas-x24"], ["Shining Maxi II WMH-280K", "Paokai", "R", "大型のシャイニングマキシII。", "overseas-x25"], ["Toy Soldier WMH-288", "Paokai", "U", "兵隊モチーフのトイソルジャー。", "overseas-x26"], ["Shining Crane WMH-288B1L", "Paokai", "R", "青く光るシャイニングクレーン。", "overseas-x27"], ["Cute Go! WMH-88SII", "Paokai", "C", "キュートな小型機キュートゴー。", "overseas-x28"], ["DREAM MALL WMH-160", "Paokai", "U", "モールみたいなドリームモール。", "overseas-x29"], ["MULTI FUN WMH-398", "Paokai", "SR", "いろんな遊び方のマルチファン。", "overseas-x30"], ["Macaron WMH-288B", "Paokai", "R", "マカロン柄のジャンボクレーン。", "overseas-x31"], ["Black Tie Toys WMH-288B1", "Paokai", "U", "黒と赤のブラックタイ・トイズ。", "overseas-x32"], ["Toy Claw WMH-2801", "Paokai", "U", "1人用トイクロー。", "overseas-x33"], ["Fantasy Store Jumbo WMH-208B1", "Paokai", "R", "大型化したファンタジーストア・ジャンボ。", "overseas-x34"], ["Tickets Carnival WMH-291P", "Paokai", "R", "チケット向けティケッツカーニバル。", "overseas-x35"], ["Gift Planet WS21", "Paokai", "U", "惑星モチーフのギフトプラネット。", "overseas-x36"], ["Shining Crane II WMH-280B1", "Paokai", "U", "シャイニングクレーンIIの280B1。", "overseas-x37"], ["Fancy Pixel WMH-209", "Paokai", "R", "ピクセル柄のファンシーピクセル。", "overseas-x38"], ["Candy Crane WMH-203", "Paokai", "C", "キャンディクレーンの203。", "overseas-x39"], ["Fancy Party", "Paokai", "C", "青いファンシーパーティー。", "overseas-x40"], ["Crazy Toy", "Andamiro", "R", "Andamiroのクレイジートイ。", "overseas-x41"], ["Dreamfuns（とれパラ）", "Dreamfuns", "U", "Dreamfunsの3本爪。", "overseas-x42"], ["Crazy Toy Jr.", "Andamiro", "C", "小型のクレイジートイJr.。", "overseas-x43"], ["Starry Sky", "Tongru", "C", "Tongruの小型スターリースカイ。", "overseas-x44"], ["The Smurfs", "Elaut", "SR", "スマーフテーマのElautクレーン。", "overseas-x45"], ["E-Claw 600", "Elaut", "R", "色が変わるLEDのE-Claw 600。", "overseas-x46"], ["E-Claw Cosmic", "Elaut", "SR", "大型景品向けE-Clawコズミック。", "overseas-x47"], ["E-Claw 2.0 900", "Elaut", "SR", "新型E-Claw 2.0の900。", "overseas-x48"], ["E-Claw 2.0 Cosmic", "Elaut", "UR", "E-Claw 2.0のコズミック。", "overseas-x49"], ["Big One X-treme II", "Elaut", "UR", "高さ3.7mのビッグワン・エクストリームII。", "overseas-x50"], ["Big-E", "Elaut", "R", "ElautのBig-E。", "overseas-x51"], ["Cosmic XL Bonus Game", "Elaut", "SR", "ボーナスホイール付きコズミックXL。", "overseas-x52"], ["Giga Cosmic", "Elaut", "SR", "巨大なギガコズミック。", "overseas-x53"], ["Toy Chest XL 41", "Smart Industries", "R", "41インチのトイチェストXL。", "overseas-x54"], ["Toy Chest XL 31", "Smart Industries", "U", "31インチのトイチェストXL。", "overseas-x55"], ["Pirates Chest 41", "Smart Industries", "R", "海賊テーマのパイレーツチェスト。", "overseas-x56"], ["PT Classic 31", "Smart Industries", "C", "PTクラシック31。", "overseas-x57"], ["PT Deluxe 31", "Smart Industries", "U", "PTデラックス31。", "overseas-x58"], ["PT Deluxe 61 Double", "Smart Industries", "R", "2ブースのPTデラックス61ダブル。", "overseas-x59"], ["Candy Crane House", "Smart Industries", "C", "おうち型キャンディクレーン。", "overseas-x60"], ["Ducky Ducks", "Smart Industries", "U", "アヒルテーマのダッキーダックス。", "overseas-x61"], ["Wawa Show", "Wahlap", "U", "Wahlapのワワショー。", "overseas-x62"], ["Wawa Show Big", "Wahlap", "R", "2人用のワワショービッグ。", "overseas-x63"], ["Wawa Show Mini", "Wahlap", "C", "4人用ワワショーミニ。", "overseas-x64"], ["TRI GRAB", "Wahlap", "SR", "3つのアームを同時に落とすトライグラブ。", "overseas-x65"], ["Police Car", "Coast to Coast", "R", "パトカー型のポリスカー。", "overseas-x66"], ["School Bus 6 Player", "Macrown", "R", "6人用スクールバス。", "overseas-x67"], ["Mushroom Castle", "Macrown", "U", "きのこのお城マッシュルームキャッスル。", "overseas-x68"], ["Magic Mirror", "Macrown", "U", "マジックミラー。", "overseas-x69"], ["CLAW-mini", "メーカー不明", "U", "黄色いLEDと「CLAW-mini」の看板。CLAW ONEのアームで小さい景品を狙う小型3本爪。", "overseas-72"], ["ALPHA", "Renhe Animation", "R", "黄色く光る「ALPHA」のパネルと緑の景品口。パステルカラーのボールがいっぱい。", "overseas-73"]], "two": [["UFOキャッチャー（初代）", "セガ", "SR", "1985年、すべての始まり。", "two-x01"], ["NEW UFOキャッチャー", "セガ", "U", "ぬいぐるみブームを支えた名機。", "two-x02"], ["UFOキャッチャー7", "セガ", "R", "オンクレでも現役。BGMも人気。", "two-03"], ["UFOキャッチャー8", "セガ", "U", "UFO KEYで設定が楽になった8。", "two-x03"], ["UFOキャッチャー9", "セガ", "SR", "今一番普及してる2本爪。", "two-x04"], ["UFOキャッチャー9 second", "セガ", "U", "9のマイナーチェンジ版。", "two-x05"], ["UFOキャッチャー9 third", "セガ", "R", "R形アームが使える9 third。", "two-x06"], ["UFOキャッチャー10", "セガ", "SR", "ブースごとに液晶が付いた最新機。", "two-x07"], ["UFOキャッチャーmini", "セガ", "C", "NEW UFOの半分の幅の小型機。", "two-x08"], ["BABY UFO", "セガ", "C", "小さい景品向けのベイビーUFO。", "two-x09"], ["UFOキャッチャー Duet", "セガ", "U", "上下2段ブースの小型機。", "two-x10"], ["UFOあらかると", "セガ", "C", "ハサミ形アームの変わり種。", "two-x11"], ["クレナハイブリッド", "バンダイナムコ", "R", "2本爪と3本爪を切り替えられる。", "two-x12"], ["クレナ2", "バンダイナムコ", "U", "クレナシリーズの2代目。", "two-x13"], ["クレナ3", "バンダイナムコ", "U", "クレナシリーズの3代目。", "two-x14"], ["クレナ3 ジャック", "バンダイナムコ", "R", "ジャックポット要素のあるクレナ3。", "two-x15"], ["クレナグラン", "バンダイナムコ", "R", "大型のクレナグラン。", "two-x16"], ["カプリチオG-one", "タイトー", "SR", "回転するクレーンが武器。", "two-19"], ["クラウン602", "タイトー", "UR", "1965年、国産初のクレーンゲーム機。伝説の一台。", "two-x17"], ["UFOキャッチャーDX", "セガ", "R", "1987年、初代のマイナーチェンジ機。", "two-x18"], ["UFOキャッチャーEX", "セガ", "SR", "アームに顔が表示される1994年のEX。", "two-x19"], ["UFOキャッチャー21", "セガ", "U", "1996年登場の21。", "two-x20"], ["UFOキャッチャー7 second", "セガ", "U", "白く明るくなった7のセカンド。", "two-x21"], ["クレナワイド", "バンダイナムコ", "R", "60cm幅までの景品に対応するワイド。", "two-x22"], ["クレナ2クイーン", "バンダイナムコ", "U", "立体フィールドが作れるクレナ2クイーン。", "two-x23"], ["クレナ2K", "バンダイナムコ", "U", "全照明LED化したクレナ2K。", "two-x24"], ["ビックレナ", "バンダイナムコ", "SR", "大型のビックレナ。", "two-x25"], ["カプリチオ", "タイトー", "SR", "1991年、カプリチオシリーズの初代機。", "two-x26"], ["カプリチオスピン", "タイトー", "U", "初めて回転機能が付いたカプリチオ。", "two-x27"], ["カプリチオセサミ2（ピンク）", "タイトー", "U", "ピンクのグラデーションと黄色いパネルが目印の2本爪。", "two-34"], ["カプリチオセサミ2", "タイトー", "U", "緑のグラデーション版。黄色い丸い景品口と「CAPRICCIO SESAME 2」の看板が目印。", "two-35"], ["School Kids（スクールキッズ）", "セガ・サンワイズ", "UR", "1993年にセガとサンワイズが共同製作した小型2本爪クレーンゲーム機。黄色い車体の車型筐体で、ピンクのカプセルを狙う。", "overseas-43"]], "kuji": [["ジョニー（ソイヤ）", "kokado", "SR", "プレイ中に「ソイヤ！！」と叫ぶ、プッシャー付きくじキャッチャーの代表機。", "kuji-x01"], ["ジョージ", "kokado", "SR", "ジョニーと並ぶプッシャー付きくじキャッチャー。", "kuji-x02"], ["ファンタジーワールド", "ユーエス産業", "R", "プッシャー付き確率機。くじとカプセルを押し出して取る。", "kuji-x03"], ["ファンタジースリム", "ユーエス産業", "U", "ファンタジーワールドのスリム版プッシャー付き確率機。", "kuji-x04"], ["トイファミリー", "Paokai", "SR", "TOY FAMILY WMH-395。ぬいぐるみ側とキャンディ側を持つ2in1で、キャンディ側がプッシャー式。", "kuji-15"], ["トイアーミー", "エターナルアミューズメント・Paokai", "UR", "TOY ARMY。兵隊モチーフの緑の筐体で、くじを掴んでプッシャーで押し出す。", "kuji-16"]], "clip": [["NINJA", "kokado", "R", "回転するクリップを上から押して、景品を落とすクリップ式。", "clip-01"], ["ネイルシリーズ", "メーカー不明", "SR", "クリップで吊るした景品を、真ん中のネイルで押して落とす。黄色い矢印とレインボーに光るボタンが目印。", "clip-02"]]};
 var RARITY = {
   C:{stars:1,color:"#c7d2e8",label:"C"},
   U:{stars:2,color:"#7fe3a8",label:"U"},
@@ -694,8 +733,13 @@ var CARDS=[]; var BY_ID={};
   });
 })();
 var PACK_COST={10:0,50:1000,100:1800};
-var FREE_REWARD=150;
-var DUP_COINS={C:10,U:20,R:50,SR:120,UR:300};
+/* CCのバランス：パックを引き続けてもCCが増えないようにする。
+   ・10枚パックは無料だが、報酬もダブりの変換もなく、CCは一切増えない
+   ・50枚・100枚パックのダブり変換は少なめにし、合計でも払ったパック代の
+     7割までしか戻らない（くじパックのようにレアしか出ないパックでも、
+     ブーストや割引券を使っても、元を取ることはない） */
+var DUP_COINS={C:2,U:4,R:10,SR:25,UR:60};
+var DUP_RETURN_RATE=0.7;
 var WEIGHTS={C:55,U:25,R:13,SR:5.5,UR:1.5};
 var GUARANTEE_WEIGHTS={C:0,U:0,R:65,SR:27,UR:8};
 var DAILY_REWARDS=[100,150,200,250,300,400,700];
@@ -723,8 +767,27 @@ var ITEMS=[
    icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="m12 17.8-2.6-2.6a1.8 1.8 0 0 1 2.6-2.5 1.8 1.8 0 0 1 2.6 2.5z"/></svg>'}
 ];
 
+/* ミッション：達成すると報酬のCCを1回だけ受け取れる。
+   metricは進み具合の数え方。targetが0のものは全カード種数が目標。 */
+var MISSIONS=[
+  {id:"pack1",title:"はじめてのパック",desc:"パックを1個開ける",metric:"packs",target:1,reward:100,accent:"linear-gradient(135deg,#ff4fa3,#7a3cff)"},
+  {id:"pack10",title:"パックハンター",desc:"パックを10個開ける",metric:"packs",target:10,reward:300,accent:"linear-gradient(135deg,#ff4fa3,#7a3cff)"},
+  {id:"pack30",title:"パックマスター",desc:"パックを30個開ける",metric:"packs",target:30,reward:800,accent:"linear-gradient(135deg,#ff4fa3,#7a3cff)"},
+  {id:"kinds10",title:"コレクター入門",desc:"カードを10種集める",metric:"kinds",target:10,reward:300,accent:"linear-gradient(135deg,#22b8f0,#2456d6)"},
+  {id:"kinds25",title:"コレクター上級",desc:"カードを25種集める",metric:"kinds",target:25,reward:800,accent:"linear-gradient(135deg,#22b8f0,#2456d6)"},
+  {id:"kindsAll",title:"コンプリート！",desc:"全カードを集める",metric:"kinds",target:0,reward:3000,accent:"linear-gradient(135deg,#f5b301,#ff7a45)"},
+  {id:"cards100",title:"100枚コレクション",desc:"カードを合計100枚引く",metric:"cards",target:100,reward:400,accent:"linear-gradient(135deg,#3ddc84,#0e7c86)"},
+  {id:"cards500",title:"500枚コレクション",desc:"カードを合計500枚引く",metric:"cards",target:500,reward:1500,accent:"linear-gradient(135deg,#3ddc84,#0e7c86)"},
+  {id:"sr1",title:"SRゲット！",desc:"SR以上のカードを1種集める",metric:"srKinds",target:1,reward:300,accent:"linear-gradient(135deg,#e63b5f,#ff9ed2)"},
+  {id:"ur1",title:"URゲット！！",desc:"URのカードを1種集める",metric:"urKinds",target:1,reward:1000,accent:"linear-gradient(135deg,#f5b301,#ff7a45)"},
+  {id:"packAll",title:"全パック制覇",desc:"全部のパックでカードを集める",metric:"packKinds",target:0,reward:600,accent:"linear-gradient(135deg,#7a3cff,#22b8f0)"},
+  {id:"streak3",title:"3日連続ログイン",desc:"毎日ポイントを3日連続で受け取る",metric:"streak",target:3,reward:300,accent:"linear-gradient(135deg,#ff7a45,#e63b5f)"},
+  {id:"streak7",title:"7日連続ログイン",desc:"毎日ポイントを7日連続で受け取る",metric:"streak",target:7,reward:1000,accent:"linear-gradient(135deg,#ff7a45,#e63b5f)"}
+];
+
 var state={coins:0,packsOpened:0,owned:{},claimedToday:false,streak:0,lastClaimDate:null,
-  items:{rareBoost:0,urBoost:0,packDiscount:0,dailyDouble:0},referralClaimed:false,soundOn:true};
+  items:{rareBoost:0,urBoost:0,packDiscount:0,dailyDouble:0},referralClaimed:false,soundOn:true,
+  missionsClaimed:{},maxStreak:0};
 /* 集めたカード・開けたパック数・連続記録・CCをブラウザに保存する */
 var SAVE_KEY="crane-game-card-save-v1";
 function dateKey(offset){
@@ -735,7 +798,8 @@ function saveProgress(){
   try{localStorage.setItem(SAVE_KEY,JSON.stringify({
     coins:state.coins,streak:state.streak,lastClaimDate:state.lastClaimDate,
     packsOpened:state.packsOpened,owned:state.owned,items:state.items,
-    referralClaimed:state.referralClaimed,soundOn:state.soundOn
+    referralClaimed:state.referralClaimed,soundOn:state.soundOn,
+    missionsClaimed:state.missionsClaimed,maxStreak:state.maxStreak
   }));}catch(e){}
 }
 function loadProgress(){
@@ -760,6 +824,12 @@ function loadProgress(){
     }
     state.referralClaimed=saved.referralClaimed===true;
     if(typeof saved.soundOn==="boolean")state.soundOn=saved.soundOn;
+    if(saved.missionsClaimed&&typeof saved.missionsClaimed==="object"){
+      MISSIONS.forEach(function(m){
+        if(saved.missionsClaimed[m.id]===true)state.missionsClaimed[m.id]=true;
+      });
+    }
+    if(isFinite(saved.maxStreak))state.maxStreak=Math.max(0,Math.floor(saved.maxStreak));
     state.lastClaimDate=typeof saved.lastClaimDate==="string"?saved.lastClaimDate:null;
     if(state.lastClaimDate===dateKey(0)){
       state.claimedToday=true;
@@ -769,11 +839,12 @@ function loadProgress(){
       state.streak=0; state.claimedToday=false; state.lastClaimDate=null;
       saveProgress();
     }
+    if(state.maxStreak<state.streak)state.maxStreak=state.streak;
   }catch(e){}
 }
 loadProgress();
 var packSize=10, dexPack="all", view="packs";
-var opening=null; // {pack,size,reward,results,sorted,phase,pointer,leaving}
+var opening=null; // {pack,size,results,sorted,phase,pointer,leaving}
 
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
@@ -1269,6 +1340,135 @@ function playFlipSound(){
   }catch(e){}
 }
 
+/* ---- レア演出の効果音 ----
+   カードが現れた瞬間に鳴る。レアになるほど長く・厚く・大きくなる。
+   C:小さな「ぽん」 U:2音チャイム R:3音アルペジオ+きらめき
+   SR:ファンファーレ UR（金）:太鼓・金管の和音・シンバル・きらめきの壮大なファンファーレ */
+var fanfareBus=null, reverbImpulse=null;
+function toneHit(ctx,dest,type,freq,start,dur,peak,attack,filterFreq,detune,freqTo){
+  var osc=ctx.createOscillator(), gain=ctx.createGain();
+  osc.type=type; osc.frequency.setValueAtTime(freq,start);
+  if(freqTo)osc.frequency.exponentialRampToValueAtTime(freqTo,start+dur);
+  if(detune)osc.detune.value=detune;
+  gain.gain.setValueAtTime(0.0001,start);
+  gain.gain.exponentialRampToValueAtTime(peak,start+(attack||0.01));
+  gain.gain.exponentialRampToValueAtTime(0.0001,start+dur);
+  if(filterFreq){
+    var f=ctx.createBiquadFilter(); f.type="lowpass"; f.frequency.value=filterFreq; f.Q.value=0.6;
+    osc.connect(f); f.connect(gain);
+  }else osc.connect(gain);
+  gain.connect(dest);
+  osc.start(start); osc.stop(start+dur+0.05);
+}
+function noiseHit(ctx,dest,start,dur,peak,filterType,freq,freqTo){
+  var src=ctx.createBufferSource(); src.buffer=noiseBuffer; src.loop=true;
+  var f=ctx.createBiquadFilter(); f.type=filterType; f.frequency.setValueAtTime(freq,start);
+  if(freqTo)f.frequency.exponentialRampToValueAtTime(freqTo,start+dur);
+  var gain=ctx.createGain();
+  gain.gain.setValueAtTime(0.0001,start);
+  gain.gain.exponentialRampToValueAtTime(peak,start+0.012);
+  gain.gain.exponentialRampToValueAtTime(0.0001,start+dur);
+  src.connect(f); f.connect(gain); gain.connect(dest);
+  src.start(start,Math.random()*0.8); src.stop(start+dur+0.05);
+}
+function brassNote(ctx,dest,freq,start,dur,peak){
+  /* 金管っぽく、少しずれた2本のノコギリ波をローパスで丸める */
+  toneHit(ctx,dest,"sawtooth",freq,start,dur,peak,0.035,1900,-6);
+  toneHit(ctx,dest,"sawtooth",freq,start,dur,peak*0.8,0.04,1600,7);
+  toneHit(ctx,dest,"triangle",freq*2,start,dur,peak*0.35,0.03,3200,0);
+}
+function timpaniHit(ctx,dest,freq,start,peak,dur){
+  toneHit(ctx,dest,"sine",freq,start,dur,peak,0.008,0,0,freq*0.52);
+  noiseHit(ctx,dest,start,0.09,peak*0.25,"lowpass",420,180);
+}
+function sparkleRun(ctx,dest,notes,start,step,peak){
+  notes.forEach(function(freq,i){
+    toneHit(ctx,dest,"sine",freq,start+i*step,0.55,peak,0.008,0,0);
+    toneHit(ctx,dest,"triangle",freq*2,start+i*step,0.35,peak*0.4,0.008,0,0);
+  });
+}
+function playRaritySound(rarity,delay){
+  var ctx=ensureAudio(); if(!ctx)return;
+  var stars=(RARITY[rarity]||{}).stars||1;
+  try{
+    var t=ctx.currentTime+0.01+(delay||0);
+    var comp=ctx.createDynamicsCompressor();
+    comp.threshold.value=-16; comp.ratio.value=8;
+    comp.connect(ctx.destination);
+    /* 前のカードの音が残っていたら、次が始まる前にすっと消す */
+    if(fanfareBus){
+      try{
+        fanfareBus.gain.cancelScheduledValues(ctx.currentTime);
+        fanfareBus.gain.setTargetAtTime(0.0001,ctx.currentTime,0.03);
+      }catch(e){}
+    }
+    var bus=ctx.createGain(); bus.gain.value=1; bus.connect(comp);
+    fanfareBus=bus;
+    /* 残響。レアなほど深くする */
+    if(stars>=3){
+      if(!reverbImpulse){
+        var len=Math.floor(ctx.sampleRate*2.4);
+        reverbImpulse=ctx.createBuffer(2,len,ctx.sampleRate);
+        for(var ch=0;ch<2;ch++){
+          var d=reverbImpulse.getChannelData(ch);
+          for(var i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6);
+        }
+      }
+      var verb=ctx.createConvolver(); verb.buffer=reverbImpulse;
+      var wet=ctx.createGain(); wet.gain.value=stars>=5?0.55:(stars===4?0.38:0.22);
+      bus.connect(verb); verb.connect(wet); wet.connect(comp);
+    }
+    if(stars<=1){
+      toneHit(ctx,bus,"sine",523.25,t,0.16,0.055,0.008,0,0,659.25);
+    }else if(stars===2){
+      toneHit(ctx,bus,"triangle",659.25,t,0.32,0.09,0.01,0,0);
+      toneHit(ctx,bus,"triangle",783.99,t+0.11,0.42,0.10,0.01,0,0);
+      toneHit(ctx,bus,"sine",1318.5,t+0.11,0.3,0.035,0.01,0,0);
+    }else if(stars===3){
+      [523.25,659.25,783.99].forEach(function(freq,i){
+        toneHit(ctx,bus,"triangle",freq,t+i*0.1,0.55,0.11,0.012,0,0);
+        toneHit(ctx,bus,"sine",freq*2,t+i*0.1,0.4,0.04,0.012,0,0);
+      });
+      toneHit(ctx,bus,"triangle",1046.5,t+0.3,0.8,0.11,0.015,0,0);
+      sparkleRun(ctx,bus,[1567.98,2093],t+0.34,0.09,0.045);
+    }else if(stars===4){
+      timpaniHit(ctx,bus,130.81,t,0.22,0.55);
+      [392,523.25,659.25,783.99].forEach(function(freq,i){
+        brassNote(ctx,bus,freq,t+i*0.12,0.62,0.07);
+      });
+      var hit=t+0.5;
+      timpaniHit(ctx,bus,98,hit,0.3,0.9);
+      [523.25,659.25,783.99,1046.5].forEach(function(freq){
+        brassNote(ctx,bus,freq,hit,1.25,0.08);
+      });
+      noiseHit(ctx,bus,hit,1.1,0.10,"highpass",6500,5200);
+      sparkleRun(ctx,bus,[1318.5,1567.98,2093,2637],hit+0.06,0.1,0.055);
+    }else{
+      /* UR（金）：地響きから始まる壮大なファンファーレ */
+      timpaniHit(ctx,bus,65.41,t,0.5,1.5);
+      noiseHit(ctx,bus,t,0.9,0.16,"lowpass",300,90);
+      [261.63,329.63,392,523.25].forEach(function(freq,i){
+        brassNote(ctx,bus,freq,t+i*0.14,0.75,0.09);
+        if(i>0)timpaniHit(ctx,bus,98,t+i*0.14,0.20,0.5);
+      });
+      var hit2=t+0.6;
+      timpaniHit(ctx,bus,65.41,hit2,0.55,1.9);
+      timpaniHit(ctx,bus,130.81,hit2,0.32,1.4);
+      [261.63,329.63,392,523.25,659.25,783.99].forEach(function(freq){
+        brassNote(ctx,bus,freq,hit2,2.1,0.085);
+      });
+      toneHit(ctx,bus,"sine",1046.5,hit2,2.0,0.07,0.02,0,0);
+      noiseHit(ctx,bus,hit2,2.0,0.17,"highpass",6000,4200);
+      sparkleRun(ctx,bus,[1046.5,1318.5,1567.98,2093,2637,3135.96],hit2+0.08,0.11,0.06);
+      /* 余韻のきらめき和音 */
+      [1318.5,1567.98,2093].forEach(function(freq){
+        toneHit(ctx,bus,"sine",freq,t+1.65,1.3,0.045,0.05,0,0);
+      });
+      noiseHit(ctx,bus,t+1.65,1.2,0.05,"highpass",8000,6000);
+    }
+  }catch(e){}
+}
+
 function renderHead(){
   $("headSub").textContent="全"+CARDS.length+"種・"+PACKS.length+"パック。コンプ "+ownedKinds()+"/"+CARDS.length+"　開けたパック "+state.packsOpened+"個";
   $("coinChip").textContent="◎ "+state.coins.toLocaleString()+" CC";
@@ -1280,10 +1480,10 @@ function renderHead(){
   $("dexChip").textContent="コンプ "+ownedKinds()+"/"+CARDS.length;
   $("dexSub").textContent="集めたカード "+ownedKinds()+" / 全"+CARDS.length+"種・"+PACKS.length+"パック。まだ持っていないカードはシルエットだけ見えるよ";
   $("menuSub").textContent="Crane Coin（CC） "+state.coins.toLocaleString()+" CC・開けたパック "+state.packsOpened+"個";
-  $("dailyBadge").hidden=state.claimedToday;
+  $("dailyBadge").hidden=state.claimedToday&&missionReadyList().length===0;
   var sb=$("soundBtn");
   if(sb){sb.setAttribute("aria-pressed",state.soundOn?"true":"false");
-    sb.innerHTML="音："+(state.soundOn?"ON":"OFF")+"<small>パックを裂く音と、カードをめくる音が"+(state.soundOn?"鳴るよ":"鳴らないよ")+"</small>";}
+    sb.innerHTML="音："+(state.soundOn?"ON":"OFF")+"<small>パックを裂く音・カードをめくる音・レア演出の音が"+(state.soundOn?"鳴るよ。金（UR）ほど壮大だよ！":"鳴らないよ")+"</small>";}
   var stamps=$("stamps"); stamps.innerHTML="";
   var todayIndex=Math.min(DAILY_REWARDS.length-1,state.claimedToday?Math.max(0,state.streak-1):state.streak);
   DAILY_REWARDS.forEach(function(reward,i){
@@ -1308,6 +1508,7 @@ function renderHead(){
   $("dailyNote").textContent=state.claimedToday
     ?"明日も開くと"+(state.streak>=DAILY_REWARDS.length?"":(state.streak+1)+"日連続で ")+"+"+nextReward+" CC。集めたカード・CC・連続記録はこのブラウザに保存されているよ。"
     :"毎日開いて受け取ると、100→150→200→250→300→400→700 CCと増えていくよ。集めたカード・CC・連続記録はこのブラウザに保存されるよ。";
+  renderMissions();
 }
 function notice(msg){
   var n=$("notice"); n.hidden=!msg; n.textContent=msg||"";
@@ -1341,7 +1542,7 @@ function renderSizes(){
     var b=document.createElement("button");
     b.type="button"; b.setAttribute("aria-pressed",packSize===size?"true":"false");
     var eff=effectivePackCost(size);
-    b.innerHTML=size+"枚パック<small>"+(PACK_COST[size]===0?"無料・+"+FREE_REWARD+" CC貯まる"
+    b.innerHTML=size+"枚パック<small>"+(PACK_COST[size]===0?"無料・CCは増えない"
       :eff.toLocaleString()+" CC"+(eff<PACK_COST[size]?"（割引券で半額）":""))+"</small>";
     b.addEventListener("click",function(){packSize=size;renderSizes();renderPackGrid();});
     g.appendChild(b);
@@ -1369,7 +1570,7 @@ function renderPackGrid(){
 }
 function renderPacks(){
   renderSizes();renderPackGrid();renderHead();
-  var note="10枚パックは無料で、引くと150 CC貯まるよ。50枚・100枚パックはCC有料。10枚ごとにレア確定、ダブりもCCに変わる。";
+  var note="10枚パックは無料だけど、CCは増えないよ（ダブりもCCにならない）。CCは毎日ポイントやミッションで貯めて、50枚・100枚パックに使おう。10枚ごとにレア確定。50枚・100枚パックのダブりは少しCCに戻るけど、パック代を超えることはないよ。";
   var owned=[];
   if(state.items.rareBoost>0)owned.push("レアブースト×"+state.items.rareBoost);
   if(state.items.urBoost>0)owned.push("URブースト×"+state.items.urBoost);
@@ -1414,8 +1615,9 @@ function drawCard(packId,guarantee,boosts){
 function openPack(packId,size){
   if(!CARDS.some(function(c){return c.pack===packId}))return;
   var cost=effectivePackCost(size);
-  if(state.coins<cost){notice("CCが足りないよ。無料の10枚パックを引くと"+FREE_REWARD+" CC貯まるよ");return;}
+  if(state.coins<cost){notice("CCが足りないよ。毎日ポイントやミッションでCCを貯めよう。10枚パックは無料で引けるよ");return;}
   notice("");
+  var missionsBefore=missionReadyList().map(function(m){return m.id});
   var boosts={rare:state.items.rareBoost>0,ur:state.items.urBoost>0};
   var usedItems=[];
   if(boosts.rare){state.items.rareBoost--;usedItems.push("レアブースト");}
@@ -1425,20 +1627,38 @@ function openPack(packId,size){
   for(var i=0;i<size;i++){
     var card=drawCard(packId,i%10===9,boosts);
     var isNew=!state.owned[card.id];
-    var dup=isNew?0:DUP_COINS[card.rarity];
+    /* 無料の10枚パックでは、ダブってもCCにならない */
+    var dup=(isNew||cost===0)?0:DUP_COINS[card.rarity];
     dupTotal+=dup;
     state.owned[card.id]=(state.owned[card.id]||0)+1;
     results.push({cardId:card.id,isNew:isNew,dupCoins:dup});
   }
-  var reward=size===10?FREE_REWARD:0;
-  state.coins=state.coins-cost+reward+dupTotal;
+  /* ダブりで戻るCCは、払ったパック代の7割まで。超えた分は各カードへ
+     割合で配り直して、バッジの合計と実際に増えるCCを一致させる */
+  var dupCap=Math.floor(cost*DUP_RETURN_RATE);
+  if(dupTotal>dupCap){
+    var allocated=0;
+    results.forEach(function(r){
+      r.dupCoins=Math.floor(r.dupCoins*dupCap/dupTotal);
+      allocated+=r.dupCoins;
+    });
+    var byDup=results.filter(function(r){return r.dupCoins>0})
+      .sort(function(a,b){return b.dupCoins-a.dupCoins});
+    for(var j=0;allocated<dupCap&&byDup.length;j=(j+1)%byDup.length){
+      byDup[j].dupCoins++; allocated++;
+    }
+    dupTotal=allocated;
+  }
+  state.coins=state.coins-cost+dupTotal;
   state.packsOpened++;
   saveProgress();
   var sorted=results.slice().sort(function(a,b){
     return RARITY[BY_ID[a.cardId].rarity].stars-RARITY[BY_ID[b.cardId].rarity].stars;
   });
-  opening={pack:PACKS.filter(function(p){return p.id===packId})[0],size:size,reward:reward,
-    results:results,sorted:sorted,phase:"sealed",pointer:0,leaving:false,dupTotal:dupTotal,usedItems:usedItems};
+  var newMissions=missionReadyList().filter(function(m){return missionsBefore.indexOf(m.id)<0});
+  opening={pack:PACKS.filter(function(p){return p.id===packId})[0],size:size,
+    results:results,sorted:sorted,phase:"sealed",pointer:0,leaving:false,dupTotal:dupTotal,usedItems:usedItems,
+    newMissions:newMissions};
   renderHead();
   showView("opening");
   renderOpening();
@@ -1500,8 +1720,8 @@ function renderOpening(){
     $("frontCard").addEventListener("click",advance);
     $("nextBtn").addEventListener("click",advance);
     var skip=$("skipBtn");
-    if(skip)skip.addEventListener("click",function(){playFlipSound();o.pointer=Math.min(o.sorted.length-1,o.pointer+10);renderOpening();});
-    $("allBtn").addEventListener("click",function(){playFlipSound();o.phase="done";renderOpening();});
+    if(skip)skip.addEventListener("click",function(){playFlipSound();o.pointer=Math.min(o.sorted.length-1,o.pointer+10);renderOpening();playRaritySound(BY_ID[o.sorted[o.pointer].cardId].rarity,0.14);});
+    $("allBtn").addEventListener("click",function(){playFlipSound();o.phase="done";renderOpening();playRaritySound(best.rarity,0.16);});
     body.querySelectorAll("[data-detail]").forEach(function(b){
       b.addEventListener("click",function(){openDetail(b.getAttribute("data-detail"))});
     });
@@ -1509,8 +1729,9 @@ function renderOpening(){
   }
   // done
   status.textContent=((best.rarity==="UR"||best.rarity==="SR")?best.rarity+"「"+best.name+"」が出た！！":"開封完了！")
-    +"　NEW "+newCount+"枚"+(o.reward>0?"　無料パックで+"+o.reward+" CC":"")+(o.dupTotal>0?"　ダブりで+"+o.dupTotal+" CC":"")
-    +(o.usedItems&&o.usedItems.length?"　使ったアイテム："+o.usedItems.join("・"):"");
+    +"　NEW "+newCount+"枚"+(o.dupTotal>0?"　ダブりで+"+o.dupTotal+" CC":"")
+    +(o.usedItems&&o.usedItems.length?"　使ったアイテム："+o.usedItems.join("・"):"")
+    +(o.newMissions&&o.newMissions.length?"　ミッション達成！「"+o.newMissions.map(function(m){return m.title}).join("」「")+"」の報酬を「毎日」で受け取ろう":"");
   var cost=effectivePackCost(o.size);
   body.innerHTML='<div class="done-grid">'+o.sorted.map(function(result){
       var card=BY_ID[result.cardId];
@@ -1536,14 +1757,14 @@ function tear(){
   var o=opening; if(!o||o.phase!=="sealed")return;
   playTearSound();
   o.phase="tearing"; renderOpening();
-  setTimeout(function(){ if(opening===o){o.phase="stack";renderOpening();playFlipSound();} },1050);
+  setTimeout(function(){ if(opening===o){o.phase="stack";renderOpening();playFlipSound();playRaritySound(BY_ID[o.sorted[o.pointer].cardId].rarity,0.14);} },1050);
 }
 function advance(){
   var o=opening; if(!o||o.phase!=="stack"||o.leaving)return;
   playFlipSound();
   if(o.pointer>=o.sorted.length-1){o.phase="done";renderOpening();return;}
   o.leaving=true; renderOpening();
-  setTimeout(function(){ if(opening===o){o.pointer++;o.leaving=false;renderOpening();} },460);
+  setTimeout(function(){ if(opening===o){o.pointer++;o.leaving=false;renderOpening();playRaritySound(BY_ID[o.sorted[o.pointer].cardId].rarity,0.05);} },460);
 }
 function renderDex(){
   var f=$("dexFilters"); f.innerHTML="";
@@ -1598,15 +1819,105 @@ $("menuItemBtn").addEventListener("click",function(){showView("itemshop")});
 $("navMenu").addEventListener("click",function(){showView("menu")});
 $("claimBtn").addEventListener("click",function(){
   if(state.claimedToday)return;
+  var missionsBefore=missionReadyList().map(function(m){return m.id});
   state.streak=Math.min(DAILY_REWARDS.length,state.streak+1);
+  if(state.maxStreak<state.streak)state.maxStreak=state.streak;
   var reward=DAILY_REWARDS[state.streak-1];
   var doubled=state.items.dailyDouble>0;
   if(doubled){state.items.dailyDouble--;reward*=2;}
   state.claimedToday=true; state.coins+=reward; state.lastClaimDate=dateKey(0);
   saveProgress();
-  notice("デイリーボーナス +"+reward+" CC！ "+state.streak+"日連続だよ"+(doubled?"（2倍チケット適用）":""));
+  playCoinSound();
+  var newMissions=missionReadyList().filter(function(m){return missionsBefore.indexOf(m.id)<0});
+  notice("デイリーボーナス +"+reward+" CC！ "+state.streak+"日連続だよ"+(doubled?"（2倍チケット適用）":"")
+    +(newMissions.length?"　ミッション「"+newMissions.map(function(m){return m.title}).join("」「")+"」も達成！下で報酬を受け取ろう":""));
   renderHead(); if(view==="packs")renderPackGrid();
 });
+
+/* ---- ミッション ---- */
+function missionTarget(m){
+  if(m.target>0)return m.target;
+  return m.metric==="packKinds"?PACKS.length:CARDS.length;
+}
+function missionProgress(m){
+  if(m.metric==="packs")return state.packsOpened;
+  if(m.metric==="kinds")return ownedKinds();
+  if(m.metric==="cards")return Object.keys(state.owned).reduce(function(a,id){return a+(state.owned[id]||0)},0);
+  if(m.metric==="srKinds")return CARDS.filter(function(c){return state.owned[c.id]&&RARITY[c.rarity].stars>=4}).length;
+  if(m.metric==="urKinds")return CARDS.filter(function(c){return state.owned[c.id]&&c.rarity==="UR"}).length;
+  if(m.metric==="packKinds")return PACKS.filter(function(p){
+    return CARDS.some(function(c){return c.pack===p.id&&state.owned[c.id]});
+  }).length;
+  if(m.metric==="streak")return Math.max(state.maxStreak||0,state.streak);
+  return 0;
+}
+function missionReady(m){
+  return !state.missionsClaimed[m.id]&&missionProgress(m)>=missionTarget(m);
+}
+function missionReadyList(){return MISSIONS.filter(missionReady)}
+function playCoinSound(){
+  var ctx=ensureAudio(); if(!ctx)return;
+  try{
+    var t=ctx.currentTime+0.01;
+    [880,1318].forEach(function(freq,i){
+      var osc=ctx.createOscillator(), gain=ctx.createGain();
+      osc.type="sine"; osc.frequency.value=freq;
+      gain.gain.setValueAtTime(0.0001,t+i*0.09);
+      gain.gain.exponentialRampToValueAtTime(0.09,t+i*0.09+0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001,t+i*0.09+0.28);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(t+i*0.09); osc.stop(t+i*0.09+0.3);
+    });
+  }catch(e){}
+}
+function renderMissions(){
+  var list=$("missionList"); if(!list)return;
+  var claimedCount=MISSIONS.filter(function(m){return state.missionsClaimed[m.id]}).length;
+  var ready=missionReadyList();
+  $("missionCount").textContent="達成 "+claimedCount+" / "+MISSIONS.length;
+  var note=$("missionReadyNote");
+  note.hidden=ready.length===0;
+  if(ready.length){
+    note.textContent="ミッション達成！報酬を受け取れるよ（"+ready.length+"件・合計 +"
+      +ready.reduce(function(a,m){return a+m.reward},0).toLocaleString()+" CC）";
+  }
+  var ordered=MISSIONS.slice().sort(function(a,b){
+    function rank(m){return missionReady(m)?0:state.missionsClaimed[m.id]?2:1}
+    return rank(a)-rank(b);
+  });
+  var star='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.8 5.9 6.5.8-4.8 4.5 1.3 6.4L12 17l-5.8 3.2 1.3-6.4L2.7 9.3l6.5-.8z"/></svg>';
+  var check='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg>';
+  list.innerHTML=ordered.map(function(m){
+    var target=missionTarget(m), prog=Math.min(target,missionProgress(m));
+    var claimed=!!state.missionsClaimed[m.id], isReady=missionReady(m);
+    var pct=target?Math.round(prog/target*100):100;
+    return '<div class="mission'+(isReady?" ready":"")+(claimed?" claimed":"")+'">'
+      +'<div class="mission-icon" style="background:'+m.accent+'" aria-hidden="true">'+(claimed?check:star)+'</div>'
+      +'<div class="mission-main"><h3>'+esc(m.title)+'</h3><p>'+esc(m.desc)+'</p>'
+      +'<div class="m-progress" role="progressbar" aria-label="'+esc(m.title)+'の進み具合" aria-valuemin="0" aria-valuemax="'+target+'" aria-valuenow="'+prog+'"><div style="width:'+pct+'%"></div></div>'
+      +'<div class="mission-foot"><span class="mission-prog">'+prog.toLocaleString()+' / '+target.toLocaleString()+'</span>'
+      +(claimed
+        ?'<button type="button" class="mission-claim" disabled>受け取り済み</button>'
+        :'<button type="button" class="mission-claim" data-mission-id="'+m.id+'" '+(isReady?"":"disabled")
+          +' aria-label="ミッション「'+esc(m.title)+'」の報酬 '+m.reward.toLocaleString()+' CCを受け取る">'
+          +(isReady?"+"+m.reward.toLocaleString()+" CCを受け取る":"報酬 +"+m.reward.toLocaleString()+" CC")+'</button>')
+      +'</div></div></div>';
+  }).join("");
+  list.querySelectorAll("[data-mission-id]").forEach(function(b){
+    b.addEventListener("click",function(){claimMission(b.getAttribute("data-mission-id"))});
+  });
+}
+function claimMission(id){
+  var m=MISSIONS.filter(function(x){return x.id===id})[0];
+  if(!m||!missionReady(m))return;
+  state.missionsClaimed[m.id]=true;
+  state.coins+=m.reward;
+  saveProgress();
+  playCoinSound();
+  notice("ミッション「"+m.title+"」達成！ +"+m.reward.toLocaleString()+" CCをもらったよ！");
+  renderHead();
+  if(view==="packs")renderPackGrid();
+}
 
 /* ---- CCShop / アイテムショップ ---- */
 function renderShops(){
