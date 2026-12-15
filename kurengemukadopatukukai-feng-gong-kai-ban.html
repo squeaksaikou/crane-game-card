@@ -812,6 +812,17 @@ a.app-btn{display:flex;align-items:center;justify-content:center;gap:9px;text-de
 .battle-score-side small{display:block;font-weight:700;color:var(--dim);font-size:12px;line-height:1.4}
 .battle-score .vs{align-self:center;font-weight:800;color:var(--accent);font-size:18px}
 .badge-star{left:-6px;top:-8px;transform:rotate(-6deg);background:#ffd23f;color:#4a3200}
+/* オンライン同期開封の案内バー */
+.battle-live-bar{max-width:460px;margin:12px auto 0;border:2px solid var(--border);background:var(--surface);
+  border-radius:16px;padding:10px 12px;text-align:center;font-weight:800;font-size:14px;line-height:1.55}
+.battle-live-bar .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#22c55e;
+  margin-right:7px;box-shadow:0 0 0 4px rgba(34,197,94,.18);animation:livePulse 1.6s infinite}
+.battle-live-bar.off .dot{background:#f59e0b;box-shadow:0 0 0 4px rgba(245,158,11,.18);animation:none}
+@keyframes livePulse{0%,100%{transform:scale(1)}50%{transform:scale(1.3)}}
+.battle-live-bar small{display:block;color:var(--dim);font-weight:700;margin-top:2px}
+.battle-live-bar button{margin-top:9px;border:none;border-radius:999px;padding:10px 16px;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;font:inherit;font-weight:800;cursor:pointer}
+.battle-live-bar button:disabled{opacity:.45;cursor:default}
 /* ---- アカウント（Firebaseログイン） ---- */
 .account-chip{border:none;background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;
   box-shadow:0 4px 14px rgba(160,40,150,.4);font-size:14px}
@@ -858,7 +869,7 @@ a.app-btn{display:flex;align-items:center;justify-content:center;gap:9px;text-de
     <span class="logo-main" aria-hidden="true"><i>ク</i><i>レ</i><i>カ</i><i>ド</i><i>！</i></span>
     <span class="logo-sub" aria-hidden="true">クレーンゲームカードパック開封</span>
   </p>
-  <span class="ver" id="loadingVer">Ver.1.7.19</span>
+  <span class="ver" id="loadingVer">Ver.1.7.21</span>
   <div class="load-bar" role="progressbar" aria-label="ロードの進み具合" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="loadBar"><div id="loadFill"></div></div>
   <p class="load-text" id="loadText">ロード中… 0%</p>
   <p class="load-hint">タップでスキップ</p>
@@ -1256,7 +1267,7 @@ a.app-btn{display:flex;align-items:center;justify-content:center;gap:9px;text-de
         <div class="battle-rule win">勝ったら<b>200 CC</b>実質 +100 CC</div>
         <div class="battle-rule">負けたら<b>-100 CC</b>引き分けは100 CC戻る</div>
       </div>
-      <p class="status">2人とも同じ種類のパックを10枚開けるよ（10枚目はレア確定枠）。星の合計が多い方が勝ちだよ。対戦で出たカードは図鑑には入らなくて、ダブりのCCも付かないよ。レアブーストなどのアイテムも使われないよ。開封の表示は2人ともまったく同じで、挑戦した人のパック→受けた人のパックの順に、指で裂いて1枚ずつめくっていくよ。出たカードは、持っているかどうかに関係なく2人とも同じ名前・写真で見えるよ（図鑑には入らないよ）。めくるたびに星の合計が増えていくよ。</p>
+      <p class="status">2人とも同じ種類のパックを10枚開けるよ（10枚目はレア確定枠）。星の合計が多い方が勝ちだよ。対戦で出たカードは図鑑には入らなくて、ダブりのCCも付かないよ。レアブーストなどのアイテムも使われないよ。フレンド対戦の開封はオンライン同期で、2人の画面にまったく同じ表示が出るよ。挑戦した人のパックは挑戦した人が、受けた人のパックは受けた人が指で裂いて1枚ずつめくって、その動きが相手の画面にもそのまま同期して見えるよ（パックの中身は別々だよ）。出たカードは、持っているかどうかに関係なく2人とも同じ名前・写真で見えるよ（図鑑には入らないよ）。めくるたびに星の合計が増えていくよ。相手がオンラインにいないときは、自分で両方のパックを開封することもできるよ。</p>
       <p class="status" id="battleBalance"></p>
       <p class="auth-msg" id="battleMsg" role="status" hidden></p>
     </section>
@@ -1268,13 +1279,13 @@ a.app-btn{display:flex;align-items:center;justify-content:center;gap:9px;text-de
         <button type="button" class="app-btn" id="battleLoginBtn">ログイン／登録する</button>
       </div>
       <div id="battleMain" hidden>
-        <p class="status">フレンドとパックを選んで挑戦すると、挑戦費用100 CCが引かれて、自分のパックをその場で開封できるよ。自分の星の合計は、相手が対戦を受けるまで相手には見えないよ。相手が受けると相手も100 CC払って、挑戦した人のパック→受けた人のパックの順に開封して、その場で勝敗が決まるよ。挑戦した人も、決着したら同じ順番・同じ表示で2人分のパックを開封して見られるよ。相手が断ったり、受ける前に自分でキャンセルしたりすると、100 CC戻るよ。</p>
+        <p class="status">フレンドとパックを選んで挑戦すると、挑戦費用100 CCが引かれて、開封待ちの画面になるよ。自分の星の合計は、相手が対戦を受けるまで相手には見えないよ。相手が受けると相手も100 CC払って、2人の画面がオンラインで同期して開封が始まるよ。挑戦した人のパック→受けた人のパックの順に、それぞれ自分のパックを裂いてめくって、相手の画面でも同じカードが同じタイミングでめくれるよ。相手がオンラインにいないときは、待たずに自分で開封することもできるよ。相手が断ったり、受ける前に自分でキャンセルしたりすると、100 CC戻るよ。</p>
         <p class="status" id="battleNoFriend" hidden>まだフレンドがいないよ。下の「フレンド」でコードを交換してフレンドになると、ここから対戦できるよ。相手がいない間は、下のCPU対戦で遊べるよ。</p>
-        <p class="status" id="battleRulesNote" hidden>フレンド対戦のデータに接続できなかったよ。Firestoreのルールに対戦用（packBattles）の追加が必要かもしれないよ。CPU対戦はそのまま遊べるよ。</p>
+        <p class="status" id="battleRulesNote" hidden>オンライン同期の開封に接続できなかったよ。Firestoreルールの packBattles を、下の新しい文章（オンライン同期用）に貼り替える必要があるかもしれないよ。貼り替える前でも、対戦自体は自分で開封する形で遊べるよ。CPU対戦もそのまま遊べるよ。</p>
         <details id="battleRulesHelp" hidden>
-          <summary style="font-weight:800;cursor:pointer;padding:10px 2px">Firestoreルールに追加する文章を見る（管理者用）</summary>
-          <p class="status">Firebaseの「Firestore Database」→「ルール」で、今あるルールの一番最後の <b>}</b> の直前（<b>match /databases/{database}/documents {</b> の中側）に、下の文章を貼って「公開」を押してね。貼り終わったらこの画面を開き直すと、フレンド対戦が使えるようになるよ。</p>
-          <label class="transfer-label" for="battleRulesText">追加するルール</label>
+          <summary style="font-weight:800;cursor:pointer;padding:10px 2px">Firestoreルールの文章を見る（管理者用・オンライン同期用）</summary>
+          <p class="status">Firebaseの「Firestore Database」→「ルール」で、下の文章を貼って「公開」を押してね。すでに <b>match /packBattles/{battleId} { … }</b> があるときは、そのブロックをまるごと下の文章に貼り替えてね。まだ無いときは、今あるルールの一番最後の <b>}</b> の直前（<b>match /databases/{database}/documents {</b> の中側）に貼ってね。貼り終わったらこの画面を開き直すと、オンライン同期の開封が使えるようになるよ（貼る前でも対戦自体は自分で開封する形で遊べるよ）。</p>
+          <label class="transfer-label" for="battleRulesText">貼り替えるルール</label>
           <textarea class="transfer-box" id="battleRulesText" rows="12" readonly>    match /packBattles/{battleId} {
       allow read: if signedIn() && (resource.data.fromUid == request.auth.uid || resource.data.toUid == request.auth.uid);
       allow create: if signedIn()
@@ -1293,7 +1304,11 @@ a.app-btn{display:flex;align-items:center;justify-content:center;gap:9px;text-de
         && request.resource.data.fromApplied == false && request.resource.data.toApplied == false
         && request.resource.data.fromName is string && request.resource.data.fromName.size() >= 1 && request.resource.data.fromName.size() <= 16
         && request.resource.data.toName is string && request.resource.data.toName.size() >= 1 && request.resource.data.toName.size() <= 16
-        && request.resource.data.keys().hasOnly(['fromUid', 'toUid', 'fromName', 'toName', 'packId', 'entry', 'fromCardIds', 'fromStars', 'toCardIds', 'toStars', 'winnerUid', 'status', 'fromApplied', 'toApplied', 'createdAt', 'updatedAt']);
+        && request.resource.data.liveStep == 0
+        && request.resource.data.liveFromAt is int && request.resource.data.liveFromAt >= 0
+        && request.resource.data.liveToAt is int && request.resource.data.liveToAt >= 0
+        && request.resource.data.liveSoloBy == ''
+        && request.resource.data.keys().hasOnly(['fromUid', 'toUid', 'fromName', 'toName', 'packId', 'entry', 'fromCardIds', 'fromStars', 'toCardIds', 'toStars', 'winnerUid', 'status', 'fromApplied', 'toApplied', 'liveStep', 'liveFromAt', 'liveToAt', 'liveSoloBy', 'createdAt', 'updatedAt']);
       allow update: if signedIn() && (
         (resource.data.toUid == request.auth.uid && resource.data.status == 'pending' && request.resource.data.status == 'declined'
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt']))
@@ -1305,12 +1320,23 @@ a.app-btn{display:flex;align-items:center;justify-content:center;gap:9px;text-de
           && request.resource.data.toStars is int && request.resource.data.toStars >= 10 && request.resource.data.toStars <= 50
           && request.resource.data.winnerUid in [resource.data.fromUid, resource.data.toUid, '']
           && request.resource.data.toApplied == true
-          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'toCardIds', 'toStars', 'winnerUid', 'toApplied', 'updatedAt']))
+          && request.resource.data.get('liveToAt', 0) is int && request.resource.data.get('liveToAt', 0) >= 0
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'toCardIds', 'toStars', 'winnerUid', 'toApplied', 'liveToAt', 'updatedAt']))
         || (resource.data.fromUid == request.auth.uid
           && ((resource.data.status == 'settled' && request.resource.data.status == 'completed')
             || (resource.data.status == 'declined' && request.resource.data.status == 'refunded'))
           && request.resource.data.fromApplied == true
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'fromApplied', 'updatedAt']))
+        || ((resource.data.fromUid == request.auth.uid || resource.data.toUid == request.auth.uid)
+          && resource.data.status in ['pending', 'settled', 'completed']
+          && request.resource.data.status == resource.data.status
+          && request.resource.data.get('liveStep', 0) is int
+          && request.resource.data.get('liveStep', 0) >= resource.data.get('liveStep', 0)
+          && request.resource.data.get('liveStep', 0) <= 70
+          && request.resource.data.get('liveFromAt', 0) is int && request.resource.data.get('liveFromAt', 0) >= 0
+          && request.resource.data.get('liveToAt', 0) is int && request.resource.data.get('liveToAt', 0) >= 0
+          && request.resource.data.get('liveSoloBy', '') in ['', resource.data.fromUid, resource.data.toUid]
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['liveStep', 'liveFromAt', 'liveToAt', 'liveSoloBy', 'updatedAt']))
       );
       allow delete: if false;
     }</textarea>
@@ -1383,7 +1409,7 @@ a.app-btn{display:flex;align-items:center;justify-content:center;gap:9px;text-de
       アイテムショップ<small>CCで便利アイテムを買えるよ</small>
     </button>
     <section class="panel" aria-label="アプリ">
-      <div class="ver-row"><span>クレカド！</span><span class="ver-pill" id="menuVer">Ver.1.7.19</span></div>
+      <div class="ver-row"><span>クレカド！</span><span class="ver-pill" id="menuVer">Ver.1.7.21</span></div>
       <p class="status">ホーム画面に追加すると、アプリみたいにアイコンから開けるよ。ダウンロードしたファイルは、ネットがなくても遊べるオフライン版だよ。</p>
       <button type="button" class="app-btn" id="installBtn">ホーム画面に追加する</button>
       <button type="button" class="app-btn gold" id="downloadBtn">オフライン版をダウンロード</button>
@@ -1550,8 +1576,8 @@ a.app-btn{display:flex;align-items:center;justify-content:center;gap:9px;text-de
 "use strict";
 /* バージョン。アップデートのたびにこの数字を増やす（例: 1.0.0 → 1.1.0 → 1.2.0）。
    ロード画面・メニュー・ダウンロードファイル名に自動で出る。
-   data:application/javascript;base64,Lyog44Kv44Os44O844Oz44Ky44O844Og44Kr44O844OJ44OR44OD44Kv6ZaL5bCBIOOCquODleODqeOCpOODs+eUqCBTZXJ2aWNlIFdvcmtlcgogICBpbmRleC5odG1sIOOBqOWQjOOBmOWgtOaJgO+8iOODq+ODvOODiO+8ieOBq+e9ruOBj+OBk+OBqOOBp+ODmuODvOOCuOWFqOS9k+OCkuaLheW9k+OBp+OBjeOCi+OAggogICBHaXRIdWIgUGFnZXMg44G45LiK44GS44KL44Go44GN44KC44Or44O844OI44GuIHN3LmpzIOOCkuS4gOe3kuOBq+S4iuOBkuOCi+OBk+OBqOOAggogICDjgqLjg4Pjg5fjg4fjg7zjg4jjgZfjgZ/jgokgQVBQX1ZFUlNJT04g44Go5ZCI44KP44Gb44GmIENBQ0hFIOOBruaVsOWtl+OCguWil+OChOOBmeOAgiAqLwp2YXIgQ0FDSEUgPSAiY3JhbmUtY2FyZC12MS43LjE5IjsKdmFyIENPUkUgPSBbIi4vIiwgImluZGV4Lmh0bWwiLCAiYXNzZXRzL21hbmlmZXN0LndlYm1hbmlmZXN0IiwKICAiYXNzZXRzL2ljb24tMTkyLnBuZyIsICJhc3NldHMvaWNvbi01MTIucG5nIiwgImFzc2V0cy9pY29uLW1hc2thYmxlLTUxMi5wbmciLAogICJhc3NldHMvYXBwbGUtdG91Y2gtaWNvbi5wbmciLCAiYXNzZXRzL25pbmphLXNlLm00YSIsCiAgImFzc2V0cy9jcnlzdGFsLWN1YmUtc2UubTRhIiwKICAiYXNzZXRzL3Jha3VjaGFyZS1zZS5tNGEiLAogICJhc3NldHMvc2FsbHktc2UubTRhIiwKICAiYXNzZXRzL2ctY2F0Y2hlci1taW5pLWxpZ2h0LXNlLm00YSJdOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJpbnN0YWxsIiwgZnVuY3Rpb24gKGUpIHsKICBlLndhaXRVbnRpbCgKICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7CiAgICAgIC8qIDHjgaTmrKDjgZHjgabjgoLjgqTjg7Pjgrnjg4jjg7zjg6voh6rkvZPjga/lpLHmlZfjgZXjgZvjgarjgYQgKi8KICAgICAgcmV0dXJuIFByb21pc2UuYWxsKENPUkUubWFwKGZ1bmN0aW9uICh1KSB7CiAgICAgICAgcmV0dXJuIGMuYWRkKHUpLmNhdGNoKGZ1bmN0aW9uICgpIHt9KTsKICAgICAgfSkpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLnNraXBXYWl0aW5nKCk7IH0pCiAgKTsKfSk7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImFjdGl2YXRlIiwgZnVuY3Rpb24gKGUpIHsKICBlLndhaXRVbnRpbCgKICAgIGNhY2hlcy5rZXlzKCkudGhlbihmdW5jdGlvbiAoa2V5cykgewogICAgICByZXR1cm4gUHJvbWlzZS5hbGwoa2V5cy5tYXAoZnVuY3Rpb24gKGspIHsKICAgICAgICByZXR1cm4gayA9PT0gQ0FDSEUgPyBudWxsIDogY2FjaGVzLmRlbGV0ZShrKTsKICAgICAgfSkpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLmNsaWVudHMuY2xhaW0oKTsgfSkKICApOwp9KTsKCi8qIOODmuODvOOCuOacrOS9k++8iEhUTUzvvInjga/jg43jg4Pjg4jlhKrlhYjvvJrjgqLjg4Pjg5fjg4fjg7zjg4jjgYzjgZnjgZDlj43mmKDjgZXjgozjgIEKICAg5Y+k44GE54mI77yI44OR44OD44Kv44GM44Kk44Op44K544OI6KGo56S644Gq44Gp77yJ44GM44Kt44Oj44OD44K344Ol44GL44KJ5Ye644Gm44GT44Gq44GE44CCCiAgIOODjeODg+ODiOOBjOOBquOBhOOBqOOBjeOBoOOBkeOCreODo+ODg+OCt+ODpeOBruODmuODvOOCuOOBp+mBiuOBueOCi+OAggogICDlhpnnnJ/jgarjganjga7jg5XjgqHjgqTjg6vjga/jgq3jg6Pjg4Pjgrfjg6XlhKrlhYjjgafpgJ/jgY/ooajnpLrjgZfjgIHoo4/jgafmnIDmlrDjgavmm7TmlrDjgZnjgovjgIIgKi8Kc2VsZi5hZGRFdmVudExpc3RlbmVyKCJmZXRjaCIsIGZ1bmN0aW9uIChlKSB7CiAgaWYgKGUucmVxdWVzdC5tZXRob2QgIT09ICJHRVQiKSByZXR1cm47CiAgdmFyIHVybCA9IG5ldyBVUkwoZS5yZXF1ZXN0LnVybCk7CiAgaWYgKHVybC5vcmlnaW4gIT09IHNlbGYubG9jYXRpb24ub3JpZ2luKSByZXR1cm47CiAgdmFyIGlzUGFnZSA9IGUucmVxdWVzdC5tb2RlID09PSAibmF2aWdhdGUiIHx8CiAgICAvXC5odG1sJC8udGVzdCh1cmwucGF0aG5hbWUpIHx8IC9cLyQvLnRlc3QodXJsLnBhdGhuYW1lKTsKICBpZiAoaXNQYWdlKSB7CiAgICBlLnJlc3BvbmRXaXRoKAogICAgICBmZXRjaChlLnJlcXVlc3QpLnRoZW4oZnVuY3Rpb24gKHJlcykgewogICAgICAgIGlmIChyZXMgJiYgcmVzLm9rKSB7CiAgICAgICAgICB2YXIgY29weSA9IHJlcy5jbG9uZSgpOwogICAgICAgICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGMpIHsgYy5wdXQoZS5yZXF1ZXN0LCBjb3B5KTsgfSk7CiAgICAgICAgfQogICAgICAgIHJldHVybiByZXM7CiAgICAgIH0pLmNhdGNoKGZ1bmN0aW9uICgpIHsKICAgICAgICByZXR1cm4gY2FjaGVzLm1hdGNoKGUucmVxdWVzdCwgeyBpZ25vcmVTZWFyY2g6IHRydWUgfSkKICAgICAgICAgIC50aGVuKGZ1bmN0aW9uIChoaXQpIHsgcmV0dXJuIGhpdCB8fCBjYWNoZXMubWF0Y2goImluZGV4Lmh0bWwiKTsgfSk7CiAgICAgIH0pCiAgICApOwogICAgcmV0dXJuOwogIH0KICBlLnJlc3BvbmRXaXRoKAogICAgY2FjaGVzLm1hdGNoKGUucmVxdWVzdCwgeyBpZ25vcmVTZWFyY2g6IHRydWUgfSkudGhlbihmdW5jdGlvbiAoaGl0KSB7CiAgICAgIHZhciBuZXR3b3JrID0gZmV0Y2goZS5yZXF1ZXN0KS50aGVuKGZ1bmN0aW9uIChyZXMpIHsKICAgICAgICBpZiAocmVzICYmIHJlcy5vaykgewogICAgICAgICAgdmFyIGNvcHkgPSByZXMuY2xvbmUoKTsKICAgICAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7IGMucHV0KGUucmVxdWVzdCwgY29weSk7IH0pOwogICAgICAgIH0KICAgICAgICByZXR1cm4gcmVzOwogICAgICB9KS5jYXRjaChmdW5jdGlvbiAoKSB7IHJldHVybiBoaXQ7IH0pOwogICAgICByZXR1cm4gaGl0IHx8IG5ldHdvcms7CiAgICB9KQogICk7Cn0pOwo= とルートの sw.js の CACHE の数字も合わせて増やすこと。 */
-var APP_VERSION = "1.7.20";
+   data:application/javascript;base64,Lyog44Kv44Os44O844Oz44Ky44O844Og44Kr44O844OJ44OR44OD44Kv6ZaL5bCBIOOCquODleODqeOCpOODs+eUqCBTZXJ2aWNlIFdvcmtlcgogICBpbmRleC5odG1sIOOBqOWQjOOBmOWgtOaJgO+8iOODq+ODvOODiO+8ieOBq+e9ruOBj+OBk+OBqOOBp+ODmuODvOOCuOWFqOS9k+OCkuaLheW9k+OBp+OBjeOCi+OAggogICBHaXRIdWIgUGFnZXMg44G45LiK44GS44KL44Go44GN44KC44Or44O844OI44GuIHN3LmpzIOOCkuS4gOe3kuOBq+S4iuOBkuOCi+OBk+OBqOOAggogICDjgqLjg4Pjg5fjg4fjg7zjg4jjgZfjgZ/jgokgQVBQX1ZFUlNJT04g44Go5ZCI44KP44Gb44GmIENBQ0hFIOOBruaVsOWtl+OCguWil+OChOOBmeOAgiAqLwp2YXIgQ0FDSEUgPSAiY3JhbmUtY2FyZC12MS43LjIxIjsKdmFyIENPUkUgPSBbIi4vIiwgImluZGV4Lmh0bWwiLCAiYXNzZXRzL21hbmlmZXN0LndlYm1hbmlmZXN0IiwKICAiYXNzZXRzL2ljb24tMTkyLnBuZyIsICJhc3NldHMvaWNvbi01MTIucG5nIiwgImFzc2V0cy9pY29uLW1hc2thYmxlLTUxMi5wbmciLAogICJhc3NldHMvYXBwbGUtdG91Y2gtaWNvbi5wbmciLCAiYXNzZXRzL25pbmphLXNlLm00YSIsCiAgImFzc2V0cy9jcnlzdGFsLWN1YmUtc2UubTRhIiwKICAiYXNzZXRzL3Jha3VjaGFyZS1zZS5tNGEiLAogICJhc3NldHMvc2FsbHktc2UubTRhIiwKICAiYXNzZXRzL2ctY2F0Y2hlci1taW5pLWxpZ2h0LXNlLm00YSJdOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJpbnN0YWxsIiwgZnVuY3Rpb24gKGUpIHsKICBlLndhaXRVbnRpbCgKICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7CiAgICAgIC8qIDHjgaTmrKDjgZHjgabjgoLjgqTjg7Pjgrnjg4jjg7zjg6voh6rkvZPjga/lpLHmlZfjgZXjgZvjgarjgYQgKi8KICAgICAgcmV0dXJuIFByb21pc2UuYWxsKENPUkUubWFwKGZ1bmN0aW9uICh1KSB7CiAgICAgICAgcmV0dXJuIGMuYWRkKHUpLmNhdGNoKGZ1bmN0aW9uICgpIHt9KTsKICAgICAgfSkpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLnNraXBXYWl0aW5nKCk7IH0pCiAgKTsKfSk7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImFjdGl2YXRlIiwgZnVuY3Rpb24gKGUpIHsKICBlLndhaXRVbnRpbCgKICAgIGNhY2hlcy5rZXlzKCkudGhlbihmdW5jdGlvbiAoa2V5cykgewogICAgICByZXR1cm4gUHJvbWlzZS5hbGwoa2V5cy5tYXAoZnVuY3Rpb24gKGspIHsKICAgICAgICByZXR1cm4gayA9PT0gQ0FDSEUgPyBudWxsIDogY2FjaGVzLmRlbGV0ZShrKTsKICAgICAgfSkpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLmNsaWVudHMuY2xhaW0oKTsgfSkKICApOwp9KTsKCi8qIOODmuODvOOCuOacrOS9k++8iEhUTUzvvInjga/jg43jg4Pjg4jlhKrlhYjvvJrjgqLjg4Pjg5fjg4fjg7zjg4jjgYzjgZnjgZDlj43mmKDjgZXjgozjgIEKICAg5Y+k44GE54mI77yI44OR44OD44Kv44GM44Kk44Op44K544OI6KGo56S644Gq44Gp77yJ44GM44Kt44Oj44OD44K344Ol44GL44KJ5Ye644Gm44GT44Gq44GE44CCCiAgIOODjeODg+ODiOOBjOOBquOBhOOBqOOBjeOBoOOBkeOCreODo+ODg+OCt+ODpeOBruODmuODvOOCuOOBp+mBiuOBueOCi+OAggogICDlhpnnnJ/jgarjganjga7jg5XjgqHjgqTjg6vjga/jgq3jg6Pjg4Pjgrfjg6XlhKrlhYjjgafpgJ/jgY/ooajnpLrjgZfjgIHoo4/jgafmnIDmlrDjgavmm7TmlrDjgZnjgovjgIIgKi8Kc2VsZi5hZGRFdmVudExpc3RlbmVyKCJmZXRjaCIsIGZ1bmN0aW9uIChlKSB7CiAgaWYgKGUucmVxdWVzdC5tZXRob2QgIT09ICJHRVQiKSByZXR1cm47CiAgdmFyIHVybCA9IG5ldyBVUkwoZS5yZXF1ZXN0LnVybCk7CiAgaWYgKHVybC5vcmlnaW4gIT09IHNlbGYubG9jYXRpb24ub3JpZ2luKSByZXR1cm47CiAgdmFyIGlzUGFnZSA9IGUucmVxdWVzdC5tb2RlID09PSAibmF2aWdhdGUiIHx8CiAgICAvXC5odG1sJC8udGVzdCh1cmwucGF0aG5hbWUpIHx8IC9cLyQvLnRlc3QodXJsLnBhdGhuYW1lKTsKICBpZiAoaXNQYWdlKSB7CiAgICBlLnJlc3BvbmRXaXRoKAogICAgICBmZXRjaChlLnJlcXVlc3QpLnRoZW4oZnVuY3Rpb24gKHJlcykgewogICAgICAgIGlmIChyZXMgJiYgcmVzLm9rKSB7CiAgICAgICAgICB2YXIgY29weSA9IHJlcy5jbG9uZSgpOwogICAgICAgICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGMpIHsgYy5wdXQoZS5yZXF1ZXN0LCBjb3B5KTsgfSk7CiAgICAgICAgfQogICAgICAgIHJldHVybiByZXM7CiAgICAgIH0pLmNhdGNoKGZ1bmN0aW9uICgpIHsKICAgICAgICByZXR1cm4gY2FjaGVzLm1hdGNoKGUucmVxdWVzdCwgeyBpZ25vcmVTZWFyY2g6IHRydWUgfSkKICAgICAgICAgIC50aGVuKGZ1bmN0aW9uIChoaXQpIHsgcmV0dXJuIGhpdCB8fCBjYWNoZXMubWF0Y2goImluZGV4Lmh0bWwiKTsgfSk7CiAgICAgIH0pCiAgICApOwogICAgcmV0dXJuOwogIH0KICBlLnJlc3BvbmRXaXRoKAogICAgY2FjaGVzLm1hdGNoKGUucmVxdWVzdCwgeyBpZ25vcmVTZWFyY2g6IHRydWUgfSkudGhlbihmdW5jdGlvbiAoaGl0KSB7CiAgICAgIHZhciBuZXR3b3JrID0gZmV0Y2goZS5yZXF1ZXN0KS50aGVuKGZ1bmN0aW9uIChyZXMpIHsKICAgICAgICBpZiAocmVzICYmIHJlcy5vaykgewogICAgICAgICAgdmFyIGNvcHkgPSByZXMuY2xvbmUoKTsKICAgICAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7IGMucHV0KGUucmVxdWVzdCwgY29weSk7IH0pOwogICAgICAgIH0KICAgICAgICByZXR1cm4gcmVzOwogICAgICB9KS5jYXRjaChmdW5jdGlvbiAoKSB7IHJldHVybiBoaXQ7IH0pOwogICAgICByZXR1cm4gaGl0IHx8IG5ldHdvcms7CiAgICB9KQogICk7Cn0pOwo= とルートの sw.js の CACHE の数字も合わせて増やすこと。 */
+var APP_VERSION = "1.7.21";
 var PACKS = [
   {id:"three", name:"3本爪パック", short:"3本爪", desc:"確率機の王道。デカクレαやジェミニ、みにっちゃシリーズ、minicle、Gキャッチャーミニライト、CLAW-mini、NailOne、ミニショップなど、3本爪の筐体が全部ここに入ってるよ。", accent:"#ff4fa3", accent2:"#22b8f0", claw:"3本爪", cover:"jp3-41"},
   {id:"two", name:"2本爪パック", short:"2本爪", desc:"実力機の世界。UFOキャッチャー7やカプリチオセサミ2、School Kidsなど。", accent:"#3ddc84", accent2:"#22b8f0", claw:"2本爪", cover:"two-03"},
@@ -2728,6 +2754,7 @@ function renderCcGuide(){
   hideCcGuide();
 }
 function showView(v){
+  if(v!=="opening"&&typeof battleStopLiveSync==="function")battleStopLiveSync();
   view=v;
   /* 開封中は上に戻らず、カードを引くだけの専用画面にする */
   document.body.classList.toggle("opening-mode",v==="opening");
@@ -3257,9 +3284,286 @@ function battleScoreHtml(o){
 function battleCardFace(card){
   return cardFace(card,{large:true,tilt:true});
 }
+/* ---- フレンド対戦のオンライン同期開封 ----
+   2人の画面にまったく同じ開封を表示し、裂く・めくる動きを同期する。
+   挑戦した人のパックは挑戦した人が、受けた人のパックは受けた人が操作し、
+   相手は同じ画面でその動きを見る（パックの中身は別々）。
+   同期は packBattles ドキュメントの liveStep（開封の進み具合を数値化）・
+   liveFromAt / liveToAt（オンラインかどうか）・liveSoloBy（相手が来ないとき
+   自分で両方開封する人）で行う。Firestoreルールの貼り替えがまだのときは
+   同期だけ諦めて、今まで通り自分で開封できる形に落とす。
+   liveStep: 10-14 挑戦側パック未開封（裂け具合）/ 15 裂いている最中 /
+   20-39 挑戦側カード（偶数=裏向き・奇数=めくった）/
+   40-44 受け側パック未開封 / 45 裂いている最中 / 50-69 受け側カード / 70 終了 */
+var liveBattleUnsub=null, liveBattleTimer=null;
+function battleLiveEncode(stage,phase,pointer,revealed,tear){
+  if(phase==="done")return 70;
+  var base=stage==="to"?40:10;
+  if(phase==="sealed")return base+Math.min(4,Math.floor((tear||0)*4.999));
+  if(phase==="tearing")return base+5;
+  return base+10+pointer*2+(revealed?1:0);
+}
+function battleLiveDecode(step){
+  step=Math.max(0,Math.min(70,step|0));
+  function sealed(stage,q){return {stage:stage,phase:"sealed",pointer:0,revealed:false,tear:q>=4?0.92:q*0.25};}
+  function stack(stage,rest){return {stage:stage,phase:"stack",pointer:Math.min(9,Math.floor(rest/2)),revealed:rest%2===1,tear:1};}
+  if(step>=70)return {stage:"to",phase:"done",pointer:9,revealed:true,tear:1};
+  if(step>=50)return stack("to",step-50);
+  if(step===45)return {stage:"to",phase:"tearing",pointer:0,revealed:false,tear:1};
+  if(step>=40)return sealed("to",step-40);
+  if(step>=20)return stack("from",step-20);
+  if(step===15)return {stage:"from",phase:"tearing",pointer:0,revealed:false,tear:1};
+  if(step>=10)return sealed("from",step-10);
+  return sealed("from",0);
+}
+function battleLiveStepOf(o){
+  return battleLiveEncode(o.battle.stage,o.phase,o.pointer,o.revealed,o.tearProgress);
+}
+function battleLiveMyUid(){
+  return (typeof currentUser!=="undefined"&&currentUser)?currentUser.uid:"";
+}
+function battleLiveControllerUid(o){
+  var b=o.battle,l=b.live;
+  if(!l)return "";
+  if(l.soloBy)return l.soloBy;
+  return b.stage==="from"?l.fromUid:l.toUid;
+}
+function battleLiveAmController(o){
+  var b=o&&o.battle;
+  if(!b||!b.live||b.live.unavailable)return true;
+  if(b.live.waiting)return false;
+  return battleLiveControllerUid(o)===battleLiveMyUid();
+}
+function battleLiveLocked(o){
+  return !!(o&&o.battle&&o.battle.live&&!o.battle.live.unavailable
+    &&o.phase!=="done"&&!battleLiveAmController(o));
+}
+function battleLiveOppAt(o){
+  var l=o.battle.live;
+  return (l.fromUid===battleLiveMyUid()?l.toAt:l.fromAt)||0;
+}
+function battleLiveOppOnline(o){
+  return Date.now()-battleLiveOppAt(o)<10000;
+}
+function battleLiveOppName(o){
+  var b=o.battle;
+  return b.live.fromUid===battleLiveMyUid()?b.toName:b.fromName;
+}
+function battleLiveInfo(doc){
+  return {id:doc._id,fromUid:doc.fromUid,toUid:doc.toUid,status:doc.status,
+    step:doc.liveStep||0,soloBy:doc.liveSoloBy||"",
+    fromAt:doc.liveFromAt||0,toAt:doc.liveToAt||0};
+}
+function battleLiveBarHtml(o){
+  if(!o.battle||!o.battle.live)return "";
+  var b=o.battle,l=b.live,opp=battleLiveOppName(o),online=battleLiveOppOnline(o);
+  if(l.unavailable)
+    return '<div class="battle-live-bar off" id="battleLiveBar" role="status"><span class="dot" aria-hidden="true"></span>'
+      +'オンライン同期に接続できなかったので、自分で開封してね'
+      +'<small>Firestoreルールを新しい文章（オンライン同期用）に貼り替えたら同期できるようになるよ。文章は対戦画面にあるよ</small></div>';
+  var msg,sub="";
+  if(l.waiting){
+    msg=opp+"が受けるのを待ってるよ…";
+    sub="受けたら2人の画面で同時に開封が始まるよ。この画面で待っててね（離れても対戦は残るよ）";
+  }else if(o.phase==="done"){
+    msg="オンライン同期で開封おわり！";
+    sub=online?opp+"も同じ結果を見てるよ":opp+"はあとで履歴から見られるよ";
+  }else if(battleLiveAmController(o)){
+    msg=online?opp+"とオンライン同期中！":"オンライン同期中（"+opp+"の接続待ち）";
+    sub=l.soloBy?"相手が来なかったので、自分で両方のパックを開封してるよ"
+      :"自分のパックを開封してね。裂いたりめくったりするたびに、"+opp+"の画面でも同じ動きが見えるよ";
+  }else{
+    msg=online?opp+"とオンライン同期中！":opp+"の接続を待ってるよ…";
+    sub=battleStageName(b)+"のパックを"+opp+"が開封してるよ。同じ画面で見ててね";
+  }
+  var takeover="";
+  if(!l.waiting&&o.phase!=="done"&&!battleLiveAmController(o)){
+    takeover='<button type="button" id="battleLiveTakeoverBtn"'+(online?" disabled":"")+'>'
+      +(online?"相手が開封中…来なかったら自分で開封できるよ":"相手が来ないので自分で開封する")
+      +'</button>';
+  }
+  return '<div class="battle-live-bar'+(online||l.waiting?"":" off")+'" id="battleLiveBar" role="status">'
+    +'<span class="dot" aria-hidden="true"></span>'+esc(msg)
+    +(sub?'<small>'+esc(sub)+'</small>':"")+takeover+'</div>';
+}
+function bindBattleLiveBar(o){
+  var btn=$("battleLiveTakeoverBtn");
+  if(btn)btn.addEventListener("click",function(){battleLiveTakeover(o);});
+}
+function refreshBattleLiveBar(o){
+  var el=$("battleLiveBar");
+  if(!el||opening!==o)return;
+  el.outerHTML=battleLiveBarHtml(o);
+  bindBattleLiveBar(o);
+}
+function battleLiveTakeover(o){
+  if(!battleLiveLocked(o)||battleLiveOppOnline(o))return;
+  o.battle.live.soloBy=battleLiveMyUid();
+  battlePublishLive(o,{liveSoloBy:o.battle.live.soloBy});
+  renderOpening();
+}
+function battleLiveMarkUnavailable(o){
+  var l=o.battle&&o.battle.live;
+  if(!l||l.unavailable)return;
+  l.unavailable=true;
+  if(typeof battleRulesMissing!=="undefined")battleRulesMissing=true;
+  if(opening===o&&view==="opening")renderOpening();
+}
+function battlePublishLive(o,extra,stepOverride){
+  var b=o&&o.battle;
+  if(!b||!b.live||b.live.unavailable)return;
+  if(typeof fbDb==="undefined"||!fbDb||!battleLiveMyUid())return;
+  var l=b.live;
+  var step=Math.max(l.step||0,typeof stepOverride==="number"?stepOverride:battleLiveStepOf(o));
+  l.step=step;
+  var update={liveStep:step};
+  update[l.fromUid===battleLiveMyUid()?"liveFromAt":"liveToAt"]=Date.now();
+  if(extra)Object.keys(extra).forEach(function(k){update[k]=extra[k];});
+  fbDb.collection("packBattles").doc(l.id).set(update,{merge:true}).catch(function(err){
+    if(err&&err.code==="permission-denied"){
+      /* 相手が先に自分で開封を始めて進み具合が進んでいただけなら、見る側に回る */
+      if(l.soloBy&&l.soloBy!==battleLiveMyUid()){if(opening===o)renderOpening();return;}
+      battleLiveMarkUnavailable(o);
+    }
+  });
+}
+function battlePublishPresence(o){
+  var b=o&&o.battle;
+  if(!b||!b.live||b.live.unavailable)return;
+  if(typeof fbDb==="undefined"||!fbDb||!battleLiveMyUid())return;
+  var l=b.live,update={};
+  update[l.fromUid===battleLiveMyUid()?"liveFromAt":"liveToAt"]=Date.now();
+  fbDb.collection("packBattles").doc(l.id).set(update,{merge:true}).catch(function(err){
+    if(err&&err.code==="permission-denied")battleLiveMarkUnavailable(o);
+  });
+}
+function battleStopLiveSync(){
+  if(liveBattleUnsub){try{liveBattleUnsub();}catch(e){}liveBattleUnsub=null;}
+  if(liveBattleTimer){clearInterval(liveBattleTimer);liveBattleTimer=null;}
+}
+function battleStartLiveSync(o){
+  battleStopLiveSync();
+  var b=o.battle,l=b&&b.live;
+  if(!l||l.unavailable)return;
+  if(typeof fbDb==="undefined"||!fbDb)return;
+  battlePublishPresence(o);
+  if(battleLiveAmController(o)||l.waiting)battlePublishLive(o);
+  liveBattleTimer=setInterval(function(){
+    if(opening!==o||view!=="opening"){battleStopLiveSync();return;}
+    battlePublishPresence(o);
+    refreshBattleLiveBar(o);
+  },3000);
+  try{
+    liveBattleUnsub=fbDb.collection("packBattles").doc(l.id).onSnapshot(function(snap){
+      battleLiveOnSnapshot(o,snap);
+    },function(err){
+      if(err&&err.code==="permission-denied")battleLiveMarkUnavailable(o);
+    });
+  }catch(e){}
+}
+function battleLiveOnSnapshot(o,snap){
+  if(opening!==o||!snap.exists)return;
+  var d=snap.data()||{},b=o.battle,l=b.live;
+  if(!l)return;
+  var wasWaiting=!!l.waiting,prevSoloBy=l.soloBy||"";
+  l.fromAt=d.liveFromAt||l.fromAt||0;
+  l.toAt=d.liveToAt||l.toAt||0;
+  if(typeof d.liveSoloBy==="string")l.soloBy=d.liveSoloBy;
+  if(d.status==="declined"||d.status==="cancelled"){
+    battleStopLiveSync();
+    notice(b.toName+"が対戦を断ったよ。挑戦費用100 CCは戻ってくるよ。");
+    showView("battle");
+    return;
+  }
+  if(d.toCardIds&&d.toCardIds.length===10&&!b.toIds){
+    b.toIds=d.toCardIds;
+    b.toStars=battleStarsSum(b.toIds);
+    b.myStars=b.viewer==="to"?b.toStars:b.fromStars;
+    b.oppStars=b.viewer==="to"?b.fromStars:b.toStars;
+  }
+  if(d.status&&d.status!=="pending")l.waiting=false;
+  if(wasWaiting&&!l.waiting){
+    notice(b.toName+"が対戦を受けたよ！オンライン同期で開封スタート！");
+    playHeartbeatSound();
+    buzz([30,60,30]);
+    renderOpening();
+  }
+  var step=typeof d.liveStep==="number"?d.liveStep:0;
+  if(step>(l.step||0)){
+    l.step=step;
+    if(!battleLiveAmController(o)){battleApplyLiveStep(o,step);return;}
+  }
+  if((l.soloBy||"")!==prevSoloBy){renderOpening();return;}
+  refreshBattleLiveBar(o);
+}
+function battleApplyLiveStep(o,step){
+  var b=o.battle,t=battleLiveDecode(step);
+  if(t.phase==="done"){
+    if(b.stage!=="to"&&b.toIds){
+      b.stage="to";
+      var doneResults=battleResultsOf(b.toIds);
+      o.results=doneResults;o.sorted=doneResults;
+    }
+    o.pointer=9;o.revealed=true;
+    battleFinishOpening(o);
+    return;
+  }
+  if(t.stage!==b.stage){
+    if(t.stage==="to"&&!b.toIds)return;
+    b.stage=t.stage;
+    var results=battleResultsOf(t.stage==="to"?b.toIds:b.fromIds);
+    o.results=results;o.sorted=results;
+  }
+  if(t.phase==="sealed"){
+    var wasSealed=o.phase==="sealed";
+    o.phase="sealed";o.pointer=0;o.revealed=false;o.flipping=false;o.leaving=false;
+    o.tearProgress=t.tear;
+    if(wasSealed&&$("sealedPack")){
+      applyTearVisual(o);
+      if(t.tear>0){playCrackleSound(t.tear);buzz(9);}
+      refreshBattleLiveBar(o);
+    }else renderOpening();
+    return;
+  }
+  if(t.phase==="tearing"){
+    if(o.phase==="tearing")return;
+    o.phase="tearing";o.tearProgress=1;o.pointer=0;o.revealed=false;
+    renderOpening();
+    playTearSound();
+    buzz([18,40,26]);
+    setTimeout(function(){
+      if(opening!==o||o.phase!=="tearing")return;
+      o.phase="stack";o.pointer=0;o.revealed=false;renderOpening();
+      if(view==="opening")playFlipSound();
+    },reducedMotion()?350:1520);
+    return;
+  }
+  var sameCard=o.phase==="stack"&&o.pointer===t.pointer;
+  if(t.revealed&&sameCard&&!o.revealed&&!o.flipping){
+    flipReveal(o,0,1);
+    return;
+  }
+  var changed=o.phase!=="stack"||o.pointer!==t.pointer||o.revealed!==t.revealed;
+  o.phase="stack";o.pointer=t.pointer;o.revealed=t.revealed;
+  o.flipping=false;o.leaving=false;
+  if(changed){
+    renderOpening();
+    if(view==="opening"&&t.revealed)playCardSound(frontCardOf(o),0.02);
+    else if(view==="opening"&&isLastCard(o))playHeartbeatSound();
+  }else refreshBattleLiveBar(o);
+}
 function startBattleOpening(battle){
-  /* 常に挑戦した人のパックから開ける（2人とも同じ順番・同じ表示） */
+  /* 常に挑戦した人のパックから開ける（2人とも同じ順番・同じ表示）。
+     オンライン同期のときは、今の進み具合（liveStep）の場所から合流する */
+  battleStopLiveSync();
   battle.stage="from";
+  if(battle.live){
+    battle.live.step=battle.live.step||0;
+    battle.live.soloBy=battle.live.soloBy||"";
+    battle.live.fromAt=battle.live.fromAt||0;
+    battle.live.toAt=battle.live.toAt||0;
+    battle.live.waiting=battle.live.status==="pending";
+  }
   battle.fromRole="挑戦した人";
   battle.toRole=battle.kind==="cpu"?"相手":"受けた人";
   battle.fromStars=battleStarsSum(battle.fromIds);
@@ -3270,26 +3574,39 @@ function startBattleOpening(battle){
   if(!pack)return;
   if(pack.id==="clip")preloadSpecialSound("clip-01");
   if(pack.id==="three"){preloadSpecialSound("jp3-41");preloadSpecialSound("jp3-23");preloadSpecialSound("jp3-12");preloadSpecialSound("overseas-05");}
-  var results=battleResultsOf(battle.fromIds);
-  opening={pack:pack,size:results.length,results:results,sorted:results,phase:"sealed",pointer:0,
-    leaving:false,dupTotal:0,usedItems:[],newMissions:[],tearProgress:0,revealed:false,flipping:false,
+  var startPhase="sealed",startPointer=0,startRevealed=false,startTear=0;
+  if(battle.live&&battle.live.step>=10){
+    var decoded=battleLiveDecode(battle.live.step);
+    if(decoded.stage==="to"&&battle.toIds)battle.stage="to";
+    startPhase=decoded.phase==="tearing"?"stack":decoded.phase;
+    startPointer=decoded.pointer;
+    startRevealed=decoded.revealed;
+    startTear=decoded.tear;
+  }
+  var results=battleResultsOf(battle.stage==="to"?battle.toIds:battle.fromIds);
+  opening={pack:pack,size:results.length,results:results,sorted:results,phase:startPhase,pointer:startPointer,
+    leaving:false,dupTotal:0,usedItems:[],newMissions:[],tearProgress:startTear,revealed:startRevealed,flipping:false,
     battle:battle};
   renderHead();
   showView("opening");
   renderOpening();
+  if(battle.live)battleStartLiveSync(opening);
 }
 function battleToOpponentPack(o){
-  var b=o.battle;
+  var b=o.battle,wasController=battleLiveAmController(o);
   b.stage="to";
   var results=battleResultsOf(b.toIds);
   o.results=results; o.sorted=results; o.phase="sealed"; o.pointer=0;
   o.leaving=false; o.tearProgress=0; o.revealed=false; o.flipping=false;
   renderOpening();
   playHeartbeatSound();
+  if(wasController)battlePublishLive(o,null,40);
 }
 function battleFinishOpening(o){
+  var wasController=battleLiveAmController(o);
   o.phase="done";
   renderOpening();
+  if(wasController)battlePublishLive(o,null,70);
   if(!o.battle.replay&&o.battle.toIds&&o.battle.myStars>o.battle.oppStars){
     playCoinSound();
     buzz([30,60,30,60,90]);
@@ -3311,7 +3628,7 @@ function renderBattleDone(o,status,body){
       :"で100 CC戻ったよ";
   }
   status.textContent=headline;
-  body.innerHTML=battleScoreHtml(o)
+  body.innerHTML=battleLiveBarHtml(o)+battleScoreHtml(o)
     +battleVsHtml(b.fromRole+"："+b.fromName,b.fromIds,b.fromStars,b.toRole+"："+b.toName,b.toIds||[],b.toStars||0,!b.toIds)
     +'<div class="battle-result'+(lose?" lose":"")+'">'+esc(headline)
     +"<small>"+esc(o.pack.name)+"・10枚ずつ開封したよ</small></div>"
@@ -3320,6 +3637,7 @@ function renderBattleDone(o,status,body){
     +o.pack.accent+","+o.pack.accent2+')">対戦画面にもどる</button>'
     +(b.kind==="cpu"?'<button type="button" class="sub-btn" id="battleDoneAgainBtn">もう1回CPUと対戦</button>':"")
     +"</div>";
+  bindBattleLiveBar(o);
   $("battleDoneBackBtn").addEventListener("click",function(){showView("battle")});
   var again=$("battleDoneAgainBtn");
   if(again)again.addEventListener("click",function(){
@@ -3365,11 +3683,14 @@ function renderOpening(){
   var newCount=o.results.filter(function(r){return r.isNew}).length;
   var status=$("openingStatus"), body=$("openingBody");
   if(o.phase==="sealed"||o.phase==="tearing"){
+    var sealedLocked=battleLiveLocked(o);
     status.textContent=o.phase!=="sealed"?"ビリビリ…！"
+      :o.battle&&o.battle.live&&o.battle.live.waiting?(battleLiveOppName(o)+"が受けるのを待ってるよ…受けたら2人同時に開封スタート！")
+      :sealedLocked?(battleStageName(o.battle)+"のパックだよ！"+battleLiveOppName(o)+"が裂くのを見ててね！")
       :o.battle?(battleStageName(o.battle)+"のパックだよ！上を指で横にビリッと裂こう！")
       :"パックの上を、指で横にビリッと裂こう！";
     var hasRare=CARDS.some(function(c){return c.pack===o.pack.id&&RARITY[c.rarity].stars>=3});
-    body.innerHTML=(o.battle?battleScoreHtml(o):"")+'<div class="sealed-zone"><button type="button" class="sealed-btn" id="sealedBtn" aria-label="'+esc(o.pack.name)+'の上を横にスワイプして裂く">'
+    body.innerHTML=(o.battle?battleLiveBarHtml(o)+battleScoreHtml(o):"")+'<div class="sealed-zone"><button type="button" class="sealed-btn" id="sealedBtn"'+(sealedLocked?" disabled":"")+' aria-label="'+esc(o.pack.name)+'の上を横にスワイプして裂く">'
       +'<div class="sealed'+(o.phase==="tearing"?" tearing":"")+'" id="sealedPack" style="--pack-a:'+o.pack.accent+';--pack-b:'+o.pack.accent2+'">'
       +'<div class="pack-body" style="background:linear-gradient(155deg,'+o.pack.accent+' 0%,'+o.pack.accent2+' 78%,'+o.pack.accent+' 132%)">'
       +cabinetArt(coverCard(o.pack),true,true)
@@ -3387,15 +3708,20 @@ function renderOpening(){
           +'<div class="tear-point" id="tearPoint" aria-hidden="true"></div>')
       +'<div class="tear-strip" id="tearStrip" aria-hidden="true"><span class="tear-open">OPEN ▸</span></div>'
       +'</div></button>'
-      +(o.phase==="sealed"
+      +(o.phase==="sealed"&&sealedLocked
+        ?'<p class="tap-hint" id="tearHint">'+(o.battle.live.waiting?"相手が受けたら開封できるようになるよ":"相手が裂くと、この画面でも同じように裂けるよ")+'</p>'
+        :o.phase==="sealed"
         ?'<p class="tap-hint" id="tearHint"><span class="swipe-arrow" aria-hidden="true">◀ ▶</span>上を横にスワイプして裂こう！</p>'
           +'<button type="button" class="tear-fallback" id="tearTapBtn">うまく裂けないときは、ここをタップで開ける</button>'
         :"")
       +'</div>';
+    bindBattleLiveBar(o);
     if(o.phase==="sealed"){
       applyTearVisual(o);
-      bindTearDrag(o);
-      $("tearTapBtn").addEventListener("click",function(){completeTear(o);});
+      if(!sealedLocked){
+        bindTearDrag(o);
+        $("tearTapBtn").addEventListener("click",function(){completeTear(o);});
+      }
     }
     return;
   }
@@ -3438,18 +3764,20 @@ function renderOpening(){
     }
     var rare=front.rarity==="SR"||front.rarity==="UR";
     var seen=o.pointer+(o.revealed?1:0);
-    body.innerHTML=(o.battle?battleScoreHtml(o):"")+'<div class="stack-zone"><div class="stack-wrap'+(!o.revealed&&(rare||isLastCard(o))?" vignette":"")+'">'
+    var stackLocked=battleLiveLocked(o);
+    body.innerHTML=(o.battle?battleLiveBarHtml(o)+battleScoreHtml(o):"")+'<div class="stack-zone"><div class="stack-wrap'+(!o.revealed&&(rare||isLastCard(o))?" vignette":"")+'">'
       +(rare&&o.revealed?'<div class="rare-burst" aria-hidden="true"></div>':"")
       +'<div class="stack">'+layers+'</div></div>'
       +'<div class="open-progress" role="progressbar" aria-label="開封の進み具合" aria-valuemin="0" aria-valuemax="'+o.sorted.length+'" aria-valuenow="'+seen+'">'
       +'<div style="width:'+(seen/o.sorted.length*100)+'%;background:linear-gradient(90deg,'+o.pack.accent+','+o.pack.accent2+')"></div></div>'
       +tray
-      +'<div class="controls"><button type="button" class="main-btn" id="nextBtn" style="background:linear-gradient(90deg,'+o.pack.accent+','+o.pack.accent2+')">'
-      +mainBtnLabel(o)+'</button>'
+      +'<div class="controls"><button type="button" class="main-btn" id="nextBtn"'+(stackLocked?" disabled":"")+' style="background:linear-gradient(90deg,'+o.pack.accent+','+o.pack.accent2+')">'
+      +(stackLocked?battleLiveOppName(o)+"がめくってるよ…":mainBtnLabel(o))+'</button>'
       +(o.sorted.length-o.pointer>11?'<button type="button" class="sub-btn" id="skipBtn">10枚進む</button>':"")
-      +'<button type="button" class="sub-btn" id="allBtn">'
+      +(stackLocked?"":'<button type="button" class="sub-btn" id="allBtn">'
       +(o.battle&&o.battle.stage==="from"&&o.battle.toIds?esc(o.battle.toName)+"のパックへ進む":"全部見る")
-      +'</button></div></div>';
+      +'</button>')+'</div></div>';
+    bindBattleLiveBar(o);
     $("frontCard").addEventListener("click",advance);
     $("nextBtn").addEventListener("click",advance);
     bindFlipDrag(o);
@@ -3459,8 +3787,9 @@ function renderOpening(){
       playFlipSound();o.pointer=Math.min(o.sorted.length-1,o.pointer+10);o.revealed=false;renderOpening();
       if(isLastCard(o))playHeartbeatSound();
     });
-    $("allBtn").addEventListener("click",function(){
-      if(o.flipping||o.leaving)return;
+    var allBtn=$("allBtn");
+    if(allBtn)allBtn.addEventListener("click",function(){
+      if(o.flipping||o.leaving||battleLiveLocked(o))return;
       playFlipSound();
       if(o.battle){
         if(o.battle.stage==="from"&&o.battle.toIds){battleToOpponentPack(o);return;}
@@ -3529,7 +3858,7 @@ function bindTearDrag(o){
   if(!btn||!pack)return;
   var drag=null;
   btn.addEventListener("pointerdown",function(e){
-    if(o.phase!=="sealed")return;
+    if(o.phase!=="sealed"||battleLiveLocked(o))return;
     drag={id:e.pointerId,x:e.clientX,y:e.clientY,base:o.tearProgress||0,
       width:pack.getBoundingClientRect().width||320,lastMilestone:Math.floor((o.tearProgress||0)*10)};
     pack.classList.add("dragging");
@@ -3548,6 +3877,11 @@ function bindTearDrag(o){
       drag.lastMilestone=milestone;
       playCrackleSound(p);
       buzz(9);
+    }
+    /* 裂け具合も相手の画面へ同期する（4段階に間引いて送る） */
+    if(o.battle&&o.battle.live&&battleLiveAmController(o)){
+      var tearStep=battleLiveEncode(o.battle.stage,"sealed",0,false,p);
+      if(tearStep>(o.battle.live.step||0))battlePublishLive(o,null,tearStep);
     }
     if(p>=0.94)completeTear(o);
   });
@@ -3572,15 +3906,17 @@ function bindTearDrag(o){
   });
 }
 function completeTear(o){
-  if(!o||opening!==o||o.phase!=="sealed")return;
+  if(!o||opening!==o||o.phase!=="sealed"||battleLiveLocked(o))return;
   o.tearProgress=1;
   playTearSound();
   buzz([18,40,26]);
   o.phase="tearing"; renderOpening();
+  if(o.battle&&battleLiveAmController(o))battlePublishLive(o);
   setTimeout(function(){
     if(opening!==o)return;
     o.phase="stack"; o.revealed=false; renderOpening();
     if(view==="opening")playFlipSound();
+    if(o.battle&&battleLiveAmController(o))battlePublishLive(o);
   },reducedMotion()?350:1520);
 }
 /* カードをめくる。ドラッグの角度から引き継いで、レアほどゆっくり開く */
@@ -3589,6 +3925,9 @@ function flipReveal(o,fromAngle,dir){
   var card=frontCardOf(o), stars=RARITY[card.rarity].stars;
   var inner=$("flipInner"), glow=$("flipGlow");
   o.flipping=true;
+  /* めくり始めた瞬間に相手へ送って、相手の画面でも同時にめくれるようにする */
+  if(o.battle&&battleLiveAmController(o))
+    battlePublishLive(o,null,battleLiveEncode(o.battle.stage,"stack",o.pointer,true,1));
   dir=dir||1;
   var start=typeof fromAngle==="number"?fromAngle:0;
   var dur=reducedMotion()?60:(stars>=5?1050:stars===4?840:stars===3?600:stars===2?460:380);
@@ -3610,7 +3949,7 @@ function flipReveal(o,fromAngle,dir){
     var btn=$("frontCard");
     if(btn)btn.setAttribute("aria-label",card.name+"（"+card.rarity+"）。タップで"+(isLastCard(o)?"結果を見る":"次のカードを見る"));
     var next=$("nextBtn");
-    if(next)next.textContent=mainBtnLabel(o);
+    if(next)next.textContent=battleLiveLocked(o)?battleLiveOppName(o)+"がめくってるよ…":mainBtnLabel(o);
     $("openingStatus").textContent=stackStatusText(o);
     var scoreEl=$("battleScore");
     if(scoreEl&&o.battle)scoreEl.outerHTML=battleScoreHtml(o);
@@ -3652,7 +3991,7 @@ function bindFlipDrag(o){
   if(!btn||!inner)return;
   var drag=null;
   btn.addEventListener("pointerdown",function(e){
-    if(o.revealed||o.flipping||o.leaving)return;
+    if(o.revealed||o.flipping||o.leaving||battleLiveLocked(o))return;
     drag={id:e.pointerId,x:e.clientX,y:e.clientY,at:Date.now(),angle:0,
       width:btn.getBoundingClientRect().width||320,lastTick:0};
     try{btn.setPointerCapture(e.pointerId);}catch(err){}
@@ -3707,7 +4046,7 @@ function bindFlipDrag(o){
   btn.addEventListener("pointercancel",endDrag);
 }
 function advance(){
-  var o=opening; if(!o||o.phase!=="stack"||o.leaving||o.flipping)return;
+  var o=opening; if(!o||o.phase!=="stack"||o.leaving||o.flipping||battleLiveLocked(o))return;
   if(!o.revealed){flipReveal(o,0,1);return;}
   playFlipSound();
   if(o.pointer>=o.sorted.length-1){
@@ -3720,6 +4059,7 @@ function advance(){
     if(opening!==o)return;
     o.pointer++; o.leaving=false; o.revealed=false; renderOpening();
     if(view==="opening"&&isLastCard(o))playHeartbeatSound();
+    if(o.battle&&battleLiveAmController(o))battlePublishLive(o);
   },reducedMotion()?60:460);
 }
 /* ---- 図鑑の検索・並び替え・絞り込み ----
@@ -6459,12 +6799,16 @@ function applyGiftRefund(gift){
    挑戦費用100 CC、勝ったら200 CC（実質+100 CC）、負けたら-100 CC、
    引き分けは100 CC返却。2人とも同じパックを10枚開けて星の合計で勝敗を決める。
    対戦カードは図鑑に入らず、ダブりCCもアイテムも使わない（CCの増殖防止）。
-   フレンド対戦は packBattles コレクションで非同期に行う：
+   フレンド対戦は packBattles コレクションで行う：
    挑戦者が100 CC払って自分の10枚を決め（相手には星合計を見せない）、
-   相手が受けると相手も100 CC払って10枚開けてその場で決着する。
+   開封待ち画面で待つ。相手が受けると相手も100 CC払って決着が決まり、
+   2人の画面がオンラインで同期して開封が始まる（挑戦側パックは挑戦者が、
+   受け側パックは受けた人が裂いてめくり、相手の画面でも同じ動きが見える。
+   相手がオンラインにいないときは自分で両方開封できる）。
    相手側の賞金は受ける時に、挑戦者側の賞金／返金は次に開いた時に自動で反映する。
    相手がいない・ゲストのときはCPU対戦（その場で決着、保存はCCだけ）。
-   Firestoreルールに packBattles の match 追加が必要（無い間はCPU対戦だけ遊べる）。 */
+   同期にはFirestoreルールの packBattles を新しい文章に貼り替える必要がある
+   （貼り替える前でも対戦自体は自分で開封する形で遊べる）。 */
 function battleMessage(msg){
   var el = $("battleMsg"); if(!el) return;
   el.hidden = !msg; el.textContent = msg || "";
@@ -6472,7 +6816,7 @@ function battleMessage(msg){
 function battleError(err){
   if(err && err.code === "permission-denied"){
     battleRulesMissing = true;
-    return "フレンド対戦のデータに接続できなかったよ。Firestoreのルールに対戦用（packBattles）の追加が必要かもしれないよ。CPU対戦はそのまま遊べるよ。";
+    return "フレンド対戦のデータに接続できなかったよ。Firestoreルールの packBattles を新しい文章（オンライン同期用）に貼り替える必要があるかもしれないよ。CPU対戦はそのまま遊べるよ。";
   }
   return socialError(err);
 }
@@ -6608,7 +6952,7 @@ function renderBattleLists(){
       + esc(fromName) + " からの挑戦</div>"
       + '<div class="meta">' + esc(battlePackName(b.packId)) + "・10枚ずつ・挑戦費用100 CC・勝ったら200 CC・"
       + esc(fmtWhen(b.createdAt)) + "</div>"
-      + '<p class="status">' + esc(fromName) + " の星の合計は、受けるまで見えないよ。受けると100 CC払って、挑戦した" + esc(fromName) + "のパック→受けた自分のパックの順に実際に開封して勝負するよ。表示は" + esc(fromName) + "側とまったく同じだよ。"
+      + '<p class="status">' + esc(fromName) + " の星の合計は、受けるまで見えないよ。受けると100 CC払って、2人の画面がオンラインで同期して開封が始まるよ。挑戦した" + esc(fromName) + "のパックは" + esc(fromName) + "が、受けた自分のパックは自分が裂いてめくって、相手の画面でも同じカードが同じタイミングでめくれるよ。" + esc(fromName) + "がオンラインにいないときは、自分で両方のパックを開封することもできるよ。"
       + (state.coins < BATTLE_ENTRY ? "今はCCが足りないよ（あと " + (BATTLE_ENTRY - state.coins).toLocaleString() + " CC）。" : "")
       + "</p></div>"
       + '<div class="social-btns">'
@@ -6631,9 +6975,10 @@ function renderBattleLists(){
     var head = mine ? otherName + " への挑戦" : otherName + " からの挑戦";
     var body = "", actions = "";
     if(b.status === "pending"){
-      body = '<p class="status">相手の返事待ちだよ。自分の星の合計は相手には見えていないよ。受ける前にキャンセルすると100 CC戻るよ。</p>'
+      body = '<p class="status">相手の返事待ちだよ。自分の星の合計は相手には見えていないよ。「オンライン同期で待つ」を押して待っていると、相手が受けた瞬間に2人の画面で同時に開封が始まるよ。受ける前にキャンセルすると100 CC戻るよ。</p>'
         + battleVsHtml("挑戦した人：" + fromName, b.fromCardIds, fromStars, "受けた人：" + toName, [], 0, true);
-      actions = '<button type="button" data-cancel-battle="' + esc(b._id) + '">キャンセルして100 CC戻す</button>';
+      actions = '<button type="button" class="gold" data-live-battle="' + esc(b._id) + '">オンライン同期で待つ</button>'
+        + '<button type="button" data-cancel-battle="' + esc(b._id) + '">キャンセルして100 CC戻す</button>';
     }else if(b.status === "settled" || b.status === "completed"){
       var result = myStars > otherStars
         ? "勝ち！200 CCもらえるよ（実質+100 CC）"
@@ -6646,6 +6991,9 @@ function renderBattleLists(){
         actions = '<button type="button" class="gold" data-claim-battle="' + esc(b._id) + '">'
           + (myStars > otherStars ? "200 CCを受け取る" : myStars === otherStars ? "100 CCを受け取る" : "結果を確定する")
           + "</button>";
+      if((b.liveStep || 0) < 70)
+        actions += '<button type="button" class="gold" data-live-battle="' + esc(b._id) + '">'
+          + (b.liveStep ? "オンライン同期の開封に入る" : "オンライン同期で開封する") + '</button>';
       actions += '<button type="button" data-replay-battle="' + esc(b._id) + '">開封をもう一度見る</button>';
     }else if(b.status === "declined" || b.status === "refunded"){
       body = '<p class="status">' + (mine
@@ -6683,6 +7031,20 @@ function renderBattleLists(){
         fromName: battle.fromName || profileName(battle.fromUid),
         toName: battle.toName || profileName(battle.toUid),
         fromIds: battle.fromCardIds, toIds: battle.toCardIds});
+    });
+  });
+  out.querySelectorAll("[data-live-battle]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var battle = battleHistoryList().filter(function(b){ return b._id === btn.getAttribute("data-live-battle"); })[0];
+      if(!battle) return;
+      var mine = battle.fromUid === currentUser.uid;
+      startBattleOpening({kind:"friend", packId:battle.packId,
+        viewer: mine ? "from" : "to",
+        fromName: battle.fromName || profileName(battle.fromUid),
+        toName: battle.toName || profileName(battle.toUid),
+        fromIds: battle.fromCardIds,
+        toIds: battle.toCardIds && battle.toCardIds.length === 10 ? battle.toCardIds : null,
+        live: battleLiveInfo(battle)});
     });
   });
   out.querySelectorAll("[data-claim-battle]").forEach(function(btn){
@@ -6731,7 +7093,7 @@ $("battleForm").addEventListener("submit", function(e){
   if(battleConfirmKey !== key){
     battleConfirmKey = key;
     $("battleSubmitBtn").textContent = "本当に " + profileName(toUid) + " に100 CCで挑戦する？もう一度押してね";
-    battleMessage("挑戦すると100 CC引かれて、自分のパックをその場で開封できるよ。相手が受ける前ならキャンセルして戻せるよ。よければもう一度ボタンを押してね。");
+    battleMessage("挑戦すると100 CC引かれて、開封待ちの画面になるよ。相手が受けたら2人の画面がオンラインで同期して開封が始まるよ。相手が受ける前ならキャンセルして戻せるよ。よければもう一度ボタンを押してね。");
     if(battleConfirmTimer) clearTimeout(battleConfirmTimer);
     battleConfirmTimer = setTimeout(clearBattleConfirm, 8000);
     return;
@@ -6742,33 +7104,59 @@ $("battleForm").addEventListener("submit", function(e){
   state.coins -= BATTLE_ENTRY;
   var btn = $("battleSubmitBtn");
   btn.disabled = true;
-  var batch = fbDb.batch();
-  batch.set(fbDb.collection("packBattles").doc(), {
-    fromUid: currentUser.uid, toUid: toUid,
-    fromName: myProfile.name || "プレイヤー", toName: profileName(toUid),
-    packId: packId, entry: BATTLE_ENTRY,
-    fromCardIds: myIds, fromStars: myStars,
-    toCardIds: [], toStars: 0, winnerUid: "",
-    status: "pending", fromApplied: false, toApplied: false,
-    createdAt: firebase.firestore.FieldValue.serverTimestamp(),
-    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-  });
-  saveOwnDataInBatch(batch);
-  batch.commit().then(function(){
+  var battleRef = fbDb.collection("packBattles").doc();
+  function commitChallenge(withLive){
+    var batch = fbDb.batch();
+    var data = {
+      fromUid: currentUser.uid, toUid: toUid,
+      fromName: myProfile.name || "プレイヤー", toName: profileName(toUid),
+      packId: packId, entry: BATTLE_ENTRY,
+      fromCardIds: myIds, fromStars: myStars,
+      toCardIds: [], toStars: 0, winnerUid: "",
+      status: "pending", fromApplied: false, toApplied: false,
+      createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+      updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+    };
+    if(withLive){
+      data.liveStep = 0; data.liveFromAt = Date.now();
+      data.liveToAt = 0; data.liveSoloBy = "";
+    }
+    batch.set(battleRef, data);
+    saveOwnDataInBatch(batch);
+    return batch.commit();
+  }
+  function onChallengeCreated(liveOk){
     btn.disabled = false;
     battleMessage("");
     rerenderAfterDataChange();
-    /* 保存できてから、挑戦した自分のパックを実際に開封する */
+    if(!liveOk)
+      notice("オンライン同期のルールがまだなので、今回は自分で開封してね。対戦画面の文章でFirestoreルールを貼り替えると同期できるよ。");
+    /* 相手が受けるまで開封待ち画面で待つ。受けた瞬間に2人同時に開封が始まる。
+       同期ルールがまだのときだけ、今まで通り自分のパックをその場で開封する */
     startBattleOpening({kind:"challenge", packId:packId, viewer:"from",
       fromName:(myProfile.name || "プレイヤー"), toName:profileName(toUid),
-      fromIds:myIds, toIds:null});
-  }).catch(function(err){
+      fromIds:myIds, toIds:null,
+      live: liveOk ? {id:battleRef.id, fromUid:currentUser.uid, toUid:toUid,
+        status:"pending", step:0, soloBy:"", fromAt:Date.now(), toAt:0} : null});
+  }
+  function onChallengeError(err){
     btn.disabled = false;
     state.coins += BATTLE_ENTRY;
     try{ localStorage.setItem(SAVE_KEY, JSON.stringify(currentSaveData())); }catch(e2){}
     battleMessage(battleError(err));
     rerenderAfterDataChange();
     renderBattle();
+  }
+  commitChallenge(true).then(function(){
+    onChallengeCreated(true);
+  }, function(err){
+    /* Firestoreルールの貼り替えがまだなら、同期なしの形で挑戦だけ通す */
+    if(err && err.code === "permission-denied"){
+      battleRulesMissing = true;
+      commitChallenge(false).then(function(){
+        onChallengeCreated(false);
+      }, onChallengeError);
+    }else onChallengeError(err);
   });
 });
 function acceptBattle(id){
@@ -6788,28 +7176,54 @@ function acceptBattle(id){
   var payout = myStars > otherStars ? BATTLE_PRIZE : myStars === otherStars ? BATTLE_ENTRY : 0;
   var delta = payout - BATTLE_ENTRY;
   state.coins += delta;
-  var batch = fbDb.batch();
-  batch.set(fbDb.collection("packBattles").doc(id), {
-    status: "settled", toCardIds: myIds, toStars: myStars,
-    winnerUid: winnerUid, toApplied: true,
-    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-  }, {merge:true});
-  saveOwnDataInBatch(batch);
-  batch.commit().then(function(){
+  function commitAccept(withLive){
+    var batch = fbDb.batch();
+    var data = {
+      status: "settled", toCardIds: myIds, toStars: myStars,
+      winnerUid: winnerUid, toApplied: true,
+      updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+    };
+    if(withLive) data.liveToAt = Date.now();
+    batch.set(fbDb.collection("packBattles").doc(id), data, {merge:true});
+    saveOwnDataInBatch(batch);
+    return batch.commit();
+  }
+  function onAccepted(liveOk){
     var otherName = battle.fromName || profileName(battle.fromUid);
     battleMessage("");
     rerenderAfterDataChange();
-    /* 決着を保存してから、挑戦した人のパック→受けた自分のパックの順に開封する
-       （挑戦した人が決着後に見る表示とまったく同じ） */
+    if(!liveOk)
+      notice("オンライン同期のルールがまだなので、今回は自分で開封してね。対戦画面の文章でFirestoreルールを貼り替えると同期できるよ。");
+    /* 決着を保存してからオンライン同期の開封に入る。挑戦した人がオンラインなら
+       その人の画面でも同じ開封が始まって、挑戦側パックは挑戦した人が、
+       受け側パックは自分が裂いてめくる。相手がいなければ自分で開封できる */
+    var live = null;
+    if(liveOk){
+      live = battleLiveInfo(battle);
+      live.status = "settled";
+      live.step = battle.liveStep || 10;
+      live.toAt = Date.now();
+    }
     startBattleOpening({kind:"accept", packId:battle.packId, viewer:"to",
       fromName:otherName, toName:(myProfile.name || "プレイヤー"),
-      fromIds:battle.fromCardIds, toIds:myIds});
-  }).catch(function(err){
+      fromIds:battle.fromCardIds, toIds:myIds, live:live});
+  }
+  function onAcceptError(err){
     state.coins -= delta;
     try{ localStorage.setItem(SAVE_KEY, JSON.stringify(currentSaveData())); }catch(e){}
     battleMessage(battleError(err));
     rerenderAfterDataChange();
     renderBattle();
+  }
+  commitAccept(true).then(function(){
+    onAccepted(true);
+  }, function(err){
+    if(err && err.code === "permission-denied"){
+      battleRulesMissing = true;
+      commitAccept(false).then(function(){
+        onAccepted(false);
+      }, onAcceptError);
+    }else onAcceptError(err);
   });
 }
 function declineBattle(id){
@@ -6873,18 +7287,25 @@ function applyBattleSettlement(battle){
       battleMessage(otherName + " が対戦を断ったので、100 CC戻ってきたよ。");
       notice("パック対戦の100 CCが戻ってきたよ。");
     }else{
-      battleMessage(otherName + " が対戦を受けたよ！履歴から2人分のパックを開封して見よう。");
+      battleMessage(otherName + " が対戦を受けたよ！オンライン同期で開封しよう。");
       notice(otherName + " とのパック対戦が決着したよ！");
     }
     rerenderAfterDataChange();
     if(view === "battle" && battle.status === "settled"){
-      /* 対戦画面で待っていたら、受けた人が見たのと同じ順番・同じ表示で
-         挑戦した自分のパック→受けた人のパックを開封して勝敗を見る */
+      /* 対戦画面で待っていたら、そのままオンライン同期の開封に入る。
+         受けた人の画面でも同じ開封が始まっていて、挑戦側パックは自分が、
+         受け側パックは相手が裂いてめくる */
       battleMessage("");
+      var live = battleLiveInfo(battle);
+      live.status = "settled";
+      live.step = battle.liveStep || 10;
+      live.fromAt = Date.now();
       startBattleOpening({kind:"accept", packId:battle.packId, viewer:"from",
         fromName:(battle.fromName || (myProfile && myProfile.name) || "プレイヤー"),
-        toName:otherName, fromIds:battle.fromCardIds, toIds:battle.toCardIds});
+        toName:otherName, fromIds:battle.fromCardIds, toIds:battle.toCardIds,
+        live:live});
     }else if(view === "battle") renderBattle();
+    /* 開封待ち画面で待っていた場合は、同期の通知でそのまま開封が始まる */
   }).catch(function(err){
     delete applyingBattles[battle._id];
     state.coins -= payout;
