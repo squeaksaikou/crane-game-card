@@ -812,16 +812,6 @@ a.app-btn{display:flex;align-items:center;justify-content:center;gap:9px;text-de
 .battle-score-side small{display:block;font-weight:700;color:var(--dim);font-size:12px;line-height:1.4}
 .battle-score .vs{align-self:center;font-weight:800;color:var(--accent);font-size:18px}
 .badge-star{left:-6px;top:-8px;transform:rotate(-6deg);background:#ffd23f;color:#4a3200}
-.tray .tray-secret{border-radius:999px;background:var(--surface2);color:var(--dim);padding:7px 13px;font-size:13px;font-weight:800}
-/* 対戦で出た未入手カード：シルエット＋レア度と星だけ見せる */
-.battle-secret-face{height:100%;border-radius:16px;padding:7px;box-sizing:border-box}
-.battle-secret-inner{height:100%;border-radius:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;color:#fff;padding:14px;box-sizing:border-box;text-align:center;
-  background:radial-gradient(85% 55% at 50% 42%,rgba(255,255,255,.17),transparent 65%),linear-gradient(170deg,#2a3266,#11173d 60%,#1a2150)}
-.battle-secret-inner .secret-card{width:min(60%,185px);box-shadow:none}
-.battle-secret-head{display:flex;gap:9px;align-items:center;font-weight:800;flex-wrap:wrap;justify-content:center}
-.battle-secret-stars{color:#ffd23f;letter-spacing:2px}
-.battle-secret-inner p{margin:0;font-size:19px;font-weight:800;letter-spacing:.14em}
-.battle-secret-inner small{font-weight:700;opacity:.8}
 /* ---- アカウント（Firebaseログイン） ---- */
 .account-chip{border:none;background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;
   box-shadow:0 4px 14px rgba(160,40,150,.4);font-size:14px}
@@ -1266,7 +1256,7 @@ a.app-btn{display:flex;align-items:center;justify-content:center;gap:9px;text-de
         <div class="battle-rule win">勝ったら<b>200 CC</b>実質 +100 CC</div>
         <div class="battle-rule">負けたら<b>-100 CC</b>引き分けは100 CC戻る</div>
       </div>
-      <p class="status">2人とも同じ種類のパックを10枚開けるよ（10枚目はレア確定枠）。星の合計が多い方が勝ちだよ。対戦で出たカードは図鑑には入らなくて、ダブりのCCも付かないよ。レアブーストなどのアイテムも使われないよ。まだ持っていないカードは、図鑑と同じくシークレット表示になるよ。対戦が始まったら、自分のパックを指で裂いて1枚ずつめくって、次に相手のパックも開封して勝敗が決まるよ。めくるたびに星の合計が増えていくよ。</p>
+      <p class="status">2人とも同じ種類のパックを10枚開けるよ（10枚目はレア確定枠）。星の合計が多い方が勝ちだよ。対戦で出たカードは図鑑には入らなくて、ダブりのCCも付かないよ。レアブーストなどのアイテムも使われないよ。開封の表示は2人ともまったく同じで、挑戦した人のパック→受けた人のパックの順に、指で裂いて1枚ずつめくっていくよ。出たカードは、持っているかどうかに関係なく2人とも同じ名前・写真で見えるよ（図鑑には入らないよ）。めくるたびに星の合計が増えていくよ。</p>
       <p class="status" id="battleBalance"></p>
       <p class="auth-msg" id="battleMsg" role="status" hidden></p>
     </section>
@@ -1278,7 +1268,7 @@ a.app-btn{display:flex;align-items:center;justify-content:center;gap:9px;text-de
         <button type="button" class="app-btn" id="battleLoginBtn">ログイン／登録する</button>
       </div>
       <div id="battleMain" hidden>
-        <p class="status">フレンドとパックを選んで挑戦すると、挑戦費用100 CCが引かれて、自分のパックをその場で開封できるよ。自分の星の合計は、相手が対戦を受けるまで相手には見えないよ。相手が受けると相手も100 CC払って、自分のパックと挑戦者のパックを開封して、その場で勝敗が決まるよ。相手が断ったり、受ける前に自分でキャンセルしたりすると、100 CC戻るよ。</p>
+        <p class="status">フレンドとパックを選んで挑戦すると、挑戦費用100 CCが引かれて、自分のパックをその場で開封できるよ。自分の星の合計は、相手が対戦を受けるまで相手には見えないよ。相手が受けると相手も100 CC払って、挑戦した人のパック→受けた人のパックの順に開封して、その場で勝敗が決まるよ。挑戦した人も、決着したら同じ順番・同じ表示で2人分のパックを開封して見られるよ。相手が断ったり、受ける前に自分でキャンセルしたりすると、100 CC戻るよ。</p>
         <p class="status" id="battleNoFriend" hidden>まだフレンドがいないよ。下の「フレンド」でコードを交換してフレンドになると、ここから対戦できるよ。相手がいない間は、下のCPU対戦で遊べるよ。</p>
         <p class="status" id="battleRulesNote" hidden>フレンド対戦のデータに接続できなかったよ。Firestoreのルールに対戦用（packBattles）の追加が必要かもしれないよ。CPU対戦はそのまま遊べるよ。</p>
         <details id="battleRulesHelp" hidden>
@@ -1431,7 +1421,7 @@ a.app-btn{display:flex;align-items:center;justify-content:center;gap:9px;text-de
         <li>開封結果は<b>「Xにシェア」</b>ボタンでXに投稿できるよ。開封結果やカードは<b>シェア画像</b>にして保存・共有もできるよ。機種変更のときは<b>メニューの引き継ぎコード</b>を使ってね</li>
         <li>画面上の<b>「ログイン／登録」</b>からメールでログインすると、コレクションやCCがアカウントに同期されて、別のブラウザでも引き継げるよ（ログインしなくても遊べるよ）</li>
         <li>ログインしたら<b>フレンド</b>でコードを交換して申請・承認すると、DMとダブりカードの交換ができるよ。フレンドには<b>CCプレゼント</b>で自分のCCを贈ることもできるよ（50〜500 CC、1日に贈れるのは合計1,000 CCまで）</li>
-        <li><b>対戦</b>のパック対戦は、挑戦費用100 CCで同じパックを10枚ずつ開けて、出たカードの星の合計が多い方が勝ち。勝つと200 CCもらえて（実質+100 CC）、負けると挑戦費用の100 CCがなくなるよ。引き分けは100 CC戻るよ。フレンドと対戦できて、相手がいないときやゲストのときはCPUと対戦できるよ。対戦では自分のパックと相手のパックを実際に開封して、めくるたびに星の合計が増えていくよ。対戦で出たカードは図鑑には入らないよ</li>
+        <li><b>対戦</b>のパック対戦は、挑戦費用100 CCで同じパックを10枚ずつ開けて、出たカードの星の合計が多い方が勝ち。勝つと200 CCもらえて（実質+100 CC）、負けると挑戦費用の100 CCがなくなるよ。引き分けは100 CC戻るよ。フレンドと対戦できて、相手がいないときやゲストのときはCPUと対戦できるよ。対戦では挑戦した人のパック→受けた人のパックの順に実際に開封して、2人とも同じ表示で見られて、めくるたびに星の合計が増えていくよ。対戦で出たカードは図鑑には入らないよ</li>
       </ol>
       <p class="status">集めたカード・CC・連続記録はこのブラウザに保存されるよ。ログイン中はアカウントにも同期されるよ。サイトを離れても消えないから、安心して集めてね。</p>
     </section>
@@ -1561,7 +1551,7 @@ a.app-btn{display:flex;align-items:center;justify-content:center;gap:9px;text-de
 /* バージョン。アップデートのたびにこの数字を増やす（例: 1.0.0 → 1.1.0 → 1.2.0）。
    ロード画面・メニュー・ダウンロードファイル名に自動で出る。
    data:application/javascript;base64,Lyog44Kv44Os44O844Oz44Ky44O844Og44Kr44O844OJ44OR44OD44Kv6ZaL5bCBIOOCquODleODqeOCpOODs+eUqCBTZXJ2aWNlIFdvcmtlcgogICBpbmRleC5odG1sIOOBqOWQjOOBmOWgtOaJgO+8iOODq+ODvOODiO+8ieOBq+e9ruOBj+OBk+OBqOOBp+ODmuODvOOCuOWFqOS9k+OCkuaLheW9k+OBp+OBjeOCi+OAggogICBHaXRIdWIgUGFnZXMg44G45LiK44GS44KL44Go44GN44KC44Or44O844OI44GuIHN3LmpzIOOCkuS4gOe3kuOBq+S4iuOBkuOCi+OBk+OBqOOAggogICDjgqLjg4Pjg5fjg4fjg7zjg4jjgZfjgZ/jgokgQVBQX1ZFUlNJT04g44Go5ZCI44KP44Gb44GmIENBQ0hFIOOBruaVsOWtl+OCguWil+OChOOBmeOAgiAqLwp2YXIgQ0FDSEUgPSAiY3JhbmUtY2FyZC12MS43LjE5IjsKdmFyIENPUkUgPSBbIi4vIiwgImluZGV4Lmh0bWwiLCAiYXNzZXRzL21hbmlmZXN0LndlYm1hbmlmZXN0IiwKICAiYXNzZXRzL2ljb24tMTkyLnBuZyIsICJhc3NldHMvaWNvbi01MTIucG5nIiwgImFzc2V0cy9pY29uLW1hc2thYmxlLTUxMi5wbmciLAogICJhc3NldHMvYXBwbGUtdG91Y2gtaWNvbi5wbmciLCAiYXNzZXRzL25pbmphLXNlLm00YSIsCiAgImFzc2V0cy9jcnlzdGFsLWN1YmUtc2UubTRhIiwKICAiYXNzZXRzL3Jha3VjaGFyZS1zZS5tNGEiLAogICJhc3NldHMvc2FsbHktc2UubTRhIiwKICAiYXNzZXRzL2ctY2F0Y2hlci1taW5pLWxpZ2h0LXNlLm00YSJdOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJpbnN0YWxsIiwgZnVuY3Rpb24gKGUpIHsKICBlLndhaXRVbnRpbCgKICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7CiAgICAgIC8qIDHjgaTmrKDjgZHjgabjgoLjgqTjg7Pjgrnjg4jjg7zjg6voh6rkvZPjga/lpLHmlZfjgZXjgZvjgarjgYQgKi8KICAgICAgcmV0dXJuIFByb21pc2UuYWxsKENPUkUubWFwKGZ1bmN0aW9uICh1KSB7CiAgICAgICAgcmV0dXJuIGMuYWRkKHUpLmNhdGNoKGZ1bmN0aW9uICgpIHt9KTsKICAgICAgfSkpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLnNraXBXYWl0aW5nKCk7IH0pCiAgKTsKfSk7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImFjdGl2YXRlIiwgZnVuY3Rpb24gKGUpIHsKICBlLndhaXRVbnRpbCgKICAgIGNhY2hlcy5rZXlzKCkudGhlbihmdW5jdGlvbiAoa2V5cykgewogICAgICByZXR1cm4gUHJvbWlzZS5hbGwoa2V5cy5tYXAoZnVuY3Rpb24gKGspIHsKICAgICAgICByZXR1cm4gayA9PT0gQ0FDSEUgPyBudWxsIDogY2FjaGVzLmRlbGV0ZShrKTsKICAgICAgfSkpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLmNsaWVudHMuY2xhaW0oKTsgfSkKICApOwp9KTsKCi8qIOODmuODvOOCuOacrOS9k++8iEhUTUzvvInjga/jg43jg4Pjg4jlhKrlhYjvvJrjgqLjg4Pjg5fjg4fjg7zjg4jjgYzjgZnjgZDlj43mmKDjgZXjgozjgIEKICAg5Y+k44GE54mI77yI44OR44OD44Kv44GM44Kk44Op44K544OI6KGo56S644Gq44Gp77yJ44GM44Kt44Oj44OD44K344Ol44GL44KJ5Ye644Gm44GT44Gq44GE44CCCiAgIOODjeODg+ODiOOBjOOBquOBhOOBqOOBjeOBoOOBkeOCreODo+ODg+OCt+ODpeOBruODmuODvOOCuOOBp+mBiuOBueOCi+OAggogICDlhpnnnJ/jgarjganjga7jg5XjgqHjgqTjg6vjga/jgq3jg6Pjg4Pjgrfjg6XlhKrlhYjjgafpgJ/jgY/ooajnpLrjgZfjgIHoo4/jgafmnIDmlrDjgavmm7TmlrDjgZnjgovjgIIgKi8Kc2VsZi5hZGRFdmVudExpc3RlbmVyKCJmZXRjaCIsIGZ1bmN0aW9uIChlKSB7CiAgaWYgKGUucmVxdWVzdC5tZXRob2QgIT09ICJHRVQiKSByZXR1cm47CiAgdmFyIHVybCA9IG5ldyBVUkwoZS5yZXF1ZXN0LnVybCk7CiAgaWYgKHVybC5vcmlnaW4gIT09IHNlbGYubG9jYXRpb24ub3JpZ2luKSByZXR1cm47CiAgdmFyIGlzUGFnZSA9IGUucmVxdWVzdC5tb2RlID09PSAibmF2aWdhdGUiIHx8CiAgICAvXC5odG1sJC8udGVzdCh1cmwucGF0aG5hbWUpIHx8IC9cLyQvLnRlc3QodXJsLnBhdGhuYW1lKTsKICBpZiAoaXNQYWdlKSB7CiAgICBlLnJlc3BvbmRXaXRoKAogICAgICBmZXRjaChlLnJlcXVlc3QpLnRoZW4oZnVuY3Rpb24gKHJlcykgewogICAgICAgIGlmIChyZXMgJiYgcmVzLm9rKSB7CiAgICAgICAgICB2YXIgY29weSA9IHJlcy5jbG9uZSgpOwogICAgICAgICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGMpIHsgYy5wdXQoZS5yZXF1ZXN0LCBjb3B5KTsgfSk7CiAgICAgICAgfQogICAgICAgIHJldHVybiByZXM7CiAgICAgIH0pLmNhdGNoKGZ1bmN0aW9uICgpIHsKICAgICAgICByZXR1cm4gY2FjaGVzLm1hdGNoKGUucmVxdWVzdCwgeyBpZ25vcmVTZWFyY2g6IHRydWUgfSkKICAgICAgICAgIC50aGVuKGZ1bmN0aW9uIChoaXQpIHsgcmV0dXJuIGhpdCB8fCBjYWNoZXMubWF0Y2goImluZGV4Lmh0bWwiKTsgfSk7CiAgICAgIH0pCiAgICApOwogICAgcmV0dXJuOwogIH0KICBlLnJlc3BvbmRXaXRoKAogICAgY2FjaGVzLm1hdGNoKGUucmVxdWVzdCwgeyBpZ25vcmVTZWFyY2g6IHRydWUgfSkudGhlbihmdW5jdGlvbiAoaGl0KSB7CiAgICAgIHZhciBuZXR3b3JrID0gZmV0Y2goZS5yZXF1ZXN0KS50aGVuKGZ1bmN0aW9uIChyZXMpIHsKICAgICAgICBpZiAocmVzICYmIHJlcy5vaykgewogICAgICAgICAgdmFyIGNvcHkgPSByZXMuY2xvbmUoKTsKICAgICAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7IGMucHV0KGUucmVxdWVzdCwgY29weSk7IH0pOwogICAgICAgIH0KICAgICAgICByZXR1cm4gcmVzOwogICAgICB9KS5jYXRjaChmdW5jdGlvbiAoKSB7IHJldHVybiBoaXQ7IH0pOwogICAgICByZXR1cm4gaGl0IHx8IG5ldHdvcms7CiAgICB9KQogICk7Cn0pOwo= とルートの sw.js の CACHE の数字も合わせて増やすこと。 */
-var APP_VERSION = "1.7.19";
+var APP_VERSION = "1.7.20";
 var PACKS = [
   {id:"three", name:"3本爪パック", short:"3本爪", desc:"確率機の王道。デカクレαやジェミニ、みにっちゃシリーズ、minicle、Gキャッチャーミニライト、CLAW-mini、NailOne、ミニショップなど、3本爪の筐体が全部ここに入ってるよ。", accent:"#ff4fa3", accent2:"#22b8f0", claw:"3本爪", cover:"jp3-41"},
   {id:"two", name:"2本爪パック", short:"2本爪", desc:"実力機の世界。UFOキャッチャー7やカプリチオセサミ2、School Kidsなど。", accent:"#3ddc84", accent2:"#22b8f0", claw:"2本爪", cover:"two-03"},
@@ -3158,17 +3148,17 @@ function isLastCard(o){return o.pointer>=o.sorted.length-1;}
 function stackStatusText(o){
   var card=frontCardOf(o), stars=RARITY[card.rarity].stars;
   if(o.battle){
-    var b=o.battle, who=b.stage==="mine"?"自分":b.oppName;
+    var b=o.battle, who=battleStageName(b);
     var bhead=who+"の"+(o.pointer+1)+"枚目 / "+o.sorted.length+"枚　";
     if(!o.revealed){
       if(isLastCard(o)){
-        if(b.stage==="opp"){
-          var before=battleRunningStars(o), need=b.myStars-before;
-          if(need<0)return bhead+"ラスト1枚…！もう相手が上回ってる…！";
-          if(need===0)return bhead+"ラスト1枚…！★1でも出たら相手の勝ち…！";
-          if(need>5)return bhead+"ラスト1枚…！自分の勝ちは決まってるけど、最後まで見よう！";
-          if(need===5)return bhead+"ラスト1枚…！★5が出たら引き分け、それ以外は自分の勝ち…！";
-          return bhead+"ラスト1枚…！相手は★"+need+"で引き分け、★"+(need+1)+"以上で逆転…！";
+        if(b.stage==="to"){
+          var before=battleRunningStars(o), need=b.fromStars-before;
+          if(need<0)return bhead+"ラスト1枚…！もう"+b.toName+"が上回ってる…！";
+          if(need===0)return bhead+"ラスト1枚…！★1でも出たら"+b.toName+"の勝ち…！";
+          if(need>5)return bhead+"ラスト1枚…！"+b.fromName+"の勝ちは決まってるけど、最後まで見よう！";
+          if(need===5)return bhead+"ラスト1枚…！★5が出たら引き分け、それ以外は"+b.fromName+"の勝ち…！";
+          return bhead+"ラスト1枚…！"+b.toName+"は★"+need+"で引き分け、★"+(need+1)+"以上で逆転…！";
         }
         return bhead+"ラスト1枚…！ドキドキ…スワイプかタップでめくろう！";
       }
@@ -3178,8 +3168,8 @@ function stackStatusText(o){
       return bhead+"裏向きだよ。スワイプかタップでめくろう！";
     }
     var total=battleRunningStars(o), suffix="";
-    if(b.stage==="opp")suffix=total>b.myStars?"　相手がリード！":total===b.myStars?"　同点！":"　自分がリード中";
-    return bhead+card.rarity+"「"+battleCardLabel(card)+"」★"+stars+"　合計★"+total+suffix;
+    if(b.stage==="to")suffix=total>b.fromStars?"　"+b.toName+"がリード！":total===b.fromStars?"　同点！":"　"+b.fromName+"がリード中";
+    return bhead+card.rarity+"「"+card.name+"」★"+stars+"　合計★"+total+suffix;
   }
   var head=(o.pointer+1)+"枚目 / "+o.sorted.length+"枚　";
   if(!o.revealed){
@@ -3196,8 +3186,8 @@ function stackStatusText(o){
 function mainBtnLabel(o){
   if(!o.revealed)return isLastCard(o)?"ラスト1枚をめくる！":"めくって見る！";
   if(isLastCard(o)&&o.battle){
-    if(o.battle.stage==="mine"&&o.battle.oppIds)return o.battle.oppName+"のパックを開ける！";
-    if(o.battle.stage==="opp")return "勝敗を見る！";
+    if(o.battle.stage==="from"&&o.battle.toIds)return o.battle.toName+"のパックを開ける！";
+    if(o.battle.stage==="to")return "勝敗を見る！";
   }
   return isLastCard(o)?"結果を見る":"次のカードへ";
 }
@@ -3208,17 +3198,22 @@ function frontBadgesHtml(result,pop){
 }
 /* ---- パック対戦の開封 ----
    対戦でも通常開封と同じ画面で、パックを指で裂いて1枚ずつめくる。
-   自分のパック→相手のパックの順に開けて、めくるたびに星の合計が増える。
+   表示は見る人で変えず、挑戦した人（from）→受けた人（to）の順・左右・
+   名前・カードの並び・名前／写真まで、2人ともまったく同じにする。
+   そのため未入手カードも対戦ではシークレットにせず、両者に同じく見せる
+   （図鑑には入らない）。めくるたびに星の合計が増える。
    CCの支払い・賞金・Firestoreへの保存は開封前に済ませてあるので、
-   途中で戻っても結果は対戦画面の履歴に残る（開封は見せ方の演出）。
-   未入手カードは名前・写真を出さず、シルエット＋レア度＋星だけ見せる */
+   途中で戻っても結果は対戦画面の履歴に残る（開封は見せ方の演出）。 */
 function battleResultsOf(ids){
   return (ids||[]).map(function(id){
     var card=BY_ID[id];
-    return {cardId:id,isNew:false,dupCoins:0,secret:!state.owned[id],
+    return {cardId:id,isNew:false,dupCoins:0,secret:false,
       starBadge:card?RARITY[card.rarity].stars:0};
   }).sort(function(a,b){
-    return RARITY[BY_ID[a.cardId].rarity].stars-RARITY[BY_ID[b.cardId].rarity].stars;
+    /* 並びも2人で同じになるよう、星→No.→IDの順で決める */
+    var ca=BY_ID[a.cardId],cb=BY_ID[b.cardId];
+    return RARITY[ca.rarity].stars-RARITY[cb.rarity].stars
+      ||ca.no-cb.no||(ca.id<cb.id?-1:ca.id>cb.id?1:0);
   });
 }
 function battleStarsSum(ids){
@@ -3234,56 +3229,48 @@ function battleRunningStars(o){
     return sum+RARITY[BY_ID[r.cardId].rarity].stars;
   },0);
 }
+function battleStageName(b){return b.stage==="from"?b.fromName:b.toName;}
 function battleScoreHtml(o){
-  var b=o.battle, mine, opp, mineNote, oppNote;
+  var b=o.battle, left, right, leftNote, rightNote;
   if(o.phase==="done"){
-    mine=b.myStars; opp=b.oppIds?b.oppStars:null;
-    mineNote="自分の合計"; oppNote=b.oppIds?"相手の合計":"相手の返事待ち";
-  }else if(b.stage==="mine"){
-    mine=battleRunningStars(o); opp=null;
-    mineNote=battleRevealedCount(o)+" / 10枚めくったよ";
-    oppNote=b.oppIds?"次に開けるよ":"相手が受けたら開けるよ";
+    left=b.fromStars; right=b.toIds?b.toStars:null;
+    leftNote=b.fromRole+"の合計"; rightNote=b.toIds?b.toRole+"の合計":"相手の返事待ち";
+  }else if(b.stage==="from"){
+    left=battleRunningStars(o); right=null;
+    leftNote=battleRevealedCount(o)+" / 10枚めくったよ";
+    rightNote=b.toIds?"次に開けるよ":"受けるまで開けないよ";
   }else{
-    mine=b.myStars; opp=battleRunningStars(o);
-    mineNote="自分の合計";
-    oppNote=battleRevealedCount(o)+" / 10枚めくったよ";
+    left=b.fromStars; right=battleRunningStars(o);
+    leftNote=b.fromRole+"の合計";
+    rightNote=battleRevealedCount(o)+" / 10枚めくったよ";
   }
   function side(who,pts,note,lead){
     return '<div class="battle-score-side'+(lead?" lead":"")+'"><div class="who">'+esc(who)
       +'</div><div class="pts">'+(pts===null?"？":"★"+pts)+'</div><small>'+esc(note)+"</small></div>";
   }
   return '<div class="battle-score" id="battleScore" aria-label="対戦の星の合計">'
-    +side("自分",mine,mineNote,opp!==null&&mine>opp)
+    +side(b.fromRole+"："+b.fromName,left,leftNote,right!==null&&left>right)
     +'<div class="vs" aria-hidden="true">VS</div>'
-    +side(b.oppName,opp,oppNote,opp!==null&&opp>mine)
+    +side(b.toRole+"："+b.toName,right,rightNote,right!==null&&right>left)
     +"</div>";
 }
-function battleCardLabel(card){
-  return state.owned[card.id]?card.name:"No."+card.no+" シークレット";
-}
-function battleSecretFace(card){
-  var stars=""; for(var i=0;i<RARITY[card.rarity].stars;i++)stars+="★";
-  return '<div class="battle-secret-face" style="background:'+frameBg(card)+'">'
-    +'<div class="battle-secret-inner">'
-    +'<div class="battle-secret-head"><span class="rarity" style="background:'+RARITY[card.rarity].color+'">'
-    +card.rarity+'</span><span class="battle-secret-stars" aria-label="星'+RARITY[card.rarity].stars+'">'+stars
-    +'</span><span>No.'+card.no+"</span></div>"
-    +silhouetteCard(card)
-    +"<p>シークレット</p><small>まだ持っていないカードだよ</small>"
-    +"</div></div>";
-}
 function battleCardFace(card){
-  return state.owned[card.id]?cardFace(card,{large:true,tilt:true}):battleSecretFace(card);
+  return cardFace(card,{large:true,tilt:true});
 }
 function startBattleOpening(battle){
-  battle.stage=battle.stage||"mine";
-  battle.myStars=battleStarsSum(battle.myIds);
-  battle.oppStars=battle.oppIds?battleStarsSum(battle.oppIds):null;
+  /* 常に挑戦した人のパックから開ける（2人とも同じ順番・同じ表示） */
+  battle.stage="from";
+  battle.fromRole="挑戦した人";
+  battle.toRole=battle.kind==="cpu"?"相手":"受けた人";
+  battle.fromStars=battleStarsSum(battle.fromIds);
+  battle.toStars=battle.toIds?battleStarsSum(battle.toIds):null;
+  battle.myStars=battle.viewer==="to"?battle.toStars:battle.fromStars;
+  battle.oppStars=battle.viewer==="to"?battle.fromStars:battle.toStars;
   var pack=PACKS.filter(function(p){return p.id===battle.packId})[0];
   if(!pack)return;
   if(pack.id==="clip")preloadSpecialSound("clip-01");
   if(pack.id==="three"){preloadSpecialSound("jp3-41");preloadSpecialSound("jp3-23");preloadSpecialSound("jp3-12");preloadSpecialSound("overseas-05");}
-  var results=battleResultsOf(battle.stage==="opp"?battle.oppIds:battle.myIds);
+  var results=battleResultsOf(battle.fromIds);
   opening={pack:pack,size:results.length,results:results,sorted:results,phase:"sealed",pointer:0,
     leaving:false,dupTotal:0,usedItems:[],newMissions:[],tearProgress:0,revealed:false,flipping:false,
     battle:battle};
@@ -3293,8 +3280,8 @@ function startBattleOpening(battle){
 }
 function battleToOpponentPack(o){
   var b=o.battle;
-  b.stage="opp";
-  var results=battleResultsOf(b.oppIds);
+  b.stage="to";
+  var results=battleResultsOf(b.toIds);
   o.results=results; o.sorted=results; o.phase="sealed"; o.pointer=0;
   o.leaving=false; o.tearProgress=0; o.revealed=false; o.flipping=false;
   renderOpening();
@@ -3303,29 +3290,29 @@ function battleToOpponentPack(o){
 function battleFinishOpening(o){
   o.phase="done";
   renderOpening();
-  if(!o.battle.replay&&o.battle.oppIds&&o.battle.myStars>o.battle.oppStars){
+  if(!o.battle.replay&&o.battle.toIds&&o.battle.myStars>o.battle.oppStars){
     playCoinSound();
     buzz([30,60,30,60,90]);
   }
 }
 function renderBattleDone(o,status,body){
   var b=o.battle, headline, lose=false;
-  if(!b.oppIds){
-    headline="挑戦を送ったよ！自分の合計は★"+b.myStars+"。"+b.oppName+"が受けたら勝敗が決まるよ";
-  }else if(b.myStars>b.oppStars){
-    headline="勝ち！！自分★"+b.myStars+" 対 "+b.oppName+"★"+b.oppStars
-      +(b.replay?"（開封の見直しだよ）":"で200 CCゲット！（実質+100 CC）");
-  }else if(b.myStars<b.oppStars){
-    headline="負け…自分★"+b.myStars+" 対 "+b.oppName+"★"+b.oppStars
-      +(b.replay?"（開封の見直しだよ）":"。挑戦費用100 CCがなくなったよ");
-    lose=true;
+  if(!b.toIds){
+    headline="挑戦を送ったよ！"+b.fromName+"の合計は★"+b.fromStars+"。"+b.toName+"が受けたら勝敗が決まるよ";
   }else{
-    headline="引き分け！自分★"+b.myStars+" 対 "+b.oppName+"★"+b.oppStars
-      +(b.replay?"（開封の見直しだよ）":"で100 CC戻ったよ");
+    var totals=b.fromName+"★"+b.fromStars+" 対 "+b.toName+"★"+b.toStars;
+    var viewerWon=b.myStars>b.oppStars, viewerLost=b.myStars<b.oppStars;
+    lose=viewerLost;
+    if(b.fromStars===b.toStars)headline="引き分け！"+totals;
+    else headline=(b.fromStars>b.toStars?b.fromName:b.toName)+"の勝ち！！"+totals;
+    headline+=b.replay?"（開封の見直しだよ）"
+      :viewerWon?"で200 CCゲット！（実質+100 CC）"
+      :viewerLost?"。挑戦費用100 CCがなくなったよ"
+      :"で100 CC戻ったよ";
   }
   status.textContent=headline;
   body.innerHTML=battleScoreHtml(o)
-    +battleVsHtml("自分",b.myIds,b.myStars,b.oppName,b.oppIds||[],b.oppStars||0,!b.oppIds)
+    +battleVsHtml(b.fromRole+"："+b.fromName,b.fromIds,b.fromStars,b.toRole+"："+b.toName,b.toIds||[],b.toStars||0,!b.toIds)
     +'<div class="battle-result'+(lose?" lose":"")+'">'+esc(headline)
     +"<small>"+esc(o.pack.name)+"・10枚ずつ開封したよ</small></div>"
     +'<div class="controls" style="max-width:none">'
@@ -3372,16 +3359,14 @@ function burstConfetti(card){
 }
 function renderOpening(){
   var o=opening; if(!o)return;
-  $("openingTitle").textContent=o.battle?("パック対戦 VS "+o.battle.oppName):o.pack.name;
+  $("openingTitle").textContent=o.battle?("パック対戦 "+o.battle.fromName+" VS "+o.battle.toName):o.pack.name;
   $("openingBack").textContent=o.battle?"← 対戦画面にもどる":"← パック一覧にもどる";
   var best=BY_ID[o.sorted[o.sorted.length-1].cardId];
   var newCount=o.results.filter(function(r){return r.isNew}).length;
   var status=$("openingStatus"), body=$("openingBody");
   if(o.phase==="sealed"||o.phase==="tearing"){
     status.textContent=o.phase!=="sealed"?"ビリビリ…！"
-      :o.battle?(o.battle.stage==="mine"
-        ?"自分のパックだよ！上を指で横にビリッと裂こう！"
-        :o.battle.oppName+"のパックだよ！裂いて中身を見よう！")
+      :o.battle?(battleStageName(o.battle)+"のパックだよ！上を指で横にビリッと裂こう！")
       :"パックの上を、指で横にビリッと裂こう！";
     var hasRare=CARDS.some(function(c){return c.pack===o.pack.id&&RARITY[c.rarity].stars>=3});
     body.innerHTML=(o.battle?battleScoreHtml(o):"")+'<div class="sealed-zone"><button type="button" class="sealed-btn" id="sealedBtn" aria-label="'+esc(o.pack.name)+'の上を横にスワイプして裂く">'
@@ -3390,7 +3375,7 @@ function renderOpening(){
       +cabinetArt(coverCard(o.pack),true,true)
       +'<div class="pack-text"><div class="k">クレカド！</div><h3>'+esc(o.pack.name)+'</h3><p>'+esc(o.pack.desc)+'</p>'
       +'<span class="pack-meta">'+(o.battle
-        ?(o.battle.stage==="mine"?"自分のパック":"相手のパック")+"・対戦用10枚入り"
+        ?((o.battle.stage==="from"?o.battle.fromRole:o.battle.toRole)+"のパック")+"・対戦用10枚入り"
         :o.size+"枚入り・10枚ごとに"+(hasRare?"R以上確定":"一番レアなカード確定"))+'</span></div>'
       +'<div class="tear-edge" aria-hidden="true"></div><div class="seal-bottom" aria-hidden="true"></div></div>'
       +(o.phase==="tearing"
@@ -3428,7 +3413,7 @@ function renderOpening(){
           +'<div class="flip-glow tier-'+tier+'" id="flipGlow" aria-hidden="true"></div>'
           +'<button type="button" class="card-btn" id="frontCard" aria-label="'
           +(o.revealed
-            ?esc(o.battle?battleCardLabel(card):card.name)+'（'+card.rarity+'）。タップで'+(isLastCard(o)?"結果を見る":"次のカードを見る")
+            ?esc(card.name)+'（'+card.rarity+'）。タップで'+(isLastCard(o)?"結果を見る":"次のカードを見る")
             :(o.pointer+1)+'枚目の裏向きのカード。スワイプかタップでめくる')
           +'"><span class="flip-wrap"><span class="flip-inner'+(o.revealed?" revealed":"")+'" id="flipInner">'
           +'<span class="flip-face front" aria-hidden="'+(o.revealed?"false":"true")+'">'
@@ -3446,9 +3431,6 @@ function renderOpening(){
     if(o.pointer>0){
       tray='<div class="tray" aria-label="見終わったカード">'+o.sorted.slice(Math.max(0,o.pointer-12),o.pointer).map(function(result){
         var card=BY_ID[result.cardId];
-        if(o.battle&&result.secret)
-          return '<span class="tray-secret" style="border:2px solid '+RARITY[card.rarity].color+'">'
-            +card.rarity+" "+esc(battleCardLabel(card))+" ★"+RARITY[card.rarity].stars+"</span>";
         return '<button type="button" data-detail="'+card.id+'" style="border:2px solid '+RARITY[card.rarity].color+'" aria-label="'+esc(card.name)+' の詳細を開く">'
           +card.rarity+" "+esc(card.name)+(result.isNew?" NEW":"")
           +(o.battle?" ★"+RARITY[card.rarity].stars:"")+'</button>';
@@ -3466,7 +3448,7 @@ function renderOpening(){
       +mainBtnLabel(o)+'</button>'
       +(o.sorted.length-o.pointer>11?'<button type="button" class="sub-btn" id="skipBtn">10枚進む</button>':"")
       +'<button type="button" class="sub-btn" id="allBtn">'
-      +(o.battle&&o.battle.stage==="mine"&&o.battle.oppIds?"相手のパックへ進む":"全部見る")
+      +(o.battle&&o.battle.stage==="from"&&o.battle.toIds?esc(o.battle.toName)+"のパックへ進む":"全部見る")
       +'</button></div></div>';
     $("frontCard").addEventListener("click",advance);
     $("nextBtn").addEventListener("click",advance);
@@ -3481,7 +3463,7 @@ function renderOpening(){
       if(o.flipping||o.leaving)return;
       playFlipSound();
       if(o.battle){
-        if(o.battle.stage==="mine"&&o.battle.oppIds){battleToOpponentPack(o);return;}
+        if(o.battle.stage==="from"&&o.battle.toIds){battleToOpponentPack(o);return;}
         battleFinishOpening(o);return;
       }
       o.phase="done";renderOpening();playCardSound(best,0.16);
@@ -3626,7 +3608,7 @@ function flipReveal(o,fromAngle,dir){
     var badges=$("frontBadges");
     if(badges)badges.innerHTML=frontBadgesHtml(frontResult(o),true);
     var btn=$("frontCard");
-    if(btn)btn.setAttribute("aria-label",(o.battle?battleCardLabel(card):card.name)+"（"+card.rarity+"）。タップで"+(isLastCard(o)?"結果を見る":"次のカードを見る"));
+    if(btn)btn.setAttribute("aria-label",card.name+"（"+card.rarity+"）。タップで"+(isLastCard(o)?"結果を見る":"次のカードを見る"));
     var next=$("nextBtn");
     if(next)next.textContent=mainBtnLabel(o);
     $("openingStatus").textContent=stackStatusText(o);
@@ -3639,9 +3621,7 @@ function flipReveal(o,fromAngle,dir){
       if(bar)bar.style.width=((o.pointer+1)/o.sorted.length*100)+"%";
     }
     if(view==="opening"){
-      /* 未入手のシークレットは専用SEで正体が分からないよう、レア度の音だけ鳴らす */
-      if(o.battle&&frontResult(o).secret)playRaritySound(card.rarity,0.02);
-      else playCardSound(card,0.02);
+      playCardSound(card,0.02);
       if(stars>=4)burstConfetti(card);
       buzz(stars>=5?[30,60,30,60,90]:stars===4?[24,50,60]:14);
     }
@@ -3731,7 +3711,7 @@ function advance(){
   if(!o.revealed){flipReveal(o,0,1);return;}
   playFlipSound();
   if(o.pointer>=o.sorted.length-1){
-    if(o.battle&&o.battle.stage==="mine"&&o.battle.oppIds){battleToOpponentPack(o);return;}
+    if(o.battle&&o.battle.stage==="from"&&o.battle.toIds){battleToOpponentPack(o);return;}
     if(o.battle){battleFinishOpening(o);return;}
     o.phase="done";renderOpening();return;
   }
@@ -6525,10 +6505,12 @@ function battlePackName(packId){
   return pack ? pack.name : "パック";
 }
 function battleCardChips(ids){
-  return '<div class="battle-cards">' + (ids || []).map(function(id){
+  /* 開封時とまったく同じ並び・同じ名前で、2人とも同じ表示にする */
+  var ordered = (ids || []).filter(function(id){ return BY_ID[id]; });
+  ordered = battleResultsOf(ordered).map(function(r){ return r.cardId; });
+  return '<div class="battle-cards">' + ordered.map(function(id){
     var card = BY_ID[id];
-    if(!card) return "";
-    var label = state.owned[card.id] ? card.name : "No." + card.no + " シークレット";
+    var label = card.name;
     var stars = "";
     for(var i = 0; i < RARITY[card.rarity].stars; i++) stars += "★";
     return '<span class="battle-card"><span class="rate-rarity" style="background:' + RARITY[card.rarity].color + '">'
@@ -6626,7 +6608,7 @@ function renderBattleLists(){
       + esc(fromName) + " からの挑戦</div>"
       + '<div class="meta">' + esc(battlePackName(b.packId)) + "・10枚ずつ・挑戦費用100 CC・勝ったら200 CC・"
       + esc(fmtWhen(b.createdAt)) + "</div>"
-      + '<p class="status">' + esc(fromName) + " の星の合計は、受けるまで見えないよ。受けると100 CC払って、自分のパックと" + esc(fromName) + "のパックを実際に開封して勝負するよ。"
+      + '<p class="status">' + esc(fromName) + " の星の合計は、受けるまで見えないよ。受けると100 CC払って、挑戦した" + esc(fromName) + "のパック→受けた自分のパックの順に実際に開封して勝負するよ。表示は" + esc(fromName) + "側とまったく同じだよ。"
       + (state.coins < BATTLE_ENTRY ? "今はCCが足りないよ（あと " + (BATTLE_ENTRY - state.coins).toLocaleString() + " CC）。" : "")
       + "</p></div>"
       + '<div class="social-btns">'
@@ -6642,11 +6624,15 @@ function renderBattleLists(){
     var otherIds = mine ? b.toCardIds : b.fromCardIds;
     var myStars = battleStarsOf(myIds, b.packId);
     var otherStars = battleStarsOf(otherIds, b.packId);
+    var fromName = b.fromName || profileName(b.fromUid);
+    var toName = b.toName || profileName(b.toUid);
+    var fromStars = battleStarsOf(b.fromCardIds, b.packId);
+    var toStars = battleStarsOf(b.toCardIds, b.packId);
     var head = mine ? otherName + " への挑戦" : otherName + " からの挑戦";
     var body = "", actions = "";
     if(b.status === "pending"){
       body = '<p class="status">相手の返事待ちだよ。自分の星の合計は相手には見えていないよ。受ける前にキャンセルすると100 CC戻るよ。</p>'
-        + battleVsHtml("自分", myIds, myStars, otherName, [], 0, true);
+        + battleVsHtml("挑戦した人：" + fromName, b.fromCardIds, fromStars, "受けた人：" + toName, [], 0, true);
       actions = '<button type="button" data-cancel-battle="' + esc(b._id) + '">キャンセルして100 CC戻す</button>';
     }else if(b.status === "settled" || b.status === "completed"){
       var result = myStars > otherStars
@@ -6655,7 +6641,7 @@ function renderBattleLists(){
       if(mine && b.status === "settled" && !b.fromApplied && myStars >= otherStars)
         result += "（反映中…）";
       body = '<p class="status"><b>' + esc(result) + "</b></p>"
-        + battleVsHtml("自分", myIds, myStars, otherName, otherIds, otherStars, false);
+        + battleVsHtml("挑戦した人：" + fromName, b.fromCardIds, fromStars, "受けた人：" + toName, b.toCardIds, toStars, false);
       if(mine && b.status === "settled" && !b.fromApplied)
         actions = '<button type="button" class="gold" data-claim-battle="' + esc(b._id) + '">'
           + (myStars > otherStars ? "200 CCを受け取る" : myStars === otherStars ? "100 CCを受け取る" : "結果を確定する")
@@ -6693,9 +6679,10 @@ function renderBattleLists(){
       if(!battle) return;
       var mine = battle.fromUid === currentUser.uid;
       startBattleOpening({kind:"friend", replay:true, packId:battle.packId,
-        oppName: mine ? (battle.toName || profileName(battle.toUid)) : (battle.fromName || profileName(battle.fromUid)),
-        myIds: mine ? battle.fromCardIds : battle.toCardIds,
-        oppIds: mine ? battle.toCardIds : battle.fromCardIds});
+        viewer: mine ? "from" : "to",
+        fromName: battle.fromName || profileName(battle.fromUid),
+        toName: battle.toName || profileName(battle.toUid),
+        fromIds: battle.fromCardIds, toIds: battle.toCardIds});
     });
   });
   out.querySelectorAll("[data-claim-battle]").forEach(function(btn){
@@ -6771,9 +6758,10 @@ $("battleForm").addEventListener("submit", function(e){
     btn.disabled = false;
     battleMessage("");
     rerenderAfterDataChange();
-    /* 保存できてから、自分のパックを実際に開封する */
-    startBattleOpening({kind:"challenge", packId:packId, oppName:profileName(toUid),
-      myIds:myIds, oppIds:null});
+    /* 保存できてから、挑戦した自分のパックを実際に開封する */
+    startBattleOpening({kind:"challenge", packId:packId, viewer:"from",
+      fromName:(myProfile.name || "プレイヤー"), toName:profileName(toUid),
+      fromIds:myIds, toIds:null});
   }).catch(function(err){
     btn.disabled = false;
     state.coins += BATTLE_ENTRY;
@@ -6811,9 +6799,11 @@ function acceptBattle(id){
     var otherName = battle.fromName || profileName(battle.fromUid);
     battleMessage("");
     rerenderAfterDataChange();
-    /* 決着を保存してから、自分のパック→相手のパックの順に開封する */
-    startBattleOpening({kind:"accept", packId:battle.packId, oppName:otherName,
-      myIds:myIds, oppIds:battle.fromCardIds});
+    /* 決着を保存してから、挑戦した人のパック→受けた自分のパックの順に開封する
+       （挑戦した人が決着後に見る表示とまったく同じ） */
+    startBattleOpening({kind:"accept", packId:battle.packId, viewer:"to",
+      fromName:otherName, toName:(myProfile.name || "プレイヤー"),
+      fromIds:battle.fromCardIds, toIds:myIds});
   }).catch(function(err){
     state.coins -= delta;
     try{ localStorage.setItem(SAVE_KEY, JSON.stringify(currentSaveData())); }catch(e){}
@@ -6883,15 +6873,17 @@ function applyBattleSettlement(battle){
       battleMessage(otherName + " が対戦を断ったので、100 CC戻ってきたよ。");
       notice("パック対戦の100 CCが戻ってきたよ。");
     }else{
-      battleMessage(otherName + " が対戦を受けたよ！履歴から相手のパックを開封して見よう。");
+      battleMessage(otherName + " が対戦を受けたよ！履歴から2人分のパックを開封して見よう。");
       notice(otherName + " とのパック対戦が決着したよ！");
     }
     rerenderAfterDataChange();
     if(view === "battle" && battle.status === "settled"){
-      /* 対戦画面で待っていたら、そのまま相手のパックを開封して勝敗を見る */
+      /* 対戦画面で待っていたら、受けた人が見たのと同じ順番・同じ表示で
+         挑戦した自分のパック→受けた人のパックを開封して勝敗を見る */
       battleMessage("");
-      startBattleOpening({kind:"accept", stage:"opp", packId:battle.packId,
-        oppName:otherName, myIds:battle.fromCardIds, oppIds:battle.toCardIds});
+      startBattleOpening({kind:"accept", packId:battle.packId, viewer:"from",
+        fromName:(battle.fromName || (myProfile && myProfile.name) || "プレイヤー"),
+        toName:otherName, fromIds:battle.fromCardIds, toIds:battle.toCardIds});
     }else if(view === "battle") renderBattle();
   }).catch(function(err){
     delete applyingBattles[battle._id];
@@ -6916,12 +6908,12 @@ function renderCpuBattleResult(){
         + esc(battlePackName(r.packId)) + "・自分★" + r.myStars + " 対 CPU★" + r.cpuStars + "</small></div>"
       : '<div class="battle-result">引き分け！100 CC戻ったよ<small>'
         + esc(battlePackName(r.packId)) + "・自分★" + r.myStars + " 対 CPU★" + r.cpuStars + "</small></div>";
-  el.innerHTML = battleVsHtml("自分", r.myIds, r.myStars, "CPU", r.cpuIds, r.cpuStars, false) + result
+  el.innerHTML = battleVsHtml("挑戦した人：自分", r.myIds, r.myStars, "相手：CPU", r.cpuIds, r.cpuStars, false) + result
     + '<div class="social-btns" style="margin-top:10px"><button type="button" id="cpuBattleReplayBtn">開封をもう一度見る</button></div>';
   var replayBtn = $("cpuBattleReplayBtn");
   if(replayBtn) replayBtn.addEventListener("click", function(){
-    startBattleOpening({kind:"cpu", replay:true, packId:r.packId, oppName:"CPU",
-      myIds:r.myIds, oppIds:r.cpuIds});
+    startBattleOpening({kind:"cpu", replay:true, packId:r.packId, viewer:"from",
+      fromName:"自分", toName:"CPU", fromIds:r.myIds, toIds:r.cpuIds});
   });
 }
 $("cpuBattleForm").addEventListener("submit", function(e){
@@ -6942,8 +6934,9 @@ $("cpuBattleForm").addEventListener("submit", function(e){
   cpuBattleResult = {packId:packId, myIds:myIds, cpuIds:cpuIds, myStars:myStars, cpuStars:cpuStars};
   saveProgress();
   battleMessage("");
-  /* CCを確定してから、自分のパック→CPUのパックの順に実際に開封する */
-  startBattleOpening({kind:"cpu", packId:packId, oppName:"CPU", myIds:myIds, oppIds:cpuIds});
+  /* CCを確定してから、挑戦した自分のパック→CPUのパックの順に実際に開封する */
+  startBattleOpening({kind:"cpu", packId:packId, viewer:"from",
+    fromName:"自分", toName:"CPU", fromIds:myIds, toIds:cpuIds});
 });
 
 
