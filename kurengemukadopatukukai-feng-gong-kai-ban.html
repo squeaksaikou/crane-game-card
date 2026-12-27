@@ -122,7 +122,7 @@ h1{font-size:clamp(22px,5vw,30px);margin:0;line-height:1.25;font-weight:800}
 .cc-guide-primary:active{transform:scale(.98)}
 .cc-guide-close{position:absolute;top:6px;right:6px;border:none;background:none;color:var(--dim);
   font-size:20px;line-height:1;width:40px;height:40px;padding:0}
-/* 不具合報告フォームはメニューの一番上で見つけやすく */
+/* 不具合報告フォームは「その他」の上の方で見つけやすく */
 .form-link.report-link{border:2px solid var(--accent);
   background:radial-gradient(420px 200px at 100% 0%,rgba(255,79,163,.16),transparent 65%),var(--surface)}
 .sizes{display:flex;gap:8px;margin-top:12px}
@@ -458,20 +458,20 @@ main{padding-bottom:calc(104px + max(env(safe-area-inset-bottom,0px), var(--bott
   -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
   border-top:1.5px solid var(--border);
   padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))}
-.bottom-nav .nav-inner{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(9,1fr);gap:1px;padding:8px 4px 6px}
+.bottom-nav .nav-inner{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr);gap:2px;padding:8px 6px 6px}
 .bottom-nav button{position:relative;border:none;background:none;border-radius:16px;padding:7px 2px 6px;
   display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--dim);
-  font-weight:800;font-size:10px;line-height:1.2;min-height:58px;white-space:nowrap}
-.bottom-nav button svg{width:22px;height:22px}
+  font-weight:800;font-size:11.5px;line-height:1.2;min-height:60px;white-space:nowrap}
+.bottom-nav button svg{width:23px;height:23px}
 .bottom-nav button[aria-selected="true"]{color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent2));
   box-shadow:0 8px 18px rgba(160,40,150,.35)}
 .nav-badge{position:absolute;top:4px;right:calc(50% - 24px);min-width:20px;height:20px;padding:0 5px;
   border-radius:999px;background:#ffd23f;color:#4a3200;font-size:12px;font-weight:800;
   display:flex;align-items:center;justify-content:center;box-shadow:0 3px 8px rgba(0,0,0,.25)}
 @media(max-width:520px){
-  .bottom-nav .nav-inner{padding:8px 2px 6px;gap:0}
-  .bottom-nav button{font-size:9.5px;padding:7px 0 6px;border-radius:13px}
-  .bottom-nav button svg{width:20px;height:20px}
+  .bottom-nav .nav-inner{padding:8px 4px 6px;gap:1px}
+  .bottom-nav button{font-size:11px;padding:7px 0 6px;border-radius:14px}
+  .bottom-nav button svg{width:22px;height:22px}
   .nav-badge{right:calc(50% - 21px)}
 }
 .menu-action{width:100%;text-align:left;border:1.5px dashed var(--border);background:var(--surface);
@@ -479,6 +479,35 @@ main{padding-bottom:calc(104px + max(env(safe-area-inset-bottom,0px), var(--bott
 .menu-action small{display:block;font-weight:700;margin-top:2px}
 .howto{margin:10px 0 0;padding-left:1.3em;font-weight:700;line-height:1.9;color:var(--dim)}
 .howto b{color:var(--text)}
+/* ---- 「その他」の機能一覧（下ナビにない機能はここにまとめる） ---- */
+.hub-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.hub-item{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px;
+  text-align:left;border:1.5px solid var(--border);background:var(--bg);color:var(--text);
+  border-radius:18px;padding:14px;font:inherit;font-weight:800;font-size:16px;line-height:1.35;min-height:104px}
+.hub-item small{color:var(--dim);font-weight:700;font-size:12.5px;line-height:1.55}
+.hub-item:active{transform:scale(.98)}
+.hub-ico{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;margin-bottom:2px}
+.hub-ico svg{width:22px;height:22px}
+.hub-ico.bgm{background:linear-gradient(135deg,#f5b301,#ff8a00);box-shadow:0 6px 14px rgba(245,179,1,.45)}
+.hub-ico.battle{background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 6px 14px rgba(160,40,150,.4)}
+.hub-ico.board{background:linear-gradient(135deg,#0e7c86,#22b8f0);box-shadow:0 6px 14px rgba(34,184,240,.4)}
+.hub-ico.mission{background:linear-gradient(135deg,#e63b5f,#ff7a45);box-shadow:0 6px 14px rgba(230,59,95,.4)}
+.hub-ico.cc{background:linear-gradient(135deg,#0e7c3e,#3ddc84);box-shadow:0 6px 14px rgba(14,124,62,.4)}
+.hub-ico.item{background:linear-gradient(135deg,#7a3cff,#22b8f0);box-shadow:0 6px 14px rgba(122,60,255,.4)}
+.hub-badge{position:absolute;top:10px;right:10px;min-width:22px;height:22px;padding:0 6px;border-radius:999px;
+  background:#ffd23f;color:#4a3200;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 3px 8px rgba(0,0,0,.25)}
+/* ---- 「毎日」上部のジャンプボタン ---- */
+.daily-jumps{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.daily-jumps button{border-radius:999px;padding:11px 18px;border:1.5px solid var(--border);
+  background:var(--surface);color:var(--text);font:inherit;font-weight:800;font-size:14.5px}
+.daily-jumps button:active{transform:scale(.97)}
+.daily-jumps .jump-bgm{border:none;color:#4a3200;background:linear-gradient(90deg,#f5b301,#ffd23f);
+  box-shadow:0 8px 18px rgba(245,179,1,.45)}
+#dailyBonusPanel,#bgmQuizPanel,#missionPanel,#boardPanel,#friendsGuest{scroll-margin-top:92px}
+.panel-flash{animation:panelFlash 1.8s ease}
+@keyframes panelFlash{0%{box-shadow:0 0 0 4px var(--gold),0 12px 30px rgba(245,179,1,.55)}
+  100%{box-shadow:0 0 0 0 transparent}}
 /* ---- はじめての人向けの簡単な遊び方（パック画面） ---- */
 .packs-head{display:flex;align-items:flex-start;gap:12px}
 .packs-head>div{flex:1;min-width:0}
@@ -568,7 +597,7 @@ a.app-btn{display:flex;align-items:center;justify-content:center;gap:9px;text-de
   background:linear-gradient(90deg,var(--accent),var(--accent2),#ffd23f);transition:width .25s ease}
 #loadingScreen .load-text{margin:12px 0 0;font-weight:800;font-size:15px;opacity:.92}
 #loadingScreen .load-hint{margin:6px 0 0;font-weight:700;font-size:12px;opacity:.65}
-/* ---- メニューのアプリ欄 ---- */
+/* ---- 「その他」のアプリ欄 ---- */
 .app-btn{width:100%;margin-top:12px;border:none;border-radius:999px;padding:14px;font-size:16px;font-weight:800;color:#fff;
   background:linear-gradient(90deg,var(--accent),var(--accent2));box-shadow:0 10px 22px rgba(160,40,150,.35)}
 .app-btn:active{transform:scale(.98)}
@@ -805,6 +834,10 @@ a.app-btn{display:flex;align-items:center;justify-content:center;gap:9px;text-de
   background:#e63b5f;color:#fff;font-size:12px;font-weight:800;align-items:center;justify-content:center}
 
 /* ---- BGMクイズ ---- */
+.quiz-panel{border:2px solid var(--gold);
+  background:radial-gradient(420px 200px at 100% 0%,rgba(245,179,1,.22),transparent 65%),
+    radial-gradient(420px 220px at 0% 100%,rgba(255,79,163,.12),transparent 65%),var(--surface);
+  box-shadow:0 12px 26px rgba(245,179,1,.28)}
 .quiz-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .quiz-choices{display:grid;gap:10px;margin-top:14px}
 @media(min-width:560px){.quiz-choices{grid-template-columns:1fr 1fr}}
@@ -911,7 +944,7 @@ a.app-btn{display:flex;align-items:center;justify-content:center;gap:9px;text-de
     <span class="logo-main" aria-hidden="true"><i>ク</i><i>レ</i><i>カ</i><i>ド</i><i>！</i></span>
     <span class="logo-sub" aria-hidden="true">クレーンゲームカードパック開封</span>
   </p>
-  <span class="ver" id="loadingVer">Ver.1.7.72</span>
+  <span class="ver" id="loadingVer">Ver.1.7.74</span>
   <div class="load-bar" role="progressbar" aria-label="ロードの進み具合" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="loadBar"><div id="loadFill"></div></div>
   <p class="load-text" id="loadText">ロード中… 0%</p>
   <p class="load-hint">タップでスキップ</p>
@@ -1109,7 +1142,12 @@ a.app-btn{display:flex;align-items:center;justify-content:center;gap:9px;text-de
       <h1>毎日ポイント</h1>
       <p class="sub">毎日ポイントとミッションとBGMクイズで、Crane Coin（CC）を貯めよう</p>
     </div>
-    <section class="panel daily" aria-label="デイリーボーナス">
+    <div class="daily-jumps" role="group" aria-label="この画面の機能へ移動">
+      <button type="button" data-jump="dailyBonusPanel">デイリーボーナス</button>
+      <button type="button" class="jump-bgm" data-jump="bgmQuizPanel">♪ BGMクイズ</button>
+      <button type="button" data-jump="missionPanel">ミッション</button>
+    </div>
+    <section class="panel daily" id="dailyBonusPanel" aria-label="デイリーボーナス">
       <div class="daily-top">
         <div>
           <div style="font-weight:800">デイリーボーナス</div>
@@ -1123,17 +1161,8 @@ a.app-btn{display:flex;align-items:center;justify-content:center;gap:9px;text-de
       <button type="button" class="claim" id="claimBtn">今日のポイントを受け取る　+100CC</button>
       <p class="small-note" id="dailyNote">ログインしなくても遊べるよ。ログインすると、集めたカード・CC・連続記録がアカウントに同期されるよ。</p>
     </section>
-    <section class="panel" aria-label="ミッション">
-      <div class="mission-head">
-        <h2>ミッション</h2>
-        <span class="mission-count" id="missionCount"></span>
-      </div>
-      <p class="status">パックを開けたり、カードを集めたりすると進むよ。達成したら報酬のCrane Coin（CC）を受け取ろう！</p>
-      <p class="mission-ready-note" id="missionReadyNote" role="status" hidden></p>
-      <div class="mission-list" id="missionList"></div>
-    </section>
-    <section class="panel" aria-label="BGMクイズ">
-      <h2 style="margin-top:0">BGMクイズ</h2>
+    <section class="panel quiz-panel" id="bgmQuizPanel" aria-label="BGMクイズ">
+      <h2 style="margin-top:0">♪ BGMクイズ</h2>
       <p class="status">筐体のBGMを聞いて、どの筐体か4択で当てよう。正解で<b>+10 CC</b>、1日10問まで挑戦できるよ（もらえるのは1日最大100 CCまで）。同じ曲を使う筐体は、まとめて1つの選択肢になっているよ。</p>
       <p class="status" id="seQuizStatus" role="status"></p>
       <div class="quiz-actions">
@@ -1142,6 +1171,15 @@ a.app-btn{display:flex;align-items:center;justify-content:center;gap:9px;text-de
       </div>
       <div class="quiz-choices" id="seQuizChoices"></div>
       <p class="quiz-msg" id="seQuizMsg" role="status" hidden></p>
+    </section>
+    <section class="panel" id="missionPanel" aria-label="ミッション">
+      <div class="mission-head">
+        <h2>ミッション</h2>
+        <span class="mission-count" id="missionCount"></span>
+      </div>
+      <p class="status">パックを開けたり、カードを集めたりすると進むよ。達成したら報酬のCrane Coin（CC）を受け取ろう！</p>
+      <p class="mission-ready-note" id="missionReadyNote" role="status" hidden></p>
+      <div class="mission-list" id="missionList"></div>
     </section>
     <section class="panel" aria-label="Crane Coin（CC）の貯め方">
       <h2 style="margin-top:0">Crane Coin（CC）の貯め方</h2>
@@ -1153,7 +1191,7 @@ a.app-btn{display:flex;align-items:center;justify-content:center;gap:9px;text-de
         <li><span>BGMクイズに正解する（1日10問まで）</span><b>+10 CC</b></li>
         <li><span>パック対戦に勝つ（挑戦は100 CC）</span><b>+200 CC</b></li>
       </ul>
-      <p class="status">貯めたCCで、10枚パック（100 CC）・50枚パック（450 CC）・100枚パック（800 CC）が引けるよ。まとめ買いほど1枚あたりがお得だよ。アイテムショップで便利アイテムも買えるよ。</p>
+      <p class="status">貯めたCCで、10枚パック（100 CC）・50枚パック（450 CC）・100枚パック（800 CC）が引けるよ。まとめ買いほど1枚あたりがお得だよ。「その他」のアイテムショップで便利アイテムも買えるよ。</p>
     </section>
   </section>
 
@@ -1199,7 +1237,7 @@ a.app-btn{display:flex;align-items:center;justify-content:center;gap:9px;text-de
     </div>
     <section class="panel" id="friendsGuest" aria-label="ログイン案内">
       <h2 style="margin-top:0">ログインすると使えるよ</h2>
-      <p class="status">フレンド・DM・交換掲示板・カード交換・CCプレゼント・フレンドとのパック対戦は、メールでログインした人同士の機能だよ。交換掲示板では「このカード欲しい／あげられる」を出して交換相手を探せるよ。ログインしなくてもパック開封や図鑑、BGMクイズ、CPUとのパック対戦は今まで通り遊べるよ。</p>
+      <p class="status">フレンド・DM・交換掲示板・カード交換・CCプレゼント・フレンドとのパック対戦は、メールでログインした人同士の機能だよ。交換掲示板では「このカード欲しい／あげられる」を出して交換相手を探せるよ。ログインしなくてもパック開封や図鑑、「毎日」のBGMクイズ、「その他」のCPUパック対戦は今まで通り遊べるよ。</p>
       <button type="button" class="app-btn" id="friendsLoginBtn">ログイン／登録する</button>
     </section>
     <div id="friendsMain" hidden>
@@ -1527,19 +1565,56 @@ a.app-btn{display:flex;align-items:center;justify-content:center;gap:9px;text-de
     </section>
   </section>
 
-  <!-- メニュー画面 -->
-  <section id="menuView" aria-label="メニュー" hidden>
+  <!-- その他画面 -->
+  <section id="menuView" aria-label="その他" hidden>
     <div class="view-head">
-      <h1>メニュー</h1>
+      <h1>その他</h1>
       <p class="sub" id="menuSub"></p>
     </div>
+    <section class="panel" aria-label="その他の機能">
+      <h2 style="margin-top:0">その他の機能</h2>
+      <p class="status">下のバーにない機能は、ここ「その他」にまとめたよ。タップですぐ開けるよ。</p>
+      <div class="hub-grid">
+        <button type="button" class="hub-item" id="menuQuizBtn">
+          <span class="hub-ico bgm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span>
+          BGMクイズ
+          <small>筐体のBGMを聞いて当てる。正解で+10 CC（1日10問まで）</small>
+        </button>
+        <button type="button" class="hub-item" id="menuBattleBtn">
+          <span class="hub-ico battle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5 12 12 5 20.5"/><path d="M19 3.5 12 12l7 8.5"/><circle cx="12" cy="12" r="2.2"/></svg></span>
+          パック対戦
+          <small>フレンドやCPUと勝負。勝てば200 CC</small>
+          <span class="hub-badge" id="menuBattleBadge" aria-hidden="true" hidden>!</span>
+        </button>
+        <button type="button" class="hub-item" id="menuBoardBtn">
+          <span class="hub-ico board"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5V3h6v1.5M9 10h6M9 14h6M9 18h4"/></svg></span>
+          交換掲示板
+          <small>欲しい／あげられるカードを出して交換相手を探す</small>
+        </button>
+        <button type="button" class="hub-item" id="menuMissionBtn">
+          <span class="hub-ico mission"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></span>
+          ミッション
+          <small>達成してCCの報酬を受け取る</small>
+        </button>
+        <button type="button" class="hub-item" id="menuCcBtn">
+          <span class="hub-ico cc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M15.2 9.2a4.2 4.2 0 1 0 0 5.6"/></svg></span>
+          CCShop
+          <small>CCの購入画面と、紹介コードの入力</small>
+        </button>
+        <button type="button" class="hub-item" id="menuItemBtn">
+          <span class="hub-ico item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5 5.4 4h13.2L20 9.5"/><path d="M4 9.5a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0"/><path d="M5.5 12.5V20h13v-7.5"/><path d="M9.5 20v-4.5h5V20"/></svg></span>
+          アイテムショップ
+          <small>CCで便利アイテムを買う</small>
+        </button>
+      </div>
+    </section>
     <a class="form-link report-link" href="https://forms.gle/X2EnAsFK8ANecXgD9" target="_blank" rel="noopener noreferrer" aria-label="不具合報告・意見・追加してほしい筐体のフォームを開く（新しいタブ）">
       <span>不具合報告・意見・追加してほしい筐体はこちら<small>バグを見つけたら、ここからフォームで教えてね！</small></span>
       <span class="go">フォームを開く ↗</span>
     </a>
     <section class="panel account-panel" id="accountPanel" aria-label="アカウント">
       <h2>アカウント</h2>
-      <p class="status">ログインは任意だよ。ログインしなくてもゲストで今まで通り遊べるよ。ログインすると、コレクション・CC・連続記録・アイテム・ミッション・お気に入りがアカウントに保存されて、別のブラウザや端末でも同じメールでログインすれば引き継げるよ。ログインすると、下の「フレンド」からフレンド申請・カード交換・CCプレゼントも、下の「DM」からフレンドとのDMも、下の「対戦」からフレンドとのパック対戦もできるよ。</p>
+      <p class="status">ログインは任意だよ。ログインしなくてもゲストで今まで通り遊べるよ。ログインすると、コレクション・CC・連続記録・アイテム・ミッション・お気に入りがアカウントに保存されて、別のブラウザや端末でも同じメールでログインすれば引き継げるよ。ログインすると、下の「フレンド」からフレンド申請・カード交換・CCプレゼントも、下の「DM」からフレンドとのDMも、「その他」の「パック対戦」からフレンドとのパック対戦もできるよ。</p>
       <p class="account-status" id="accountStatus" role="status">ゲストでプレイ中</p>
       <p class="sync-status" id="syncStatus" role="status">ログインすると自動で同期されるよ。</p>
       <div id="authForms">
@@ -1559,14 +1634,8 @@ a.app-btn{display:flex;align-items:center;justify-content:center;gap:9px;text-de
       <button type="button" class="app-btn gold" id="authLogoutBtn" hidden>ログアウトする</button>
       <p class="auth-msg" id="authMsg" role="status" hidden></p>
     </section>
-    <button type="button" class="menu-action shop" id="menuCcBtn">
-      CCShop<small>Crane Coin（CC）の購入画面と、紹介コードの入力はこちら</small>
-    </button>
-    <button type="button" class="menu-action shop" id="menuItemBtn">
-      アイテムショップ<small>CCで便利アイテムを買えるよ</small>
-    </button>
     <section class="panel" aria-label="アプリ">
-      <div class="ver-row"><span>クレカド！</span><span class="ver-pill" id="menuVer">Ver.1.7.72</span></div>
+      <div class="ver-row"><span>クレカド！</span><span class="ver-pill" id="menuVer">Ver.1.7.74</span></div>
       <p class="status">ホーム画面に追加すると、アプリみたいにアイコンから開けるよ。ダウンロードしたファイルは、ネットがなくても遊べるオフライン版だよ。</p>
       <button type="button" class="app-btn" id="installBtn">ホーム画面に追加する</button>
       <button type="button" class="app-btn gold" id="downloadBtn">オフライン版をダウンロード</button>
@@ -1599,13 +1668,13 @@ a.app-btn{display:flex;align-items:center;justify-content:center;gap:9px;text-de
         <li>欲しいカードは<b>パック</b>画面の<b>「指名してゲット」</b>で選んで、レア度に応じたCCでそのままもらえるよ。星5（UR）は250 CCで、星が1つ下がるごとに50 CCずつ安くなるよ（星4=200 CC・星3=150 CC・星2=100 CC・星1=50 CC）</li>
         <li><b>毎日</b>ポイントを受け取って、Crane Coin（CC）を貯めよう</li>
         <li><b>ミッション</b>を達成すると、報酬のCCがもらえるよ。進み具合は「毎日」で見られるよ</li>
-        <li><b>毎日</b>の<b>BGMクイズ</b>は、筐体のBGMを聞いてどの筐体か4択で当てるクイズだよ。正解で+10 CC、1日10問まで挑戦できるよ</li>
-        <li><b>CCShop</b>でCCの購入画面や紹介コード、<b>アイテム</b>ショップで便利アイテムが見られるよ</li>
+        <li><b>BGMクイズ</b>は下の<b>毎日</b>か<b>その他</b>から行けて、筐体のBGMを聞いてどの筐体か4択で当てるクイズだよ。正解で+10 CC、1日10問まで挑戦できるよ</li>
+        <li><b>その他</b>の<b>CCShop</b>でCCの購入画面や紹介コード、<b>アイテムショップ</b>で便利アイテムが見られるよ。「その他」には<b>交換掲示板</b>や<b>ミッション</b>への近道もあるよ</li>
         <li>パックの<b>「提供割合を見る」</b>で、レア度の出る確率が確認できるよ。図鑑では検索・並び替え・お気に入り（ハート）・コンプ率が見られるよ</li>
-        <li>開封結果は<b>「Xにシェア」</b>ボタンでXに投稿できるよ。開封結果やカードは<b>シェア画像</b>にして保存・共有もできるよ。機種変更のときは<b>メニューの引き継ぎコード</b>を使ってね</li>
+        <li>開封結果は<b>「Xにシェア」</b>ボタンでXに投稿できるよ。開封結果やカードは<b>シェア画像</b>にして保存・共有もできるよ。機種変更のときは<b>「その他」の引き継ぎコード</b>を使ってね</li>
         <li>画面上の<b>「ログイン／登録」</b>からメールでログインすると、コレクションやCCがアカウントに同期されて、別のブラウザでも引き継げるよ（ログインしなくても遊べるよ）</li>
         <li>ログインしたら<b>フレンド</b>で名前かコードで探して申請・承認すると、下の<b>DM</b>でメッセージしたり、ダブりカードの交換ができるよ。<b>交換掲示板</b>では「このカード欲しい／あげられる」を出して交換相手を探せて、フレンドなら投稿からそのまま交換を提案できるよ。フレンドには<b>CCプレゼント</b>で自分のCCを贈ることもできるよ（50〜500 CC、1日に贈れるのは合計1,000 CCまで）</li>
-        <li><b>対戦</b>のパック対戦は、挑戦費用100 CCで同じパックを10枚ずつ開けて、出たカードの星の合計が多い方が勝ち。勝つと200 CCもらえて（実質+100 CC）、負けると挑戦費用の100 CCがなくなるよ。引き分けは100 CC戻るよ。フレンドと対戦できて、相手がいないときやゲストのときはCPUと対戦できるよ。対戦では挑戦した人のパック→受けた人のパックの順に実際に開封して、2人とも同じ表示で見られて、めくるたびに星の合計が増えていくよ。対戦で出たカードは図鑑には入らないよ</li>
+        <li><b>その他</b>の<b>パック対戦</b>は、挑戦費用100 CCで同じパックを10枚ずつ開けて、出たカードの星の合計が多い方が勝ち。勝つと200 CCもらえて（実質+100 CC）、負けると挑戦費用の100 CCがなくなるよ。引き分けは100 CC戻るよ。フレンドと対戦できて、相手がいないときやゲストのときはCPUと対戦できるよ。対戦では挑戦した人のパック→受けた人のパックの順に実際に開封して、2人とも同じ表示で見られて、めくるたびに星の合計が増えていくよ。対戦で出たカードは図鑑には入らないよ</li>
         <li>終わった<b>対戦・CCプレゼント・カード交換の履歴</b>は、送った分も届いた分も、各画面の履歴から1件ずつでも全部まとめてでも消せるよ。長くなってきたら消してね（返事待ちや受け取り待ちなど、進行中のは消せないよ）</li>
       </ol>
       <p class="status">集めたカード・CC・連続記録はこのブラウザに保存されるよ。ログイン中はアカウントにも同期されるよ。サイトを離れても消えないから、安心して集めてね。</p>
@@ -1625,7 +1694,7 @@ a.app-btn{display:flex;align-items:center;justify-content:center;gap:9px;text-de
   <div class="nav-inner" role="tablist">
     <button type="button" role="tab" id="navPacks" aria-selected="true">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 21 7v10l-9 4.5L3 17V7z"/><path d="M3 7l9 4.5L21 7"/><path d="M12 11.5V21.5"/></svg>
-      パック
+      パック開封
     </button>
     <button type="button" role="tab" id="navDex" aria-selected="false">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>
@@ -1634,34 +1703,22 @@ a.app-btn{display:flex;align-items:center;justify-content:center;gap:9px;text-de
     <button type="button" role="tab" id="navDaily" aria-selected="false">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="m12 17.8-2.6-2.6a1.8 1.8 0 0 1 2.6-2.5 1.8 1.8 0 0 1 2.6 2.5z"/></svg>
       毎日
-      <span class="nav-badge" id="dailyBadge" hidden>!</span>
-    </button>
-    <button type="button" role="tab" id="navCcShop" aria-selected="false">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M15.2 9.2a4.2 4.2 0 1 0 0 5.6"/></svg>
-      CCShop
-    </button>
-    <button type="button" role="tab" id="navItemShop" aria-selected="false">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5 5.4 4h13.2L20 9.5"/><path d="M4 9.5a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0"/><path d="M5.5 12.5V20h13v-7.5"/><path d="M9.5 20v-4.5h5V20"/></svg>
-      アイテム
+      <span class="nav-badge" id="dailyBadge" aria-hidden="true" hidden>!</span>
     </button>
     <button type="button" role="tab" id="navFriends" aria-selected="false">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.6-3.2 3-5 6-5s5.4 1.8 6 5"/><circle cx="17.5" cy="9" r="2.6"/><path d="M16.5 15.2c2.4.3 4 1.9 4.5 4.3"/></svg>
       フレンド
-      <span class="nav-badge" id="friendsBadge" hidden>!</span>
+      <span class="nav-badge" id="friendsBadge" aria-hidden="true" hidden>!</span>
     </button>
     <button type="button" role="tab" id="navDm" aria-selected="false">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.3 11.5h.01M12 11.5h.01M15.7 11.5h.01" stroke-width="2.8"/></svg>
       DM
-      <span class="nav-badge" id="dmBadge" hidden>!</span>
+      <span class="nav-badge" id="dmBadge" aria-hidden="true" hidden>!</span>
     </button>
-    <button type="button" role="tab" id="navBattle" aria-selected="false">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5 12 12 5 20.5"/><path d="M19 3.5 12 12l7 8.5"/><circle cx="12" cy="12" r="2.2"/></svg>
-      対戦
-      <span class="nav-badge" id="navBattleBadge" hidden>!</span>
-    </button>
-    <button type="button" role="tab" id="navMenu" aria-selected="false">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      メニュー
+    <button type="button" role="tab" id="navMenu" aria-selected="false" aria-label="その他">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2.1"/><circle cx="12" cy="12" r="2.1"/><circle cx="19" cy="12" r="2.1"/></svg>
+      その他
+      <span class="nav-badge" id="menuBadge" aria-hidden="true" hidden>!</span>
     </button>
   </div>
 </nav>
@@ -1739,9 +1796,9 @@ a.app-btn{display:flex;align-items:center;justify-content:center;gap:9px;text-de
 <script>
 "use strict";
 /* バージョン。アップデートのたびにこの数字を増やす（例: 1.0.0 → 1.1.0 → 1.2.0）。
-   ロード画面・メニュー・ダウンロードファイル名に自動で出る。
-   data:application/javascript;base64,Lyog44Kv44Os44O844Oz44Ky44O844Og44Kr44O844OJ44OR44OD44Kv6ZaL5bCBIOOCquODleODqeOCpOODs+eUqCBTZXJ2aWNlIFdvcmtlcgogICBpbmRleC5odG1sIOOBqOWQjOOBmOWgtOaJgO+8iOODq+ODvOODiO+8ieOBq+e9ruOBj+OBk+OBqOOBp+ODmuODvOOCuOWFqOS9k+OCkuaLheW9k+OBp+OBjeOCi+OAggogICBHaXRIdWIgUGFnZXMg44G45LiK44GS44KL44Go44GN44KC44Or44O844OI44GuIHN3LmpzIOOCkuS4gOe3kuOBq+S4iuOBkuOCi+OBk+OBqOOAggogICDjgqLjg4Pjg5fjg4fjg7zjg4jjgZfjgZ/jgokgQVBQX1ZFUlNJT04g44Go5ZCI44KP44Gb44GmIENBQ0hFIOOBruaVsOWtl+OCguWil+OChOOBmeOAgiAqLwp2YXIgQ0FDSEUgPSAiY3JhbmUtY2FyZC12MS43LjcyIjsKdmFyIENPUkUgPSBbIi4vIiwgImluZGV4Lmh0bWwiLCAiYXNzZXRzL21hbmlmZXN0LndlYm1hbmlmZXN0IiwKICAiYXNzZXRzL2ljb24tMTkyLnBuZyIsICJhc3NldHMvaWNvbi01MTIucG5nIiwgImFzc2V0cy9pY29uLW1hc2thYmxlLTUxMi5wbmciLAogICJhc3NldHMvYXBwbGUtdG91Y2gtaWNvbi5wbmciLCAiYXNzZXRzL25pbmphLXNlLm00YSIsCiAgImFzc2V0cy9jcnlzdGFsLWN1YmUtc2UubTRhIiwKICAiYXNzZXRzL3Jha3VjaGFyZS1zZS5tNGEiLAogICJhc3NldHMvc2FsbHktc2UubTRhIiwKICAiYXNzZXRzL2ctY2F0Y2hlci1taW5pLWxpZ2h0LXNlLm00YSIsCiAgImFzc2V0cy9xY3JhbmUtc2UubTRhIiwKICAiYXNzZXRzL3RyaXBsZS1jcmFuZS1taW5pLXNlLm00YSJdOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJpbnN0YWxsIiwgZnVuY3Rpb24gKGUpIHsKICBlLndhaXRVbnRpbCgKICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7CiAgICAgIC8qIDHjgaTmrKDjgZHjgabjgoLjgqTjg7Pjgrnjg4jjg7zjg6voh6rkvZPjga/lpLHmlZfjgZXjgZvjgarjgYQgKi8KICAgICAgcmV0dXJuIFByb21pc2UuYWxsKENPUkUubWFwKGZ1bmN0aW9uICh1KSB7CiAgICAgICAgcmV0dXJuIGMuYWRkKHUpLmNhdGNoKGZ1bmN0aW9uICgpIHt9KTsKICAgICAgfSkpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLnNraXBXYWl0aW5nKCk7IH0pCiAgKTsKfSk7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImFjdGl2YXRlIiwgZnVuY3Rpb24gKGUpIHsKICBlLndhaXRVbnRpbCgKICAgIGNhY2hlcy5rZXlzKCkudGhlbihmdW5jdGlvbiAoa2V5cykgewogICAgICByZXR1cm4gUHJvbWlzZS5hbGwoa2V5cy5tYXAoZnVuY3Rpb24gKGspIHsKICAgICAgICByZXR1cm4gayA9PT0gQ0FDSEUgPyBudWxsIDogY2FjaGVzLmRlbGV0ZShrKTsKICAgICAgfSkpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLmNsaWVudHMuY2xhaW0oKTsgfSkKICApOwp9KTsKCi8qIOODmuODvOOCuOacrOS9k++8iEhUTUzvvInjga/jg43jg4Pjg4jlhKrlhYjvvJrjgqLjg4Pjg5fjg4fjg7zjg4jjgYzjgZnjgZDlj43mmKDjgZXjgozjgIEKICAg5Y+k44GE54mI77yI44OR44OD44Kv44GM44Kk44Op44K544OI6KGo56S644Gq44Gp77yJ44GM44Kt44Oj44OD44K344Ol44GL44KJ5Ye644Gm44GT44Gq44GE44CCCiAgIOODjeODg+ODiOOBjOOBquOBhOOBqOOBjeOBoOOBkeOCreODo+ODg+OCt+ODpeOBruODmuODvOOCuOOBp+mBiuOBueOCi+OAggogICDlhpnnnJ/jgarjganjga7jg5XjgqHjgqTjg6vjga/jgq3jg6Pjg4Pjgrfjg6XlhKrlhYjjgafpgJ/jgY/ooajnpLrjgZfjgIHoo4/jgafmnIDmlrDjgavmm7TmlrDjgZnjgovjgIIgKi8Kc2VsZi5hZGRFdmVudExpc3RlbmVyKCJmZXRjaCIsIGZ1bmN0aW9uIChlKSB7CiAgaWYgKGUucmVxdWVzdC5tZXRob2QgIT09ICJHRVQiKSByZXR1cm47CiAgdmFyIHVybCA9IG5ldyBVUkwoZS5yZXF1ZXN0LnVybCk7CiAgaWYgKHVybC5vcmlnaW4gIT09IHNlbGYubG9jYXRpb24ub3JpZ2luKSByZXR1cm47CiAgdmFyIGlzUGFnZSA9IGUucmVxdWVzdC5tb2RlID09PSAibmF2aWdhdGUiIHx8CiAgICAvXC5odG1sJC8udGVzdCh1cmwucGF0aG5hbWUpIHx8IC9cLyQvLnRlc3QodXJsLnBhdGhuYW1lKTsKICBpZiAoaXNQYWdlKSB7CiAgICBlLnJlc3BvbmRXaXRoKAogICAgICBmZXRjaChlLnJlcXVlc3QpLnRoZW4oZnVuY3Rpb24gKHJlcykgewogICAgICAgIGlmIChyZXMgJiYgcmVzLm9rKSB7CiAgICAgICAgICB2YXIgY29weSA9IHJlcy5jbG9uZSgpOwogICAgICAgICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGMpIHsgYy5wdXQoZS5yZXF1ZXN0LCBjb3B5KTsgfSk7CiAgICAgICAgfQogICAgICAgIHJldHVybiByZXM7CiAgICAgIH0pLmNhdGNoKGZ1bmN0aW9uICgpIHsKICAgICAgICByZXR1cm4gY2FjaGVzLm1hdGNoKGUucmVxdWVzdCwgeyBpZ25vcmVTZWFyY2g6IHRydWUgfSkKICAgICAgICAgIC50aGVuKGZ1bmN0aW9uIChoaXQpIHsgcmV0dXJuIGhpdCB8fCBjYWNoZXMubWF0Y2goImluZGV4Lmh0bWwiKTsgfSk7CiAgICAgIH0pCiAgICApOwogICAgcmV0dXJuOwogIH0KICBlLnJlc3BvbmRXaXRoKAogICAgY2FjaGVzLm1hdGNoKGUucmVxdWVzdCwgeyBpZ25vcmVTZWFyY2g6IHRydWUgfSkudGhlbihmdW5jdGlvbiAoaGl0KSB7CiAgICAgIHZhciBuZXR3b3JrID0gZmV0Y2goZS5yZXF1ZXN0KS50aGVuKGZ1bmN0aW9uIChyZXMpIHsKICAgICAgICBpZiAocmVzICYmIHJlcy5vaykgewogICAgICAgICAgdmFyIGNvcHkgPSByZXMuY2xvbmUoKTsKICAgICAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7IGMucHV0KGUucmVxdWVzdCwgY29weSk7IH0pOwogICAgICAgIH0KICAgICAgICByZXR1cm4gcmVzOwogICAgICB9KS5jYXRjaChmdW5jdGlvbiAoKSB7IHJldHVybiBoaXQ7IH0pOwogICAgICByZXR1cm4gaGl0IHx8IG5ldHdvcms7CiAgICB9KQogICk7Cn0pOwo= とルートの sw.js の CACHE の数字も合わせて増やすこと。 */
-var APP_VERSION = "1.7.72";
+   ロード画面・その他・ダウンロードファイル名に自動で出る。
+   data:application/javascript;base64,Lyog44Kv44Os44O844Oz44Ky44O844Og44Kr44O844OJ44OR44OD44Kv6ZaL5bCBIOOCquODleODqeOCpOODs+eUqCBTZXJ2aWNlIFdvcmtlcgogICBpbmRleC5odG1sIOOBqOWQjOOBmOWgtOaJgO+8iOODq+ODvOODiO+8ieOBq+e9ruOBj+OBk+OBqOOBp+ODmuODvOOCuOWFqOS9k+OCkuaLheW9k+OBp+OBjeOCi+OAggogICBHaXRIdWIgUGFnZXMg44G45LiK44GS44KL44Go44GN44KC44Or44O844OI44GuIHN3LmpzIOOCkuS4gOe3kuOBq+S4iuOBkuOCi+OBk+OBqOOAggogICDjgqLjg4Pjg5fjg4fjg7zjg4jjgZfjgZ/jgokgQVBQX1ZFUlNJT04g44Go5ZCI44KP44Gb44GmIENBQ0hFIOOBruaVsOWtl+OCguWil+OChOOBmeOAgiAqLwp2YXIgQ0FDSEUgPSAiY3JhbmUtY2FyZC12MS43Ljc0IjsKdmFyIENPUkUgPSBbIi4vIiwgImluZGV4Lmh0bWwiLCAiYXNzZXRzL21hbmlmZXN0LndlYm1hbmlmZXN0IiwKICAiYXNzZXRzL2ljb24tMTkyLnBuZyIsICJhc3NldHMvaWNvbi01MTIucG5nIiwgImFzc2V0cy9pY29uLW1hc2thYmxlLTUxMi5wbmciLAogICJhc3NldHMvYXBwbGUtdG91Y2gtaWNvbi5wbmciLCAiYXNzZXRzL25pbmphLXNlLm00YSIsCiAgImFzc2V0cy9jcnlzdGFsLWN1YmUtc2UubTRhIiwKICAiYXNzZXRzL3Jha3VjaGFyZS1zZS5tNGEiLAogICJhc3NldHMvc2FsbHktc2UubTRhIiwKICAiYXNzZXRzL2ctY2F0Y2hlci1taW5pLWxpZ2h0LXNlLm00YSIsCiAgImFzc2V0cy9xY3JhbmUtc2UubTRhIiwKICAiYXNzZXRzL3RyaXBsZS1jcmFuZS1taW5pLXNlLm00YSJdOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJpbnN0YWxsIiwgZnVuY3Rpb24gKGUpIHsKICBlLndhaXRVbnRpbCgKICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7CiAgICAgIC8qIDHjgaTmrKDjgZHjgabjgoLjgqTjg7Pjgrnjg4jjg7zjg6voh6rkvZPjga/lpLHmlZfjgZXjgZvjgarjgYQgKi8KICAgICAgcmV0dXJuIFByb21pc2UuYWxsKENPUkUubWFwKGZ1bmN0aW9uICh1KSB7CiAgICAgICAgcmV0dXJuIGMuYWRkKHUpLmNhdGNoKGZ1bmN0aW9uICgpIHt9KTsKICAgICAgfSkpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLnNraXBXYWl0aW5nKCk7IH0pCiAgKTsKfSk7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImFjdGl2YXRlIiwgZnVuY3Rpb24gKGUpIHsKICBlLndhaXRVbnRpbCgKICAgIGNhY2hlcy5rZXlzKCkudGhlbihmdW5jdGlvbiAoa2V5cykgewogICAgICByZXR1cm4gUHJvbWlzZS5hbGwoa2V5cy5tYXAoZnVuY3Rpb24gKGspIHsKICAgICAgICByZXR1cm4gayA9PT0gQ0FDSEUgPyBudWxsIDogY2FjaGVzLmRlbGV0ZShrKTsKICAgICAgfSkpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLmNsaWVudHMuY2xhaW0oKTsgfSkKICApOwp9KTsKCi8qIOODmuODvOOCuOacrOS9k++8iEhUTUzvvInjga/jg43jg4Pjg4jlhKrlhYjvvJrjgqLjg4Pjg5fjg4fjg7zjg4jjgYzjgZnjgZDlj43mmKDjgZXjgozjgIEKICAg5Y+k44GE54mI77yI44OR44OD44Kv44GM44Kk44Op44K544OI6KGo56S644Gq44Gp77yJ44GM44Kt44Oj44OD44K344Ol44GL44KJ5Ye644Gm44GT44Gq44GE44CCCiAgIOODjeODg+ODiOOBjOOBquOBhOOBqOOBjeOBoOOBkeOCreODo+ODg+OCt+ODpeOBruODmuODvOOCuOOBp+mBiuOBueOCi+OAggogICDlhpnnnJ/jgarjganjga7jg5XjgqHjgqTjg6vjga/jgq3jg6Pjg4Pjgrfjg6XlhKrlhYjjgafpgJ/jgY/ooajnpLrjgZfjgIHoo4/jgafmnIDmlrDjgavmm7TmlrDjgZnjgovjgIIgKi8Kc2VsZi5hZGRFdmVudExpc3RlbmVyKCJmZXRjaCIsIGZ1bmN0aW9uIChlKSB7CiAgaWYgKGUucmVxdWVzdC5tZXRob2QgIT09ICJHRVQiKSByZXR1cm47CiAgdmFyIHVybCA9IG5ldyBVUkwoZS5yZXF1ZXN0LnVybCk7CiAgaWYgKHVybC5vcmlnaW4gIT09IHNlbGYubG9jYXRpb24ub3JpZ2luKSByZXR1cm47CiAgdmFyIGlzUGFnZSA9IGUucmVxdWVzdC5tb2RlID09PSAibmF2aWdhdGUiIHx8CiAgICAvXC5odG1sJC8udGVzdCh1cmwucGF0aG5hbWUpIHx8IC9cLyQvLnRlc3QodXJsLnBhdGhuYW1lKTsKICBpZiAoaXNQYWdlKSB7CiAgICBlLnJlc3BvbmRXaXRoKAogICAgICBmZXRjaChlLnJlcXVlc3QpLnRoZW4oZnVuY3Rpb24gKHJlcykgewogICAgICAgIGlmIChyZXMgJiYgcmVzLm9rKSB7CiAgICAgICAgICB2YXIgY29weSA9IHJlcy5jbG9uZSgpOwogICAgICAgICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGMpIHsgYy5wdXQoZS5yZXF1ZXN0LCBjb3B5KTsgfSk7CiAgICAgICAgfQogICAgICAgIHJldHVybiByZXM7CiAgICAgIH0pLmNhdGNoKGZ1bmN0aW9uICgpIHsKICAgICAgICByZXR1cm4gY2FjaGVzLm1hdGNoKGUucmVxdWVzdCwgeyBpZ25vcmVTZWFyY2g6IHRydWUgfSkKICAgICAgICAgIC50aGVuKGZ1bmN0aW9uIChoaXQpIHsgcmV0dXJuIGhpdCB8fCBjYWNoZXMubWF0Y2goImluZGV4Lmh0bWwiKTsgfSk7CiAgICAgIH0pCiAgICApOwogICAgcmV0dXJuOwogIH0KICBlLnJlc3BvbmRXaXRoKAogICAgY2FjaGVzLm1hdGNoKGUucmVxdWVzdCwgeyBpZ25vcmVTZWFyY2g6IHRydWUgfSkudGhlbihmdW5jdGlvbiAoaGl0KSB7CiAgICAgIHZhciBuZXR3b3JrID0gZmV0Y2goZS5yZXF1ZXN0KS50aGVuKGZ1bmN0aW9uIChyZXMpIHsKICAgICAgICBpZiAocmVzICYmIHJlcy5vaykgewogICAgICAgICAgdmFyIGNvcHkgPSByZXMuY2xvbmUoKTsKICAgICAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7IGMucHV0KGUucmVxdWVzdCwgY29weSk7IH0pOwogICAgICAgIH0KICAgICAgICByZXR1cm4gcmVzOwogICAgICB9KS5jYXRjaChmdW5jdGlvbiAoKSB7IHJldHVybiBoaXQ7IH0pOwogICAgICByZXR1cm4gaGl0IHx8IG5ldHdvcms7CiAgICB9KQogICk7Cn0pOwo= とルートの sw.js の CACHE の数字も合わせて増やすこと。 */
+var APP_VERSION = "1.7.74";
 var PACKS = [
   {id:"three", name:"3本爪パック", short:"3本爪", desc:"確率機の王道。デカクレαやジェミニ、みにっちゃシリーズ、minicle、Gキャッチャーミニライト、CLAW-mini、NailOne、ミニショップなど、3本爪の筐体が全部ここに入ってるよ。", accent:"#ff4fa3", accent2:"#22b8f0", claw:"3本爪", cover:"jp3-41"},
   {id:"two", name:"2本爪パック", short:"2本爪", desc:"実力機の世界。UFOキャッチャー7やカプリチオセサミ2、School Kidsなど。", accent:"#3ddc84", accent2:"#22b8f0", claw:"2本爪", cover:"two-03"},
@@ -2488,7 +2545,7 @@ if(!window.PointerEvent){
 
 /* ---- 効果音（パックを裂く音・カードをめくる音） ----
    音声ファイルは使わず、その場で合成する。タップのタイミングで鳴らすので
-   ブラウザの自動再生制限にも引っかからない。メニューでON/OFFできる。 */
+   ブラウザの自動再生制限にも引っかからない。「その他」でON/OFFできる。 */
 var audioCtx=null, noiseBuffer=null;
 function ensureAudio(){
   if(!state.soundOn)return null;
@@ -3120,12 +3177,10 @@ function showView(v){
   $("navPacks").setAttribute("aria-selected",v==="packs"||v==="opening"?"true":"false");
   $("navDex").setAttribute("aria-selected",v==="dex"?"true":"false");
   $("navDaily").setAttribute("aria-selected",v==="daily"?"true":"false");
-  $("navCcShop").setAttribute("aria-selected",v==="ccshop"?"true":"false");
-  $("navItemShop").setAttribute("aria-selected",v==="itemshop"?"true":"false");
   $("navFriends").setAttribute("aria-selected",v==="friends"?"true":"false");
   $("navDm").setAttribute("aria-selected",v==="dm"?"true":"false");
-  $("navBattle").setAttribute("aria-selected",v==="battle"?"true":"false");
-  $("navMenu").setAttribute("aria-selected",v==="menu"?"true":"false");
+  /* CCShop・アイテム・対戦は「その他」の中なので、その画面では「その他」を光らせる */
+  $("navMenu").setAttribute("aria-selected",(v==="menu"||v==="ccshop"||v==="itemshop"||v==="battle")?"true":"false");
   if(v==="packs")renderPacks();
   if(v==="dex"){
     renderDex();
@@ -4598,17 +4653,38 @@ $("guestLoginBtn").addEventListener("click",function(){
 });
 $("ccGuideDailyBtn").addEventListener("click",function(){showView("daily")});
 $("ccGuideCloseBtn").addEventListener("click",hideCcGuide);
+/* 目的のパネルまでスクロールして、少し光らせて場所を知らせる */
+function scrollToPanel(id){
+  var el=$(id); if(!el)return;
+  setTimeout(function(){
+    el.scrollIntoView({behavior:"smooth",block:"start"});
+    el.classList.remove("panel-flash"); void el.offsetWidth; el.classList.add("panel-flash");
+    setTimeout(function(){el.classList.remove("panel-flash")},1900);
+  },90);
+}
+function goToPanel(viewName,panelId){showView(viewName);scrollToPanel(panelId);}
 $("navPacks").addEventListener("click",function(){showView("packs")});
 $("navDex").addEventListener("click",function(){showView("dex")});
 $("navDaily").addEventListener("click",function(){showView("daily")});
-$("navCcShop").addEventListener("click",function(){showView("ccshop")});
-$("navItemShop").addEventListener("click",function(){showView("itemshop")});
-$("menuCcBtn").addEventListener("click",function(){showView("ccshop")});
-$("menuItemBtn").addEventListener("click",function(){showView("itemshop")});
 $("navFriends").addEventListener("click",function(){showView("friends")});
 $("navDm").addEventListener("click",function(){showView("dm")});
-$("navBattle").addEventListener("click",function(){showView("battle")});
 $("navMenu").addEventListener("click",function(){showView("menu")});
+/* 「その他」の機能一覧 */
+$("menuQuizBtn").addEventListener("click",function(){goToPanel("daily","bgmQuizPanel")});
+$("menuMissionBtn").addEventListener("click",function(){goToPanel("daily","missionPanel")});
+$("menuBattleBtn").addEventListener("click",function(){showView("battle")});
+$("menuBoardBtn").addEventListener("click",function(){
+  showView("friends");
+  var board=$("boardPanel");
+  if(board&&board.offsetParent!==null)scrollToPanel("boardPanel");
+  else scrollToPanel("friendsGuest");
+});
+$("menuCcBtn").addEventListener("click",function(){showView("ccshop")});
+$("menuItemBtn").addEventListener("click",function(){showView("itemshop")});
+/* 「毎日」上部のジャンプボタン */
+document.querySelectorAll("[data-jump]").forEach(function(b){
+  b.addEventListener("click",function(){scrollToPanel(b.getAttribute("data-jump"))});
+});
 $("claimBtn").addEventListener("click",function(){
   if(state.claimedToday)return;
   var missionsBefore=missionReadyList().map(function(m){return m.id});
@@ -5463,8 +5539,10 @@ function updateSocialBadge(){
   if(bb){ bb.hidden = pendingBattles === 0; bb.textContent = pendingBattles; }
   var db = $("dmBadge");
   if(db){ db.hidden = !(currentUser && unread > 0); db.textContent = unread > 9 ? "9+" : String(unread); }
-  var nb = $("navBattleBadge");
+  var nb = $("menuBadge");
   if(nb){ nb.hidden = !(currentUser && pendingBattles > 0); nb.textContent = pendingBattles > 9 ? "9+" : String(pendingBattles); }
+  var mb = $("menuBattleBadge");
+  if(mb){ mb.hidden = !(currentUser && pendingBattles > 0); mb.textContent = pendingBattles > 9 ? "9+" : String(pendingBattles); }
 }
 function tsMillis(v){
   if(!v) return 0;
@@ -8743,7 +8821,7 @@ $("downloadBtn").addEventListener("click", function(){
     var copyBtn = clone.querySelector("#transferCopyBtn");
     if(copyBtn) copyBtn.disabled = true;
     clone.querySelector("#navPacks").setAttribute("aria-selected", "true");
-    ["navDex", "navDaily", "navCcShop", "navItemShop", "navFriends", "navDm", "navBattle", "navMenu"].forEach(function(id){
+    ["navDex", "navDaily", "navFriends", "navDm", "navMenu"].forEach(function(id){
       clone.querySelector("#" + id).setAttribute("aria-selected", "false");
     });
     var dl = clone.querySelector("#downloadBtn");
