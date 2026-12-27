@@ -614,31 +614,6 @@ a.app-btn{display:flex;align-items:center;justify-content:center;gap:9px;text-de
   background:linear-gradient(90deg,var(--accent),var(--accent2));box-shadow:0 8px 18px rgba(160,40,150,.35)}
 .referral-form button:disabled{opacity:.5;box-shadow:none}
 .referral-msg{font-weight:800;font-size:14px;margin:10px 2px 0;line-height:1.6}
-/* ---- 12月25日 CCプレゼント企画 ---- */
-.campaign-banner{position:relative;display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:14px;
-  border:2px solid var(--gold);border-radius:20px;padding:14px 16px;
-  background:radial-gradient(420px 200px at 100% 0%,rgba(245,179,1,.26),transparent 65%),
-    radial-gradient(420px 220px at 0% 100%,rgba(200,30,58,.13),transparent 65%),var(--surface);
-  box-shadow:0 12px 26px rgba(245,179,1,.28)}
-.campaign-main{flex:1;min-width:min(280px,100%)}
-.campaign-title{margin:0;padding-right:34px;font-size:18px;font-weight:800;line-height:1.45}
-.campaign-pill{display:inline-block;vertical-align:2px;margin-right:8px;border-radius:999px;padding:3px 11px;
-  font-size:12.5px;font-weight:800;color:#fff;background:linear-gradient(90deg,#c81e3a,#0e7c3e)}
-.campaign-text{margin:6px 0 0;color:var(--dim);font-weight:700;font-size:13.5px;line-height:1.65}
-.campaign-text b{color:var(--text)}
-.campaign-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.campaign-actions a,.campaign-actions button{border-radius:999px;padding:11px 18px;font-weight:800;
-  font-size:14.5px;text-decoration:none;display:inline-flex;align-items:center;min-height:2.75rem}
-.campaign-x{background:#000;color:#fff;box-shadow:0 8px 18px rgba(0,0,0,.3)}
-.campaign-code{border:none;color:#4a3200;background:linear-gradient(90deg,#f5b301,#ffd23f);
-  box-shadow:0 8px 18px rgba(245,179,1,.45)}
-.campaign-actions a:active,.campaign-actions button:active{transform:scale(.98)}
-.campaign-close{position:absolute;top:6px;right:6px;border:none;background:none;color:var(--dim);
-  font-size:20px;line-height:1;width:40px;height:40px;padding:0!important}
-.present-panel{border:2px solid var(--gold);
-  background:radial-gradient(420px 200px at 100% 0%,rgba(245,179,1,.20),transparent 65%),
-    radial-gradient(420px 220px at 0% 100%,rgba(255,79,163,.12),transparent 65%),var(--surface)}
-.present-form input{text-transform:uppercase}
 .checkout-box{width:min(430px,100%);max-height:100%;overflow-y:auto;background:var(--surface);border:1.5px solid var(--border);
   border-radius:22px;padding:20px}
 .checkout-box h3{margin:0;font-size:20px}
@@ -829,6 +804,22 @@ a.app-btn{display:flex;align-items:center;justify-content:center;gap:9px;text-de
 .unread-dot{display:inline-flex;min-width:20px;height:20px;padding:0 5px;border-radius:999px;
   background:#e63b5f;color:#fff;font-size:12px;font-weight:800;align-items:center;justify-content:center}
 
+/* ---- BGMクイズ ---- */
+.quiz-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.quiz-choices{display:grid;gap:10px;margin-top:14px}
+@media(min-width:560px){.quiz-choices{grid-template-columns:1fr 1fr}}
+.quiz-choice{border:1.5px solid var(--border);border-radius:16px;padding:14px 16px;font:inherit;
+  font-weight:800;font-size:15.5px;background:var(--bg);color:var(--text);text-align:left;line-height:1.5}
+.quiz-choice:active{transform:scale(.98)}
+.quiz-choice.correct{border-color:#0e7c3e;background:rgba(14,124,62,.14)}
+.quiz-choice.wrong{border-color:#d81b60;background:rgba(216,27,96,.12)}
+.quiz-choice:disabled{opacity:.85}
+.quiz-msg{font-weight:800;font-size:14.5px;margin:12px 2px 0;line-height:1.65}
+/* ---- 交換掲示板 ---- */
+.board-filter{margin-top:14px;border:1.5px solid var(--border);border-radius:999px;padding:9px 16px;
+  font-weight:800;font-size:14px;background:var(--surface);color:var(--text)}
+.board-filter[aria-pressed="true"]{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;border-color:transparent}
+.board-match{color:#0e7c3e}
 /* ---- パック対戦 ---- */
 .battle-panel{border:2px solid var(--accent);
   background:radial-gradient(420px 200px at 100% 0%,rgba(255,79,163,.18),transparent 65%),
@@ -920,7 +911,7 @@ a.app-btn{display:flex;align-items:center;justify-content:center;gap:9px;text-de
     <span class="logo-main" aria-hidden="true"><i>ク</i><i>レ</i><i>カ</i><i>ド</i><i>！</i></span>
     <span class="logo-sub" aria-hidden="true">クレーンゲームカードパック開封</span>
   </p>
-  <span class="ver" id="loadingVer">Ver.1.7.69</span>
+  <span class="ver" id="loadingVer">Ver.1.7.72</span>
   <div class="load-bar" role="progressbar" aria-label="ロードの進み具合" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="loadBar"><div id="loadFill"></div></div>
   <p class="load-text" id="loadText">ロード中… 0%</p>
   <p class="load-hint">タップでスキップ</p>
@@ -999,17 +990,6 @@ a.app-btn{display:flex;align-items:center;justify-content:center;gap:9px;text-de
         <button type="button" class="guest-login" id="guestLoginBtn">ログインについて見る</button>
         <button type="button" class="guest-close" id="guestBannerCloseBtn" aria-label="ログイン案内を閉じる">×</button>
       </div>
-    </section>
-    <section class="campaign-banner" id="campaignBanner" aria-label="12月25日 CCプレゼント企画">
-      <div class="campaign-main">
-        <p class="campaign-title"><span class="campaign-pill">12月25日</span>CCプレゼント企画</p>
-        <p class="campaign-text">Xで <b>#クレカド</b> を付けて投稿した人の中から、抽選で合計12人にCCプレゼント！<b>1等 5,000 CC・1人／2等 1,000 CC・1人／3等 500 CC・2人／4等 100 CC・3人／5等 50 CC・5人</b>だよ。引用ポスト or リポストした人は当選確率アップだよ。当選した人には、プレゼントコードをDMで送るね。</p>
-      </div>
-      <div class="campaign-actions">
-        <a class="campaign-x" id="campaignXBtn" href="https://x.com/intent/post" target="_blank" rel="noopener noreferrer" aria-label="Xで #クレカド を付けて投稿する（新しいタブ）">Xで投稿する</a>
-        <button type="button" class="campaign-code" id="campaignCodeBtn">プレゼントコード入力へ</button>
-      </div>
-      <button type="button" class="campaign-close" id="campaignCloseBtn" aria-label="プレゼント企画の案内を閉じる">×</button>
     </section>
     <h2 class="step"><span class="num">1</span>枚数を選ぶ</h2>
     <div class="sizes" role="group" aria-label="パックの枚数を選ぶ" id="sizeGroup"></div>
@@ -1127,7 +1107,7 @@ a.app-btn{display:flex;align-items:center;justify-content:center;gap:9px;text-de
   <section id="dailyView" aria-label="毎日ポイント" hidden>
     <div class="view-head">
       <h1>毎日ポイント</h1>
-      <p class="sub">毎日ポイントとミッションで、Crane Coin（CC）を貯めよう</p>
+      <p class="sub">毎日ポイントとミッションとBGMクイズで、Crane Coin（CC）を貯めよう</p>
     </div>
     <section class="panel daily" aria-label="デイリーボーナス">
       <div class="daily-top">
@@ -1152,6 +1132,17 @@ a.app-btn{display:flex;align-items:center;justify-content:center;gap:9px;text-de
       <p class="mission-ready-note" id="missionReadyNote" role="status" hidden></p>
       <div class="mission-list" id="missionList"></div>
     </section>
+    <section class="panel" aria-label="BGMクイズ">
+      <h2 style="margin-top:0">BGMクイズ</h2>
+      <p class="status">筐体のBGMを聞いて、どの筐体か4択で当てよう。正解で<b>+10 CC</b>、1日10問まで挑戦できるよ（もらえるのは1日最大100 CCまで）。同じ曲を使う筐体は、まとめて1つの選択肢になっているよ。</p>
+      <p class="status" id="seQuizStatus" role="status"></p>
+      <div class="quiz-actions">
+        <button type="button" class="app-btn gold" id="seQuizStartBtn">クイズを始める（BGMが鳴るよ）</button>
+        <button type="button" class="app-btn" id="seQuizPlayBtn" hidden>BGMをもう一度聞く</button>
+      </div>
+      <div class="quiz-choices" id="seQuizChoices"></div>
+      <p class="quiz-msg" id="seQuizMsg" role="status" hidden></p>
+    </section>
     <section class="panel" aria-label="Crane Coin（CC）の貯め方">
       <h2 style="margin-top:0">Crane Coin（CC）の貯め方</h2>
       <ul class="earn-list">
@@ -1159,6 +1150,7 @@ a.app-btn{display:flex;align-items:center;justify-content:center;gap:9px;text-de
         <li><span>毎日ポイントを受け取る</span><b>+100〜700 CC</b></li>
         <li><span>パックのダブり</span><b>最大でパック代の7割まで</b></li>
         <li><span>ミッションを達成する</span><b>+100〜3,000 CC</b></li>
+        <li><span>BGMクイズに正解する（1日10問まで）</span><b>+10 CC</b></li>
         <li><span>パック対戦に勝つ（挑戦は100 CC）</span><b>+200 CC</b></li>
       </ul>
       <p class="status">貯めたCCで、10枚パック（100 CC）・50枚パック（450 CC）・100枚パック（800 CC）が引けるよ。まとめ買いほど1枚あたりがお得だよ。アイテムショップで便利アイテムも買えるよ。</p>
@@ -1183,26 +1175,6 @@ a.app-btn{display:flex;align-items:center;justify-content:center;gap:9px;text-de
       </form>
       <p class="referral-msg" id="referralMsg" role="status" hidden></p>
     </section>
-    <section class="panel present-panel" id="presentPanel" aria-label="プレゼントコード">
-      <h2 style="margin-top:0">プレゼントコード</h2>
-      <p class="status">12月25日のCCプレゼント企画で当選した人に、DMで送るコードだよ。入力すると、当選した等に応じたCC（<b>1等 5,000 CC／2等 1,000 CC／3等 500 CC／4等 100 CC／5等 50 CC</b>）がもらえるよ。コードは1回だけ使えて、使ったコードは他の人は使えないよ。</p>
-      <p class="status" id="presentLoginNote">受け取りにはログインが必要だよ。ログインしてからコードを入力してね。</p>
-      <button type="button" class="app-btn" id="presentLoginBtn">ログイン／登録する</button>
-      <form class="referral-form present-form" id="presentForm">
-        <input type="text" id="presentInput" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="例：XXXXXXXX（8文字）" aria-label="プレゼントコード">
-        <button type="submit" id="presentBtn">受け取る</button>
-      </form>
-      <p class="referral-msg" id="presentMsg" role="status" hidden></p>
-      <details id="presentRulesHelp" hidden>
-        <summary style="font-weight:800;cursor:pointer;padding:10px 2px">Firestoreルールの文章を見る（プレゼントコード用）</summary>
-        <p class="status">プレゼントコードの受け取りがFirestoreのセキュリティルールで止められたよ。Firebaseの「Firestore Database」→「ルール」で、下の文章を貼って「公開」を押してね。すでに <b>match /presentCodes/{codeHash}</b> のかたまりがあるときは、そのかたまりを下の文章に置き換えてね（前の文章には、受け取りが全部止まってしまう間違いがあったよ）。まだ無いときは、<b>match /databases/{database}/documents {</b> の中側に追加で貼ってね。貼り終わったら、もう一度コードを入力してみてね。コードはまだ使われていないよ。</p>
-        <label class="transfer-label" for="presentRulesText">貼るルール（presentCodes）</label>
-        <textarea class="transfer-box" id="presentRulesText" rows="12" readonly aria-label="プレゼントコード用のFirestoreルール"></textarea>
-        <div class="transfer-actions">
-          <button type="button" class="primary" id="presentRulesCopyBtn" style="grid-column:1/-1">ルールの文章をコピー</button>
-        </div>
-      </details>
-    </section>
   </section>
 
   <!-- アイテムショップ画面 -->
@@ -1223,11 +1195,11 @@ a.app-btn{display:flex;align-items:center;justify-content:center;gap:9px;text-de
   <section id="friendsView" aria-label="フレンド" hidden>
     <div class="view-head">
       <h1>フレンド</h1>
-      <p class="sub">名前やフレンドコードで探してつながって、カード交換・CCプレゼント・パック対戦ができるよ。DMは下の「DM」からどうぞ</p>
+      <p class="sub">名前やフレンドコードで探してつながって、交換掲示板・カード交換・CCプレゼント・パック対戦ができるよ。DMは下の「DM」からどうぞ</p>
     </div>
     <section class="panel" id="friendsGuest" aria-label="ログイン案内">
       <h2 style="margin-top:0">ログインすると使えるよ</h2>
-      <p class="status">フレンド・DM・カード交換・CCプレゼント・フレンドとのパック対戦は、メールでログインした人同士の機能だよ。ログインしなくてもパック開封や図鑑、CPUとのパック対戦は今まで通り遊べるよ。</p>
+      <p class="status">フレンド・DM・交換掲示板・カード交換・CCプレゼント・フレンドとのパック対戦は、メールでログインした人同士の機能だよ。交換掲示板では「このカード欲しい／あげられる」を出して交換相手を探せるよ。ログインしなくてもパック開封や図鑑、BGMクイズ、CPUとのパック対戦は今まで通り遊べるよ。</p>
       <button type="button" class="app-btn" id="friendsLoginBtn">ログイン／登録する</button>
     </section>
     <div id="friendsMain" hidden>
@@ -1345,6 +1317,50 @@ a.app-btn{display:flex;align-items:center;justify-content:center;gap:9px;text-de
         <div id="incomingTrades"><p class="status">届いた提案はないよ。</p></div>
         <h2>送った交換の提案・履歴</h2>
         <div id="outgoingTrades"><p class="status">送った提案はないよ。</p></div>
+      </section>
+      <section class="panel" id="boardPanel" aria-label="交換掲示板">
+        <h2 style="margin-top:0">交換掲示板</h2>
+        <p class="status">「このカード欲しい／あげられる」を出して、交換相手を探せる掲示板だよ。投稿は1人1件で、あげられるのはダブっているカード（2枚以上）だけだよ。フレンドなら投稿からそのまま交換を提案できて、まだフレンドじゃない人とはフレンド申請から始められるよ。</p>
+        <p class="auth-msg" id="boardMsg" role="status" hidden></p>
+        <details id="boardRulesHelp" hidden>
+          <summary style="font-weight:800;cursor:pointer;padding:10px 2px">Firestoreルールの文章を見る（交換掲示板用）</summary>
+          <p class="status">交換掲示板の読み書きがFirestoreのセキュリティルールで止められたよ。Firebaseの「Firestore Database」→「ルール」で、下の文章を貼って「公開」を押してね。すでに <b>match /tradeBoard/{uid} { … }</b> があるときは、そのブロックをまるごと下の文章に貼り替えてね。まだ無いときは、今あるルールの一番最後の <b>}</b> の直前（<b>match /databases/{database}/documents {</b> の中側）に貼ってね。貼り終わったらこの画面を開き直すと、交換掲示板が使えるようになるよ。</p>
+          <label class="transfer-label" for="boardRulesText">貼り替えるルール</label>
+          <textarea class="transfer-box" id="boardRulesText" rows="12" readonly>    match /tradeBoard/{uid} {
+      allow read: if signedIn();
+      allow create, update: if signedIn()
+        &amp;&amp; request.auth.uid == uid
+        &amp;&amp; request.resource.data.uid == uid
+        &amp;&amp; request.resource.data.name is string
+        &amp;&amp; request.resource.data.name.size() &lt;= 16
+        &amp;&amp; request.resource.data.code is string
+        &amp;&amp; request.resource.data.code.size() &lt;= 16
+        &amp;&amp; request.resource.data.wantCardId is string
+        &amp;&amp; request.resource.data.wantCardId.size() &lt;= 32
+        &amp;&amp; request.resource.data.giveCardId is string
+        &amp;&amp; request.resource.data.giveCardId.size() &lt;= 32
+        &amp;&amp; request.resource.data.wantCardId != request.resource.data.giveCardId
+        &amp;&amp; request.resource.data.note is string
+        &amp;&amp; request.resource.data.note.size() &lt;= 40;
+      allow delete: if signedIn() &amp;&amp; request.auth.uid == uid;
+    }</textarea>
+          <div class="transfer-actions">
+            <button type="button" class="primary" id="boardRulesCopyBtn" style="grid-column:1/-1">ルールの文章をコピー</button>
+          </div>
+        </details>
+        <form class="social-form" id="boardForm">
+          <label for="boardWantSelect">欲しいカード</label>
+          <select id="boardWantSelect"></select>
+          <label for="boardGiveSelect">あげられるカード（ダブり）</label>
+          <select id="boardGiveSelect"></select>
+          <label for="boardNoteInput">一言（任意・40文字まで）</label>
+          <input type="text" id="boardNoteInput" maxlength="40" autocomplete="off" placeholder="例：星4同士で交換したいです！">
+          <button type="submit" class="app-btn gold" id="boardSubmitBtn">掲示板に出す</button>
+          <button type="button" class="app-btn" id="boardDeleteBtn" hidden>自分の投稿を消す</button>
+        </form>
+        <p class="status" id="boardFormNote"></p>
+        <button type="button" class="board-filter" id="boardFilterBtn" aria-pressed="false">自分が出せる相手だけ表示：OFF</button>
+        <div id="boardList"><p class="status">交換掲示板を読み込み中…</p></div>
       </section>
       <section class="panel" aria-label="ブロック中">
         <h2 style="margin-top:0">ブロック中</h2>
@@ -1544,13 +1560,13 @@ a.app-btn{display:flex;align-items:center;justify-content:center;gap:9px;text-de
       <p class="auth-msg" id="authMsg" role="status" hidden></p>
     </section>
     <button type="button" class="menu-action shop" id="menuCcBtn">
-      CCShop<small>Crane Coin（CC）の購入画面と、紹介コード・プレゼントコードの入力はこちら</small>
+      CCShop<small>Crane Coin（CC）の購入画面と、紹介コードの入力はこちら</small>
     </button>
     <button type="button" class="menu-action shop" id="menuItemBtn">
       アイテムショップ<small>CCで便利アイテムを買えるよ</small>
     </button>
     <section class="panel" aria-label="アプリ">
-      <div class="ver-row"><span>クレカド！</span><span class="ver-pill" id="menuVer">Ver.1.7.69</span></div>
+      <div class="ver-row"><span>クレカド！</span><span class="ver-pill" id="menuVer">Ver.1.7.72</span></div>
       <p class="status">ホーム画面に追加すると、アプリみたいにアイコンから開けるよ。ダウンロードしたファイルは、ネットがなくても遊べるオフライン版だよ。</p>
       <button type="button" class="app-btn" id="installBtn">ホーム画面に追加する</button>
       <button type="button" class="app-btn gold" id="downloadBtn">オフライン版をダウンロード</button>
@@ -1583,11 +1599,12 @@ a.app-btn{display:flex;align-items:center;justify-content:center;gap:9px;text-de
         <li>欲しいカードは<b>パック</b>画面の<b>「指名してゲット」</b>で選んで、レア度に応じたCCでそのままもらえるよ。星5（UR）は250 CCで、星が1つ下がるごとに50 CCずつ安くなるよ（星4=200 CC・星3=150 CC・星2=100 CC・星1=50 CC）</li>
         <li><b>毎日</b>ポイントを受け取って、Crane Coin（CC）を貯めよう</li>
         <li><b>ミッション</b>を達成すると、報酬のCCがもらえるよ。進み具合は「毎日」で見られるよ</li>
-        <li><b>CCShop</b>でCCの購入画面や紹介コード・プレゼントコード、<b>アイテム</b>ショップで便利アイテムが見られるよ。プレゼントコードは企画で当選した人にDMで送る、1回だけ使えるコードだよ（受け取りにはログインが必要）</li>
+        <li><b>毎日</b>の<b>BGMクイズ</b>は、筐体のBGMを聞いてどの筐体か4択で当てるクイズだよ。正解で+10 CC、1日10問まで挑戦できるよ</li>
+        <li><b>CCShop</b>でCCの購入画面や紹介コード、<b>アイテム</b>ショップで便利アイテムが見られるよ</li>
         <li>パックの<b>「提供割合を見る」</b>で、レア度の出る確率が確認できるよ。図鑑では検索・並び替え・お気に入り（ハート）・コンプ率が見られるよ</li>
         <li>開封結果は<b>「Xにシェア」</b>ボタンでXに投稿できるよ。開封結果やカードは<b>シェア画像</b>にして保存・共有もできるよ。機種変更のときは<b>メニューの引き継ぎコード</b>を使ってね</li>
         <li>画面上の<b>「ログイン／登録」</b>からメールでログインすると、コレクションやCCがアカウントに同期されて、別のブラウザでも引き継げるよ（ログインしなくても遊べるよ）</li>
-        <li>ログインしたら<b>フレンド</b>で名前かコードで探して申請・承認すると、下の<b>DM</b>でメッセージしたり、ダブりカードの交換ができるよ。フレンドには<b>CCプレゼント</b>で自分のCCを贈ることもできるよ（50〜500 CC、1日に贈れるのは合計1,000 CCまで）</li>
+        <li>ログインしたら<b>フレンド</b>で名前かコードで探して申請・承認すると、下の<b>DM</b>でメッセージしたり、ダブりカードの交換ができるよ。<b>交換掲示板</b>では「このカード欲しい／あげられる」を出して交換相手を探せて、フレンドなら投稿からそのまま交換を提案できるよ。フレンドには<b>CCプレゼント</b>で自分のCCを贈ることもできるよ（50〜500 CC、1日に贈れるのは合計1,000 CCまで）</li>
         <li><b>対戦</b>のパック対戦は、挑戦費用100 CCで同じパックを10枚ずつ開けて、出たカードの星の合計が多い方が勝ち。勝つと200 CCもらえて（実質+100 CC）、負けると挑戦費用の100 CCがなくなるよ。引き分けは100 CC戻るよ。フレンドと対戦できて、相手がいないときやゲストのときはCPUと対戦できるよ。対戦では挑戦した人のパック→受けた人のパックの順に実際に開封して、2人とも同じ表示で見られて、めくるたびに星の合計が増えていくよ。対戦で出たカードは図鑑には入らないよ</li>
         <li>終わった<b>対戦・CCプレゼント・カード交換の履歴</b>は、送った分も届いた分も、各画面の履歴から1件ずつでも全部まとめてでも消せるよ。長くなってきたら消してね（返事待ちや受け取り待ちなど、進行中のは消せないよ）</li>
       </ol>
@@ -1723,8 +1740,8 @@ a.app-btn{display:flex;align-items:center;justify-content:center;gap:9px;text-de
 "use strict";
 /* バージョン。アップデートのたびにこの数字を増やす（例: 1.0.0 → 1.1.0 → 1.2.0）。
    ロード画面・メニュー・ダウンロードファイル名に自動で出る。
-   data:application/javascript;base64,Lyog44Kv44Os44O844Oz44Ky44O844Og44Kr44O844OJ44OR44OD44Kv6ZaL5bCBIOOCquODleODqeOCpOODs+eUqCBTZXJ2aWNlIFdvcmtlcgogICBpbmRleC5odG1sIOOBqOWQjOOBmOWgtOaJgO+8iOODq+ODvOODiO+8ieOBq+e9ruOBj+OBk+OBqOOBp+ODmuODvOOCuOWFqOS9k+OCkuaLheW9k+OBp+OBjeOCi+OAggogICBHaXRIdWIgUGFnZXMg44G45LiK44GS44KL44Go44GN44KC44Or44O844OI44GuIHN3LmpzIOOCkuS4gOe3kuOBq+S4iuOBkuOCi+OBk+OBqOOAggogICDjgqLjg4Pjg5fjg4fjg7zjg4jjgZfjgZ/jgokgQVBQX1ZFUlNJT04g44Go5ZCI44KP44Gb44GmIENBQ0hFIOOBruaVsOWtl+OCguWil+OChOOBmeOAgiAqLwp2YXIgQ0FDSEUgPSAiY3JhbmUtY2FyZC12MS43LjY5IjsKdmFyIENPUkUgPSBbIi4vIiwgImluZGV4Lmh0bWwiLCAiYXNzZXRzL21hbmlmZXN0LndlYm1hbmlmZXN0IiwKICAiYXNzZXRzL2ljb24tMTkyLnBuZyIsICJhc3NldHMvaWNvbi01MTIucG5nIiwgImFzc2V0cy9pY29uLW1hc2thYmxlLTUxMi5wbmciLAogICJhc3NldHMvYXBwbGUtdG91Y2gtaWNvbi5wbmciLCAiYXNzZXRzL25pbmphLXNlLm00YSIsCiAgImFzc2V0cy9jcnlzdGFsLWN1YmUtc2UubTRhIiwKICAiYXNzZXRzL3Jha3VjaGFyZS1zZS5tNGEiLAogICJhc3NldHMvc2FsbHktc2UubTRhIiwKICAiYXNzZXRzL2ctY2F0Y2hlci1taW5pLWxpZ2h0LXNlLm00YSIsCiAgImFzc2V0cy9xY3JhbmUtc2UubTRhIiwKICAiYXNzZXRzL3RyaXBsZS1jcmFuZS1taW5pLXNlLm00YSJdOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJpbnN0YWxsIiwgZnVuY3Rpb24gKGUpIHsKICBlLndhaXRVbnRpbCgKICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7CiAgICAgIC8qIDHjgaTmrKDjgZHjgabjgoLjgqTjg7Pjgrnjg4jjg7zjg6voh6rkvZPjga/lpLHmlZfjgZXjgZvjgarjgYQgKi8KICAgICAgcmV0dXJuIFByb21pc2UuYWxsKENPUkUubWFwKGZ1bmN0aW9uICh1KSB7CiAgICAgICAgcmV0dXJuIGMuYWRkKHUpLmNhdGNoKGZ1bmN0aW9uICgpIHt9KTsKICAgICAgfSkpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLnNraXBXYWl0aW5nKCk7IH0pCiAgKTsKfSk7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImFjdGl2YXRlIiwgZnVuY3Rpb24gKGUpIHsKICBlLndhaXRVbnRpbCgKICAgIGNhY2hlcy5rZXlzKCkudGhlbihmdW5jdGlvbiAoa2V5cykgewogICAgICByZXR1cm4gUHJvbWlzZS5hbGwoa2V5cy5tYXAoZnVuY3Rpb24gKGspIHsKICAgICAgICByZXR1cm4gayA9PT0gQ0FDSEUgPyBudWxsIDogY2FjaGVzLmRlbGV0ZShrKTsKICAgICAgfSkpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLmNsaWVudHMuY2xhaW0oKTsgfSkKICApOwp9KTsKCi8qIOODmuODvOOCuOacrOS9k++8iEhUTUzvvInjga/jg43jg4Pjg4jlhKrlhYjvvJrjgqLjg4Pjg5fjg4fjg7zjg4jjgYzjgZnjgZDlj43mmKDjgZXjgozjgIEKICAg5Y+k44GE54mI77yI44OR44OD44Kv44GM44Kk44Op44K544OI6KGo56S644Gq44Gp77yJ44GM44Kt44Oj44OD44K344Ol44GL44KJ5Ye644Gm44GT44Gq44GE44CCCiAgIOODjeODg+ODiOOBjOOBquOBhOOBqOOBjeOBoOOBkeOCreODo+ODg+OCt+ODpeOBruODmuODvOOCuOOBp+mBiuOBueOCi+OAggogICDlhpnnnJ/jgarjganjga7jg5XjgqHjgqTjg6vjga/jgq3jg6Pjg4Pjgrfjg6XlhKrlhYjjgafpgJ/jgY/ooajnpLrjgZfjgIHoo4/jgafmnIDmlrDjgavmm7TmlrDjgZnjgovjgIIgKi8Kc2VsZi5hZGRFdmVudExpc3RlbmVyKCJmZXRjaCIsIGZ1bmN0aW9uIChlKSB7CiAgaWYgKGUucmVxdWVzdC5tZXRob2QgIT09ICJHRVQiKSByZXR1cm47CiAgdmFyIHVybCA9IG5ldyBVUkwoZS5yZXF1ZXN0LnVybCk7CiAgaWYgKHVybC5vcmlnaW4gIT09IHNlbGYubG9jYXRpb24ub3JpZ2luKSByZXR1cm47CiAgdmFyIGlzUGFnZSA9IGUucmVxdWVzdC5tb2RlID09PSAibmF2aWdhdGUiIHx8CiAgICAvXC5odG1sJC8udGVzdCh1cmwucGF0aG5hbWUpIHx8IC9cLyQvLnRlc3QodXJsLnBhdGhuYW1lKTsKICBpZiAoaXNQYWdlKSB7CiAgICBlLnJlc3BvbmRXaXRoKAogICAgICBmZXRjaChlLnJlcXVlc3QpLnRoZW4oZnVuY3Rpb24gKHJlcykgewogICAgICAgIGlmIChyZXMgJiYgcmVzLm9rKSB7CiAgICAgICAgICB2YXIgY29weSA9IHJlcy5jbG9uZSgpOwogICAgICAgICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGMpIHsgYy5wdXQoZS5yZXF1ZXN0LCBjb3B5KTsgfSk7CiAgICAgICAgfQogICAgICAgIHJldHVybiByZXM7CiAgICAgIH0pLmNhdGNoKGZ1bmN0aW9uICgpIHsKICAgICAgICByZXR1cm4gY2FjaGVzLm1hdGNoKGUucmVxdWVzdCwgeyBpZ25vcmVTZWFyY2g6IHRydWUgfSkKICAgICAgICAgIC50aGVuKGZ1bmN0aW9uIChoaXQpIHsgcmV0dXJuIGhpdCB8fCBjYWNoZXMubWF0Y2goImluZGV4Lmh0bWwiKTsgfSk7CiAgICAgIH0pCiAgICApOwogICAgcmV0dXJuOwogIH0KICBlLnJlc3BvbmRXaXRoKAogICAgY2FjaGVzLm1hdGNoKGUucmVxdWVzdCwgeyBpZ25vcmVTZWFyY2g6IHRydWUgfSkudGhlbihmdW5jdGlvbiAoaGl0KSB7CiAgICAgIHZhciBuZXR3b3JrID0gZmV0Y2goZS5yZXF1ZXN0KS50aGVuKGZ1bmN0aW9uIChyZXMpIHsKICAgICAgICBpZiAocmVzICYmIHJlcy5vaykgewogICAgICAgICAgdmFyIGNvcHkgPSByZXMuY2xvbmUoKTsKICAgICAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7IGMucHV0KGUucmVxdWVzdCwgY29weSk7IH0pOwogICAgICAgIH0KICAgICAgICByZXR1cm4gcmVzOwogICAgICB9KS5jYXRjaChmdW5jdGlvbiAoKSB7IHJldHVybiBoaXQ7IH0pOwogICAgICByZXR1cm4gaGl0IHx8IG5ldHdvcms7CiAgICB9KQogICk7Cn0pOwo= とルートの sw.js の CACHE の数字も合わせて増やすこと。 */
-var APP_VERSION = "1.7.69";
+   data:application/javascript;base64,Lyog44Kv44Os44O844Oz44Ky44O844Og44Kr44O844OJ44OR44OD44Kv6ZaL5bCBIOOCquODleODqeOCpOODs+eUqCBTZXJ2aWNlIFdvcmtlcgogICBpbmRleC5odG1sIOOBqOWQjOOBmOWgtOaJgO+8iOODq+ODvOODiO+8ieOBq+e9ruOBj+OBk+OBqOOBp+ODmuODvOOCuOWFqOS9k+OCkuaLheW9k+OBp+OBjeOCi+OAggogICBHaXRIdWIgUGFnZXMg44G45LiK44GS44KL44Go44GN44KC44Or44O844OI44GuIHN3LmpzIOOCkuS4gOe3kuOBq+S4iuOBkuOCi+OBk+OBqOOAggogICDjgqLjg4Pjg5fjg4fjg7zjg4jjgZfjgZ/jgokgQVBQX1ZFUlNJT04g44Go5ZCI44KP44Gb44GmIENBQ0hFIOOBruaVsOWtl+OCguWil+OChOOBmeOAgiAqLwp2YXIgQ0FDSEUgPSAiY3JhbmUtY2FyZC12MS43LjcyIjsKdmFyIENPUkUgPSBbIi4vIiwgImluZGV4Lmh0bWwiLCAiYXNzZXRzL21hbmlmZXN0LndlYm1hbmlmZXN0IiwKICAiYXNzZXRzL2ljb24tMTkyLnBuZyIsICJhc3NldHMvaWNvbi01MTIucG5nIiwgImFzc2V0cy9pY29uLW1hc2thYmxlLTUxMi5wbmciLAogICJhc3NldHMvYXBwbGUtdG91Y2gtaWNvbi5wbmciLCAiYXNzZXRzL25pbmphLXNlLm00YSIsCiAgImFzc2V0cy9jcnlzdGFsLWN1YmUtc2UubTRhIiwKICAiYXNzZXRzL3Jha3VjaGFyZS1zZS5tNGEiLAogICJhc3NldHMvc2FsbHktc2UubTRhIiwKICAiYXNzZXRzL2ctY2F0Y2hlci1taW5pLWxpZ2h0LXNlLm00YSIsCiAgImFzc2V0cy9xY3JhbmUtc2UubTRhIiwKICAiYXNzZXRzL3RyaXBsZS1jcmFuZS1taW5pLXNlLm00YSJdOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJpbnN0YWxsIiwgZnVuY3Rpb24gKGUpIHsKICBlLndhaXRVbnRpbCgKICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7CiAgICAgIC8qIDHjgaTmrKDjgZHjgabjgoLjgqTjg7Pjgrnjg4jjg7zjg6voh6rkvZPjga/lpLHmlZfjgZXjgZvjgarjgYQgKi8KICAgICAgcmV0dXJuIFByb21pc2UuYWxsKENPUkUubWFwKGZ1bmN0aW9uICh1KSB7CiAgICAgICAgcmV0dXJuIGMuYWRkKHUpLmNhdGNoKGZ1bmN0aW9uICgpIHt9KTsKICAgICAgfSkpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLnNraXBXYWl0aW5nKCk7IH0pCiAgKTsKfSk7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImFjdGl2YXRlIiwgZnVuY3Rpb24gKGUpIHsKICBlLndhaXRVbnRpbCgKICAgIGNhY2hlcy5rZXlzKCkudGhlbihmdW5jdGlvbiAoa2V5cykgewogICAgICByZXR1cm4gUHJvbWlzZS5hbGwoa2V5cy5tYXAoZnVuY3Rpb24gKGspIHsKICAgICAgICByZXR1cm4gayA9PT0gQ0FDSEUgPyBudWxsIDogY2FjaGVzLmRlbGV0ZShrKTsKICAgICAgfSkpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLmNsaWVudHMuY2xhaW0oKTsgfSkKICApOwp9KTsKCi8qIOODmuODvOOCuOacrOS9k++8iEhUTUzvvInjga/jg43jg4Pjg4jlhKrlhYjvvJrjgqLjg4Pjg5fjg4fjg7zjg4jjgYzjgZnjgZDlj43mmKDjgZXjgozjgIEKICAg5Y+k44GE54mI77yI44OR44OD44Kv44GM44Kk44Op44K544OI6KGo56S644Gq44Gp77yJ44GM44Kt44Oj44OD44K344Ol44GL44KJ5Ye644Gm44GT44Gq44GE44CCCiAgIOODjeODg+ODiOOBjOOBquOBhOOBqOOBjeOBoOOBkeOCreODo+ODg+OCt+ODpeOBruODmuODvOOCuOOBp+mBiuOBueOCi+OAggogICDlhpnnnJ/jgarjganjga7jg5XjgqHjgqTjg6vjga/jgq3jg6Pjg4Pjgrfjg6XlhKrlhYjjgafpgJ/jgY/ooajnpLrjgZfjgIHoo4/jgafmnIDmlrDjgavmm7TmlrDjgZnjgovjgIIgKi8Kc2VsZi5hZGRFdmVudExpc3RlbmVyKCJmZXRjaCIsIGZ1bmN0aW9uIChlKSB7CiAgaWYgKGUucmVxdWVzdC5tZXRob2QgIT09ICJHRVQiKSByZXR1cm47CiAgdmFyIHVybCA9IG5ldyBVUkwoZS5yZXF1ZXN0LnVybCk7CiAgaWYgKHVybC5vcmlnaW4gIT09IHNlbGYubG9jYXRpb24ub3JpZ2luKSByZXR1cm47CiAgdmFyIGlzUGFnZSA9IGUucmVxdWVzdC5tb2RlID09PSAibmF2aWdhdGUiIHx8CiAgICAvXC5odG1sJC8udGVzdCh1cmwucGF0aG5hbWUpIHx8IC9cLyQvLnRlc3QodXJsLnBhdGhuYW1lKTsKICBpZiAoaXNQYWdlKSB7CiAgICBlLnJlc3BvbmRXaXRoKAogICAgICBmZXRjaChlLnJlcXVlc3QpLnRoZW4oZnVuY3Rpb24gKHJlcykgewogICAgICAgIGlmIChyZXMgJiYgcmVzLm9rKSB7CiAgICAgICAgICB2YXIgY29weSA9IHJlcy5jbG9uZSgpOwogICAgICAgICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGMpIHsgYy5wdXQoZS5yZXF1ZXN0LCBjb3B5KTsgfSk7CiAgICAgICAgfQogICAgICAgIHJldHVybiByZXM7CiAgICAgIH0pLmNhdGNoKGZ1bmN0aW9uICgpIHsKICAgICAgICByZXR1cm4gY2FjaGVzLm1hdGNoKGUucmVxdWVzdCwgeyBpZ25vcmVTZWFyY2g6IHRydWUgfSkKICAgICAgICAgIC50aGVuKGZ1bmN0aW9uIChoaXQpIHsgcmV0dXJuIGhpdCB8fCBjYWNoZXMubWF0Y2goImluZGV4Lmh0bWwiKTsgfSk7CiAgICAgIH0pCiAgICApOwogICAgcmV0dXJuOwogIH0KICBlLnJlc3BvbmRXaXRoKAogICAgY2FjaGVzLm1hdGNoKGUucmVxdWVzdCwgeyBpZ25vcmVTZWFyY2g6IHRydWUgfSkudGhlbihmdW5jdGlvbiAoaGl0KSB7CiAgICAgIHZhciBuZXR3b3JrID0gZmV0Y2goZS5yZXF1ZXN0KS50aGVuKGZ1bmN0aW9uIChyZXMpIHsKICAgICAgICBpZiAocmVzICYmIHJlcy5vaykgewogICAgICAgICAgdmFyIGNvcHkgPSByZXMuY2xvbmUoKTsKICAgICAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7IGMucHV0KGUucmVxdWVzdCwgY29weSk7IH0pOwogICAgICAgIH0KICAgICAgICByZXR1cm4gcmVzOwogICAgICB9KS5jYXRjaChmdW5jdGlvbiAoKSB7IHJldHVybiBoaXQ7IH0pOwogICAgICByZXR1cm4gaGl0IHx8IG5ldHdvcms7CiAgICB9KQogICk7Cn0pOwo= とルートの sw.js の CACHE の数字も合わせて増やすこと。 */
+var APP_VERSION = "1.7.72";
 var PACKS = [
   {id:"three", name:"3本爪パック", short:"3本爪", desc:"確率機の王道。デカクレαやジェミニ、みにっちゃシリーズ、minicle、Gキャッチャーミニライト、CLAW-mini、NailOne、ミニショップなど、3本爪の筐体が全部ここに入ってるよ。", accent:"#ff4fa3", accent2:"#22b8f0", claw:"3本爪", cover:"jp3-41"},
   {id:"two", name:"2本爪パック", short:"2本爪", desc:"実力機の世界。UFOキャッチャー7やカプリチオセサミ2、School Kidsなど。", accent:"#3ddc84", accent2:"#22b8f0", claw:"2本爪", cover:"two-03"},
@@ -1888,7 +1905,8 @@ var MISSIONS=[
 
 var state={coins:100,packsOpened:0,owned:{},claimedToday:false,streak:0,lastClaimDate:null,
   items:{rareBoost:0,urBoost:0,packDiscount:0,dailyDouble:0},referralClaimed:false,soundOn:true,
-  missionsClaimed:{},maxStreak:0,favorites:{},hiddenHistory:{gift:[],trade:[],battle:[]}};
+  missionsClaimed:{},maxStreak:0,favorites:{},hiddenHistory:{gift:[],trade:[],battle:[]},
+  seQuiz:{date:null,asked:0,correct:0}};
 /* 集めたカード・開けたパック数・連続記録・CCをブラウザに保存する */
 var SAVE_KEY="crane-game-card-save-v1";
 function dateKey(offset){
@@ -1901,7 +1919,7 @@ function currentSaveData(){
     packsOpened:state.packsOpened,owned:state.owned,items:state.items,
     referralClaimed:state.referralClaimed,soundOn:state.soundOn,
     missionsClaimed:state.missionsClaimed,maxStreak:state.maxStreak,
-    favorites:state.favorites,hiddenHistory:state.hiddenHistory
+    favorites:state.favorites,hiddenHistory:state.hiddenHistory,seQuiz:state.seQuiz
   };
 }
 function saveProgress(){
@@ -1950,7 +1968,7 @@ function sanitizeSaveData(saved){
   var clean={coins:100,streak:0,lastClaimDate:null,packsOpened:0,owned:{},
     items:{rareBoost:0,urBoost:0,packDiscount:0,dailyDouble:0},
     referralClaimed:false,soundOn:true,missionsClaimed:{},maxStreak:0,favorites:{},
-    hiddenHistory:{gift:[],trade:[],battle:[]}};
+    hiddenHistory:{gift:[],trade:[],battle:[]},seQuiz:{date:null,asked:0,correct:0}};
   if(!saved||typeof saved!=="object")return clean;
   clean.coins=clampInt(saved.coins,0,99999999,100);
   clean.streak=clampInt(saved.streak,0,DAILY_REWARDS.length,0);
@@ -1982,6 +2000,15 @@ function sanitizeSaveData(saved){
     });
   }
   clean.hiddenHistory=sanitizeHiddenHistory(saved.hiddenHistory);
+  if(saved.seQuiz&&typeof saved.seQuiz==="object"){
+    clean.seQuiz={
+      date:(typeof saved.seQuiz.date==="string"
+        &&/^\d{4}-\d{2}-\d{2}$/.test(saved.seQuiz.date))?saved.seQuiz.date:null,
+      asked:clampInt(saved.seQuiz.asked,0,10,0),
+      correct:clampInt(saved.seQuiz.correct,0,10,0)
+    };
+    if(clean.seQuiz.correct>clean.seQuiz.asked)clean.seQuiz.correct=clean.seQuiz.asked;
+  }
   clean.lastClaimDate=(typeof saved.lastClaimDate==="string"
     &&/^\d{4}-\d{2}-\d{2}$/.test(saved.lastClaimDate))?saved.lastClaimDate:null;
   return clean;
@@ -2000,6 +2027,7 @@ function applySaveData(clean){
   state.maxStreak=clean.maxStreak;
   state.favorites=clean.favorites;
   state.hiddenHistory=mergeHiddenHistory(state.hiddenHistory,clean.hiddenHistory);
+  state.seQuiz=clean.seQuiz;
   state.lastClaimDate=clean.lastClaimDate;
   if(state.lastClaimDate===dateKey(0)){
     state.claimedToday=true;
@@ -2831,6 +2859,115 @@ function playCardSound(card,delay){
   else playRaritySound(card?card.rarity:"C",delay);
 }
 
+/* ---- BGMクイズ ----
+   筐体のBGMを聞いて、どの筐体か4択で当てる。正解で+10 CC、
+   1日10問まで（もらえるのは1日最大100 CCまで）なので、
+   繰り返してもCCが増え続けることはない。同じ曲を使う筐体
+   （サリー系など）は1つの選択肢にまとめて、不公平にならないようにする */
+var SE_QUIZ_DAILY_MAX=10, SE_QUIZ_REWARD=10;
+var seQuizCurrent=null, seQuizLastKey="", seQuizGroupsCache=null;
+function seQuizGroups(){
+  if(seQuizGroupsCache)return seQuizGroupsCache;
+  var byUrl={}, order=[];
+  Object.keys(SPECIAL_SE).forEach(function(id){
+    if(!BY_ID[id])return;
+    var url=SPECIAL_SE[id];
+    if(!byUrl[url]){ byUrl[url]={key:url,cardIds:[],names:[]}; order.push(byUrl[url]); }
+    byUrl[url].cardIds.push(id);
+    byUrl[url].names.push(BY_ID[id].name);
+  });
+  order.forEach(function(g){ g.label=g.names.join("／"); });
+  seQuizGroupsCache=order;
+  return order;
+}
+function seQuizToday(){
+  if(!state.seQuiz||state.seQuiz.date!==dateKey(0))
+    state.seQuiz={date:dateKey(0),asked:0,correct:0};
+  return state.seQuiz;
+}
+function seQuizShuffle(list){
+  var a=list.slice();
+  for(var i=a.length-1;i>0;i--){
+    var j=Math.floor(Math.random()*(i+1)), t=a[i]; a[i]=a[j]; a[j]=t;
+  }
+  return a;
+}
+function seQuizMessage(msg){
+  var el=$("seQuizMsg"); if(!el)return;
+  el.hidden=!msg; el.textContent=msg||"";
+}
+function renderSeQuiz(){
+  var status=$("seQuizStatus"), startBtn=$("seQuizStartBtn"), playBtn=$("seQuizPlayBtn");
+  if(!status||!startBtn||!playBtn)return;
+  var q=seQuizToday(), left=Math.max(0,SE_QUIZ_DAILY_MAX-q.asked);
+  status.textContent=left>0
+    ? "今日はあと"+left+"問挑戦できるよ（正解"+q.correct+"問・正解で+"+SE_QUIZ_REWARD+" CC、1日最大"+(SE_QUIZ_DAILY_MAX*SE_QUIZ_REWARD)+" CCまで）"
+    : "今日のクイズは終わりだよ（正解"+q.correct+"／"+SE_QUIZ_DAILY_MAX+"問）。明日また挑戦してね！";
+  var answering=!!(seQuizCurrent&&!seQuizCurrent.answered);
+  startBtn.disabled=left<=0||answering;
+  startBtn.textContent=left<=0?"今日のクイズは終わりだよ"
+    :(seQuizCurrent&&seQuizCurrent.answered?"次の問題へ（BGMが鳴るよ）":"クイズを始める（BGMが鳴るよ）");
+  playBtn.hidden=!seQuizCurrent;
+}
+function playSeQuizSound(){
+  if(!seQuizCurrent)return;
+  playCardSound(BY_ID[seQuizCurrent.group.cardIds[0]],0);
+}
+function startSeQuiz(){
+  var q=seQuizToday();
+  if(q.asked>=SE_QUIZ_DAILY_MAX){ renderSeQuiz(); return; }
+  if(!state.soundOn){
+    state.soundOn=true;
+    saveProgress();
+    seQuizMessage("クイズのために音をONにしたよ。BGMを聞いて、どの筐体か選んでね！");
+  }
+  var groups=seQuizGroups();
+  if(groups.length<4)return;
+  var pool=groups.filter(function(g){ return g.key!==seQuizLastKey; });
+  var group=pool[Math.floor(Math.random()*pool.length)];
+  seQuizLastKey=group.key;
+  var others=seQuizShuffle(groups.filter(function(g){ return g.key!==group.key; })).slice(0,3);
+  seQuizCurrent={group:group,choices:seQuizShuffle([group].concat(others)),answered:false};
+  var box=$("seQuizChoices");
+  box.innerHTML=seQuizCurrent.choices.map(function(g,i){
+    return '<button type="button" class="quiz-choice" data-se-quiz="'+i+'">'+esc(g.label)+"</button>";
+  }).join("");
+  box.querySelectorAll("[data-se-quiz]").forEach(function(b){
+    b.addEventListener("click",function(){ answerSeQuiz(Number(b.getAttribute("data-se-quiz"))); });
+  });
+  if(state.soundOn&&$("seQuizMsg").hidden)
+    seQuizMessage("どの筐体のBGMかな？4つから選んでね。もう一度聞くこともできるよ。");
+  renderSeQuiz();
+  playSeQuizSound();
+}
+function answerSeQuiz(index){
+  if(!seQuizCurrent||seQuizCurrent.answered)return;
+  seQuizCurrent.answered=true;
+  var q=seQuizToday();
+  q.asked=Math.min(SE_QUIZ_DAILY_MAX,q.asked+1);
+  var picked=seQuizCurrent.choices[index];
+  var correct=picked&&picked.key===seQuizCurrent.group.key;
+  if(correct){
+    q.correct=Math.min(q.asked,q.correct+1);
+    state.coins+=SE_QUIZ_REWARD;
+  }
+  var box=$("seQuizChoices");
+  box.querySelectorAll("[data-se-quiz]").forEach(function(b){
+    var g=seQuizCurrent.choices[Number(b.getAttribute("data-se-quiz"))];
+    b.disabled=true;
+    if(g.key===seQuizCurrent.group.key)b.classList.add("correct");
+    else if(g===picked)b.classList.add("wrong");
+  });
+  seQuizMessage(correct
+    ? "正解！「"+seQuizCurrent.group.label+"」のBGMだよ。+"+SE_QUIZ_REWARD+" CCもらったよ！"
+    : "ざんねん…正解は「"+seQuizCurrent.group.label+"」のBGMだよ。");
+  if(correct)notice("BGMクイズ正解！ +"+SE_QUIZ_REWARD+" CC");
+  saveProgress();
+  renderHead();
+}
+$("seQuizStartBtn").addEventListener("click",startSeQuiz);
+$("seQuizPlayBtn").addEventListener("click",playSeQuizSound);
+
 /* 全体とパックごとのコンプ率（図鑑） */
 function renderCompletion(){
   var summary=$("compSummary"), list=$("compList");
@@ -2861,7 +2998,6 @@ function renderBeginnerGuide(){
 function renderHead(){
   renderBeginnerGuide();
   renderGuestBanner();
-  renderCampaignBanner();
   renderCcGuide();
   $("headSub").textContent="全"+CARDS.length+"種・"+PACKS.length+"パック。コンプ "+ownedKinds()+"/"+CARDS.length+"　開けたパック "+state.packsOpened+"個";
   $("coinChip").textContent="◎ "+state.coins.toLocaleString()+" CC";
@@ -2875,6 +3011,7 @@ function renderHead(){
   $("dexSub").textContent="集めたカード "+ownedKinds()+" / 全"+CARDS.length+"種・"+PACKS.length+"パック。まだ持っていないカードはシルエットだけ見えるよ";
   $("menuSub").textContent="Crane Coin（CC） "+state.coins.toLocaleString()+" CC・開けたパック "+state.packsOpened+"個";
   $("dailyBadge").hidden=state.claimedToday&&missionReadyList().length===0;
+  renderSeQuiz();
   var sb=$("soundBtn");
   if(sb){sb.setAttribute("aria-pressed",state.soundOn?"true":"false");
     sb.innerHTML="音："+(state.soundOn?"ON":"OFF")+"<small>パックを裂く音・カードをめくる音・レア演出の音が"+(state.soundOn?"鳴るよ。金（UR）ほど壮大で、NINJAとクリスタルキューブとらくチャレキュートとミニショップとサリーとGキャッチャーミニライトとQCRANEとトリプルクレーンミニとトリプルクレーンミニクリスタルは専用SEだよ！":"鳴らないよ")+"</small>";}
@@ -4617,7 +4754,6 @@ function renderShops(){
     msg.hidden=false;
     if(!msg.getAttribute("data-just"))msg.textContent="紹介コードは使用済みだよ。1,000 CCを受け取り済み！";
   }
-  renderPresentPanel();
 }
 function buyItem(id){
   var item=ITEMS.filter(function(x){return x.id===id})[0];
@@ -5211,6 +5347,8 @@ var socialIncomingGifts = [], socialOutgoingGifts = [];
 /* 届いた分の終わった履歴（返事待ち・受け取り待ちは上のIncomingに入る） */
 var socialReceivedTrades = [], socialReceivedGifts = [];
 var socialIncomingBattles = [], socialOutgoingBattles = [], battleRulesMissing = false;
+var socialBoardPosts = [], boardRulesMissing = false, boardLoaded = false;
+var boardOnlyMatch = false, boardBusy = false, boardDeleteArmed = false, boardPrefillKey = "";
 var BATTLE_ENTRY = 100, BATTLE_PRIZE = 200, BATTLE_SIZE = 10;
 var battleConfirmKey = "", battleConfirmTimer = null, cpuBattleResult = null;
 var giftConfirmKey = "", giftConfirmTimer = null; /* CCプレゼント送信の2回押し確認 */
@@ -5289,7 +5427,6 @@ function updateAccountUI(){
       : "ログインすると自動で同期されるよ。");
   }
   renderGuestBanner();
-  renderPresentPanel();
   if(view === "battle") renderBattle();
   var guest = $("friendsGuest"), main = $("friendsMain");
   if(guest && main){
@@ -5898,6 +6035,8 @@ function stopSocial(){
   socialIncomingGifts = []; socialOutgoingGifts = [];
   socialReceivedTrades = []; socialReceivedGifts = [];
   socialIncomingBattles = []; socialOutgoingBattles = []; battleRulesMissing = false;
+  socialBoardPosts = []; boardRulesMissing = false; boardLoaded = false;
+  boardBusy = false; boardDeleteArmed = false; boardPrefillKey = "";
   clearBattleConfirm();
   giftConfirmKey = ""; if(giftConfirmTimer){ clearTimeout(giftConfirmTimer); giftConfirmTimer = null; }
   giftBusy = false; giftRulesMissing = false;
@@ -6030,6 +6169,18 @@ function startSocialListeners(){
     if(err && err.code === "permission-denied") battleRulesMissing = true;
     if(view === "battle") renderBattle();
   }, true);
+  /* 交換掲示板：みんなの投稿（1人1件、ドキュメントIDがuid） */
+  listen(fbDb.collection("tradeBoard").orderBy("updatedAt", "desc").limit(100), function(list){
+    boardRulesMissing = false; boardLoaded = true;
+    list.sort(function(a, b){ return tsMillis(b.updatedAt) - tsMillis(a.updatedAt); });
+    socialBoardPosts = list;
+    fetchProfiles(list.map(function(post){ return post.uid; })).then(renderSocial);
+    renderSocial();
+  }, function(err){
+    boardLoaded = true;
+    if(err && err.code === "permission-denied") boardRulesMissing = true;
+    renderBoard();
+  }, true);
   listen(fbDb.collection("chats").where("users", "array-contains", uid), function(list){
     socialChats = list;
     renderSocial();
@@ -6153,6 +6304,7 @@ function renderSocial(){
   renderGifts();
   renderTradeForm();
   renderTrades();
+  renderBoard();
   renderBlocks();
   renderChat();
   if(view === "battle") renderBattle();
@@ -7173,6 +7325,241 @@ $("chatForm").addEventListener("submit", function(e){
   });
 });
 
+
+/* ---- 交換掲示板 ----
+   「このカード欲しい／あげられる」を出して交換相手を探す掲示板。
+   投稿は tradeBoard/{uid} に1人1件。あげられるのはダブりだけ。
+   フレンドなら投稿からカード交換フォームへ進めて、まだフレンドじゃ
+   ない人とはフレンド申請から始められる（既存の交換・申請につなぐ） */
+function boardMessage(msg){
+  var el = $("boardMsg"); if(!el) return;
+  el.hidden = !msg; el.textContent = msg || "";
+}
+function boardCardLabel(cardId){
+  var card = BY_ID[cardId];
+  return card ? card.rarity + "「" + card.name + "」" : "カード";
+}
+function ownBoardPost(){
+  if(!currentUser) return null;
+  return socialBoardPosts.filter(function(post){ return post.uid === currentUser.uid; })[0] || null;
+}
+function renderBoard(){
+  var listEl = $("boardList"), wantSel = $("boardWantSelect"), giveSel = $("boardGiveSelect");
+  if(!listEl || !wantSel || !giveSel) return;
+  var rulesHelp = $("boardRulesHelp");
+  if(rulesHelp) rulesHelp.hidden = !boardRulesMissing;
+  var own = ownBoardPost();
+  /* 投稿フォーム（選択中の内容は描き直しで消さない） */
+  var keepWant = wantSel.value, keepGive = giveSel.value;
+  wantSel.innerHTML = CARDS.map(function(c){
+    var label = c.rarity + "「" + c.name + "」"
+      + (state.owned[c.id] ? "（所持" + state.owned[c.id] + "枚）" : "（未入手）");
+    return '<option value="' + esc(c.id) + '">' + esc(label) + "</option>";
+  }).join("");
+  var offers = CARDS.filter(function(c){ return availableDuplicates(c.id) > 0; });
+  giveSel.innerHTML = offers.length
+    ? offers.map(function(c){
+        return '<option value="' + esc(c.id) + '">' + esc(boardCardLabel(c.id))
+          + "（所持" + state.owned[c.id] + "枚・出せる" + availableDuplicates(c.id) + "枚）</option>";
+      }).join("")
+    : '<option value="">出せるダブりカードがないよ</option>';
+  if(keepWant && BY_ID[keepWant]) wantSel.value = keepWant;
+  if(keepGive && BY_ID[keepGive]) giveSel.value = keepGive;
+  /* 自分の投稿が新しくなったときだけ、フォームへ読み込む */
+  var prefillKey = own ? own._id + ":" + tsMillis(own.updatedAt) : "";
+  if(prefillKey !== boardPrefillKey){
+    boardPrefillKey = prefillKey;
+    if(own){
+      if(BY_ID[own.wantCardId]) wantSel.value = own.wantCardId;
+      if(BY_ID[own.giveCardId] && availableDuplicates(own.giveCardId) > 0) giveSel.value = own.giveCardId;
+      $("boardNoteInput").value = own.note || "";
+    }
+  }
+  if(!keepWant && !own){
+    var firstUnowned = CARDS.filter(function(c){ return !state.owned[c.id]; })[0];
+    if(firstUnowned) wantSel.value = firstUnowned.id;
+  }
+  var submitBtn = $("boardSubmitBtn");
+  submitBtn.disabled = boardBusy || !offers.length;
+  submitBtn.textContent = boardBusy ? "送信中…" : (own ? "投稿を更新する" : "掲示板に出す");
+  var deleteBtn = $("boardDeleteBtn");
+  deleteBtn.hidden = !own;
+  deleteBtn.textContent = boardDeleteArmed ? "本当に消す？もう一度押してね" : "自分の投稿を消す";
+  $("boardFormNote").textContent = !offers.length
+    ? "あげられるダブりカード（2枚以上）がまだないよ。パックを開けてダブりができたら投稿できるよ。"
+    : (own ? "投稿中だよ。変えたいときは選んで「投稿を更新する」を押してね。" : "");
+  var filterBtn = $("boardFilterBtn");
+  filterBtn.setAttribute("aria-pressed", boardOnlyMatch ? "true" : "false");
+  filterBtn.textContent = "自分が出せる相手だけ表示：" + (boardOnlyMatch ? "ON" : "OFF");
+  /* 投稿一覧 */
+  if(boardRulesMissing){
+    listEl.innerHTML = emptyNote("交換掲示板は、Firestoreルールに tradeBoard の文章を追加すると使えるようになるよ。上の「Firestoreルールの文章を見る（交換掲示板用）」を見てね。");
+    return;
+  }
+  if(!boardLoaded){
+    listEl.innerHTML = emptyNote("交換掲示板を読み込み中…");
+    return;
+  }
+  var posts = socialBoardPosts.filter(function(post){
+    return post.uid && BY_ID[post.wantCardId] && BY_ID[post.giveCardId]
+      && !isBlockedByMe(post.uid);
+  });
+  if(boardOnlyMatch){
+    posts = posts.filter(function(post){
+      return post.uid !== currentUser.uid && availableDuplicates(post.wantCardId) > 0;
+    });
+  }
+  /* 自分が出せる相手を先に見せる（同じ中では新しい順のまま） */
+  posts = posts.slice().sort(function(a, b){
+    var am = a.uid !== currentUser.uid && availableDuplicates(a.wantCardId) > 0 ? 0 : 1;
+    var bm = b.uid !== currentUser.uid && availableDuplicates(b.wantCardId) > 0 ? 0 : 1;
+    return am - bm;
+  });
+  if(!posts.length){
+    listEl.innerHTML = emptyNote(boardOnlyMatch
+      ? "自分が出せる相手の投稿はまだないよ。表示をOFFにすると全部見られるよ。"
+      : "まだ投稿がないよ。最初の投稿を出してみよう！");
+    return;
+  }
+  listEl.innerHTML = posts.map(function(post){
+    var mine = post.uid === currentUser.uid;
+    var canGive = !mine && availableDuplicates(post.wantCardId) > 0;
+    var hints = [];
+    if(canGive) hints.push('<span class="board-match">相手の欲しいカードのダブりを持ってるよ！</span>');
+    if(!mine && !state.owned[post.giveCardId]) hints.push("相手のあげられるカードは未入手だよ");
+    var action = "";
+    if(mine){
+      action = '<span class="meta">自分の投稿だよ（上のフォームで更新・削除できるよ）</span>';
+    }else if(isFriend(post.uid)){
+      action = '<button type="button" class="gold" data-board-trade="' + esc(post.uid) + '">交換を提案する</button>';
+    }else if(socialOutgoingReq.some(function(r){ return r.toUid === post.uid; })){
+      action = '<button type="button" disabled>フレンド申請済み・承認待ち</button>';
+    }else if(socialIncomingReq.some(function(r){ return r.fromUid === post.uid; })){
+      action = '<span class="meta">この人からフレンド申請が届いてるよ。上の「届いた申請」から承認してね</span>';
+    }else{
+      action = '<button type="button" class="primary" data-board-req="' + esc(post.uid) + '">フレンド申請する</button>';
+    }
+    return '<div class="social-row"><div class="grow"><div class="name">'
+      + esc(post.name || profileName(post.uid)) + (mine ? "（自分）" : "")
+      + '</div><div class="trade-cards"><span>欲しい：' + esc(boardCardLabel(post.wantCardId)) + "</span>"
+      + '<span class="trade-arrow">⇄</span><span>あげられる：' + esc(boardCardLabel(post.giveCardId)) + "</span></div>"
+      + (post.note ? '<div class="meta">「' + esc(post.note) + "」</div>" : "")
+      + '<div class="meta">コード ' + esc(formatFriendCode(post.code || profileCode(post.uid)))
+      + "・" + esc(fmtWhen(post.updatedAt))
+      + (hints.length ? "・" + hints.join("・") : "") + "</div></div>"
+      + '<div class="social-btns">' + action + "</div></div>";
+  }).join("");
+  listEl.querySelectorAll("[data-board-trade]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var post = socialBoardPosts.filter(function(x){ return x.uid === b.getAttribute("data-board-trade"); })[0];
+      if(post) proposeTradeFromBoard(post);
+    });
+  });
+  listEl.querySelectorAll("[data-board-req]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var post = socialBoardPosts.filter(function(x){ return x.uid === b.getAttribute("data-board-req"); })[0];
+      if(!post) return;
+      sendFriendRequest({
+        uid: post.uid,
+        name: post.name || profileName(post.uid),
+        code: post.code || (profileCache[post.uid] && profileCache[post.uid].code) || ""
+      }, b);
+    });
+  });
+}
+function proposeTradeFromBoard(post){
+  /* 交換フォームに相手・出すカード・欲しいカードを入れて、そこへ案内する */
+  var friendSel = $("tradeFriendSelect"), offerSel = $("tradeOfferSelect"), reqSel = $("tradeRequestSelect");
+  if(friendSel) friendSel.value = post.uid;
+  if(reqSel) reqSel.value = post.giveCardId;
+  var canGive = availableDuplicates(post.wantCardId) > 0;
+  if(canGive && offerSel) offerSel.value = post.wantCardId;
+  $("tradePanel").scrollIntoView({behavior:"smooth", block:"start"});
+  var msg = canGive
+    ? profileName(post.uid) + " との交換を下の「カード交換」に入れたよ。内容を確認して「交換を提案する」を押してね。"
+    : profileName(post.uid) + " の欲しいカードのダブりがまだないよ。出せるカードを選ぶか、パックでダブりを集めてから提案してね。";
+  boardMessage(msg);
+  socialMessage(msg);
+}
+$("boardForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  if(boardBusy) return;
+  if(!currentUser){ boardMessage("交換掲示板は、メールでログインした人同士の機能だよ。ログインしてから試してね。"); return; }
+  if(!fbDb || !myProfile){
+    boardMessage("フレンド機能を準備中だよ。少し待ってからもう一度押してね。");
+    initSocial();
+    return;
+  }
+  var wantId = $("boardWantSelect").value, giveId = $("boardGiveSelect").value;
+  var note = $("boardNoteInput").value.trim().slice(0, 40);
+  if(!BY_ID[wantId]){ boardMessage("欲しいカードを選んでね。"); return; }
+  if(!BY_ID[giveId] || availableDuplicates(giveId) <= 0){
+    boardMessage("あげられるカードは、ダブっているカード（2枚以上）から選んでね。");
+    return;
+  }
+  if(wantId === giveId){ boardMessage("欲しいカードとあげられるカードが同じだよ。別のカードを選んでね。"); return; }
+  var own = ownBoardPost();
+  boardBusy = true; boardDeleteArmed = false;
+  renderBoard();
+  fbDb.collection("tradeBoard").doc(currentUser.uid).set({
+    uid: currentUser.uid,
+    name: (myProfile.name || "プレイヤー").slice(0, 16),
+    code: myProfile.code || "",
+    wantCardId: wantId, giveCardId: giveId, note: note,
+    createdAt: own && own.createdAt ? own.createdAt
+      : firebase.firestore.FieldValue.serverTimestamp(),
+    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+  }).then(function(){
+    boardBusy = false;
+    boardMessage(own ? "投稿を更新したよ！" : "掲示板に出したよ！交換相手が見つかるといいね。");
+    renderBoard();
+  }).catch(function(err){
+    boardBusy = false;
+    if(err && err.code === "permission-denied") boardRulesMissing = true;
+    boardMessage(socialError(err));
+    renderBoard();
+  });
+});
+$("boardDeleteBtn").addEventListener("click", function(){
+  if(!currentUser || !fbDb || boardBusy) return;
+  if(!boardDeleteArmed){
+    boardDeleteArmed = true;
+    boardMessage("投稿を消すと、掲示板から自分の投稿がなくなるよ。よければもう一度押してね。");
+    renderBoard();
+    setTimeout(function(){ boardDeleteArmed = false; renderBoard(); }, 4000);
+    return;
+  }
+  boardDeleteArmed = false; boardBusy = true;
+  renderBoard();
+  fbDb.collection("tradeBoard").doc(currentUser.uid).delete().then(function(){
+    boardBusy = false;
+    boardMessage("投稿を消したよ。");
+    renderBoard();
+  }).catch(function(err){
+    boardBusy = false;
+    if(err && err.code === "permission-denied") boardRulesMissing = true;
+    boardMessage(socialError(err));
+    renderBoard();
+  });
+});
+$("boardFilterBtn").addEventListener("click", function(){
+  boardOnlyMatch = !boardOnlyMatch;
+  renderBoard();
+});
+$("boardRulesCopyBtn").addEventListener("click", function(){
+  var box = $("boardRulesText");
+  function done(){ boardMessage("ルールの文章をコピーしたよ。Firebaseのルール画面に貼って「公開」を押してね。"); }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(box.value).then(done, function(){
+      box.select();
+      boardMessage("コピーできなかったら、文章を長押しして全部コピーしてね。");
+    });
+  }else{
+    box.select();
+    boardMessage("文章を長押しして全部コピーしてね。");
+  }
+});
+
 /* ---- カード交換 ----
    出すカードはダブり（2枚以上）だけ。提案時に自分のダブりを1枚確保し、
    承認した相手が自分の所持枚数を増減、提案者は次に開いたとき
@@ -7576,308 +7963,6 @@ function applyGiftRefund(gift){
 }
 
 
-/* ---- プレゼントコード（12月25日 CC企画） ----
-   当選した人にDMで送る、8文字の1回だけ使えるコード（合計12個）。
-   コードそのものは画面にもソースにも書かず、コードから遅い計算
-   （PBKDF2）で作った照合用の値と金額だけを持つ。8文字でも、
-   ソースを見た人が総当たりでコードを割り出すのは現実的でない。
-   受け取る人はログインして入力し、トランザクションで
-   presentCodes/{照合用の値} が無いときだけ使用済みの記録を作って、
-   同時に自分のCCへ加算する。記録が既にあれば使えないので、
-   同じコードを全部で1人しか使うことはできない。記録を作るときは
-   コードから作った証明も一緒に送り、Firestoreルールがそれを
-   確かめるので、照合用の値を知っているだけでは記録を作って
-   コードを潰すこともできない。 */
-var PRESENT_PRIZES = [
-  {rank: "1等", amount: 5000, count: 1},
-  {rank: "2等", amount: 1000, count: 1},
-  {rank: "3等", amount: 500, count: 2},
-  {rank: "4等", amount: 100, count: 3},
-  {rank: "5等", amount: 50, count: 5}
-];
-var PRESENT_AMOUNTS = PRESENT_PRIZES.map(function(p){ return p.amount; });
-/* 12個分の照合用の値→金額と、証明を確かめるための値
-   （1等5000・1個／2等1000・1個／3等500・2個／4等100・3個／5等50・5個）。
-   照合用の値と証明は、コードをPBKDF2-HMAC-SHA256（25万回）で
-   計算した64バイトの前半・後半。proofHashは証明のSHA-256で、
-   Firestoreルールの文章を作るためだけに持つ */
-var PRESENT_CODE_AMOUNTS = {
-  "aa856265eb15740646496c67fe0b34ba10f18d8e842f70a31a73464f886bc4d3": {amount: 5000, proofHash: "fd467d663a606fa19beb6a7ca472ff4c1c5bf80b9189447584c813f768153876"},
-  "0b23c9e900d24b03fa2272cca056ba82c4ec12eadf7995d92b95c026acfd2aff": {amount: 1000, proofHash: "da055617d9e89f133a3d1f142849e1008e0aa79cdcc5414d6a83dbf1d1192f71"},
-  "67772cac82673672f22d4b322c46fdcc40e351b5b4685fe198f2252eafe251fa": {amount: 500, proofHash: "cf48ee98f67c9db2199827c3bc790cff15775804a554c08c5e82bac40cd9d5b2"},
-  "c50e4fdead27f6090117295b73dc8c62c005ae64572ad03ade34795e682cde2f": {amount: 500, proofHash: "cc8a635832a81deac06637523df66150d319c3fc5b6112792eeeb0acd849a564"},
-  "5d0e13dfb48a10c084b4b4a0962cb08765122ef363ec48a7402e741c49b181a9": {amount: 100, proofHash: "1c88b9c0cb461f6483eae1ea04375e72d148e656d0d2d27cfa29a569e7fb86dc"},
-  "9ac8cd8ffed22dcb51e273bab7780bea83aecafbd98ca70c04c15b58bac8bdfc": {amount: 100, proofHash: "a40b612951180f500d59819e3fedcacfca97b89844fa8a57ff21dad6ccee12d6"},
-  "e4e286918cbae805108d09b7088832aa3d34be0b78885c92af728d0265e4ebc0": {amount: 100, proofHash: "81471686a4350fc5932b041d61cec76792db061eabe2fe111f539a45523ad694"},
-  "070844d2297ae664277ff9701827e68122f65392196a12951509cfbe07ca8ac1": {amount: 50, proofHash: "b892ca8684cb9efeaf1f60cfd6608611f216951ca1bcd6c8520baeb5fa197748"},
-  "7f9d95da7e10147f1ac12eef5e212fe0c7230e5edec007490bc31d364015c500": {amount: 50, proofHash: "783f68abccf9ee0f9c60e60a72cf99199c46d9663d30d013b6d85a35a22c6616"},
-  "1648830570301f22ab7a2ad89a732a9d04b89377e156ad0504002e97cc043f4e": {amount: 50, proofHash: "8c6dfca1365f8aaaa9ccd33fa1a8111089d07f4e8d8201b663d6573b1187171d"},
-  "ff9121a6231f5439da95dfebf731f8775f2c4f1a6d919eede6f0c71369b91f67": {amount: 50, proofHash: "ab21531079295031078d67fa57c2f4e4a6648abd827978b43b0664a0c03edc32"},
-  "db3501706e4a9cbfac86ca376c3c01e116955a85103db16ec42cb42470cd2a7e": {amount: 50, proofHash: "eaee9c0f5be49b093c04aa59968d23593741bc199cd18830274ccdcb8fafd670"}
-};
-function presentPrizeByAmount(amount){
-  for(var i = 0; i < PRESENT_PRIZES.length; i++)
-    if(PRESENT_PRIZES[i].amount === amount) return PRESENT_PRIZES[i];
-  return null;
-}
-var presentBusy = false;
-var presentRulesMissing = false;
-var campaignDismissed = false;
-function renderCampaignBanner(){
-  var el = $("campaignBanner"); if(!el) return;
-  /* 企画当日（12月25日）が終わったら案内は出さない。
-     コードの受け取り欄（CCShop）はその後も使える */
-  el.hidden = campaignDismissed || new Date() >= new Date(2026, 11, 26);
-}
-function presentMessage(msg){
-  var el = $("presentMsg");
-  if(el){ el.hidden = !msg; el.textContent = msg || ""; }
-}
-function renderPresentPanel(){
-  var note = $("presentLoginNote"); if(!note) return;
-  note.textContent = currentUser
-    ? "ログイン中だよ。受け取ったCCはこのアカウントに入るよ。"
-    : "受け取りにはログインが必要だよ。ログインしてからコードを入力してね。";
-  var loginBtn = $("presentLoginBtn");
-  if(loginBtn) loginBtn.hidden = !!currentUser;
-  $("presentBtn").disabled = presentBusy;
-  var rulesHelp = $("presentRulesHelp");
-  if(rulesHelp) rulesHelp.hidden = !presentRulesMissing;
-}
-function presentHash53(str, seed){
-  var h1 = 0xdeadbeef ^ seed, h2 = 0x41c6ce57 ^ seed;
-  for(var i = 0; i < str.length; i++){
-    var ch = str.charCodeAt(i);
-    h1 = Math.imul(h1 ^ ch, 2654435761);
-    h2 = Math.imul(h2 ^ ch, 1597334677);
-  }
-  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
-  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
-  return 4294967296 * (2097151 & h2) + (h1 >>> 0);
-}
-function presentCodeHash(canonical){
-  var a = presentHash53("kure-present-" + canonical, 0);
-  var b = presentHash53(canonical + "-kure-present", 97);
-  return a.toString(16).padStart(14, "0") + b.toString(16).padStart(14, "0");
-}
-function normalizePresentCode(text){
-  /* 大文字小文字・ハイフン・空白は吸収する。DMで送るコードは8文字。
-     前の形（KUREで始まる16文字、KUREを省いた12文字）も受け付ける */
-  var cleaned = String(text || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
-  if(cleaned.length === 8) return cleaned;
-  if(cleaned.length === 12) cleaned = "KURE" + cleaned;
-  return cleaned.length === 16 && cleaned.indexOf("KURE") === 0 ? cleaned : "";
-}
-/* 8文字コードから照合用の値と証明を作る。PBKDF2で25万回計算するので
-   少し時間がかかるが、その分総当たりでは割り出せない */
-function derivePresentCode(canonical){
-  if(!window.crypto || !crypto.subtle || !crypto.subtle.importKey)
-    return Promise.reject(new Error("no-webcrypto"));
-  var enc = new TextEncoder();
-  return crypto.subtle.importKey("raw", enc.encode(canonical),
-    "PBKDF2", false, ["deriveBits"]).then(function(key){
-    return crypto.subtle.deriveBits(
-      {name: "PBKDF2", salt: enc.encode("kure-present-v2"),
-       iterations: 250000, hash: "SHA-256"}, key, 512);
-  }).then(function(bits){
-    var hex = "";
-    new Uint8Array(bits).forEach(function(b){
-      hex += b.toString(16).padStart(2, "0");
-    });
-    return {id: hex.slice(0, 64), proof: hex.slice(64)};
-  });
-}
-/* Firestoreルールへ貼る文章。照合用の値・金額・証明の確かめ方は
-   上の表から作るので、受け取り側の表と食い違うことはない。
-   記録を作れるのは、表にある組み合わせで、コードを知っている証明を
-   一緒に送ったときだけで、書き換えや削除はできない。
-   注意：ルールの toHexString() は大文字の16進数を返す（公式ドキュメントの
-   例でも b'\x2A'.toHexString() == '2A'）。表の proofHash は小文字なので、
-   .lower() を付けないと絶対に一致せず、受け取りが全部
-   セキュリティルールで止められてしまう（実際に起きた不具合） */
-function presentRulesText(){
-  var conds = Object.keys(PRESENT_CODE_AMOUNTS).map(function(id){
-    var entry = PRESENT_CODE_AMOUNTS[id];
-    return "(codeHash == '" + id + "'"
-      + " && request.resource.data.amount == " + entry.amount
-      + " && hashing.sha256(request.resource.data.proof.toUtf8()).toHexString().lower()"
-      + " == '" + entry.proofHash + "')";
-  });
-  return [
-    "    match /presentCodes/{codeHash} {",
-    "      allow get: if signedIn();",
-    "      allow create: if signedIn()",
-    "        && request.resource.data.usedBy == request.auth.uid",
-    "        && request.resource.data.status == 'used'",
-    "        && request.resource.data.proof is string",
-    "        && request.resource.data.keys().hasOnly(['status', 'amount', 'usedBy', 'usedAt', 'proof'])",
-    "        && (",
-    "          " + conds.join("\n          || "),
-    "        );",
-    "      allow list, update, delete: if false;",
-    "    }"
-  ].join("\n");
-}
-function presentLoginReady(messageFn){
-  if(!currentUser){
-    messageFn("ログインしてから試してね。「ログイン／登録する」ボタンからログインできるよ。");
-    renderPresentPanel();
-    return false;
-  }
-  if(!fbDb || !cloudReady){
-    messageFn(pendingCloudChoice
-      ? "先にデータの引き継ぎ方法を選んでね。選んでからもう一度試してね。"
-      : "ログインの準備中だよ。少し待ってからもう一度試してね。");
-    if(fbDb && !pendingCloudChoice) handleSignedIn(currentUser);
-    return false;
-  }
-  return true;
-}
-$("campaignXBtn").href =
-  "https://x.com/intent/post?text=" + encodeURIComponent("#クレカド");
-$("campaignCodeBtn").addEventListener("click", function(){
-  showView("ccshop");
-  setTimeout(function(){
-    var panel = $("presentPanel");
-    if(panel) panel.scrollIntoView({behavior:"smooth", block:"start"});
-  }, 60);
-});
-$("campaignCloseBtn").addEventListener("click", function(){
-  campaignDismissed = true;
-  renderCampaignBanner();
-});
-$("presentLoginBtn").addEventListener("click", function(){
-  showView("menu");
-  setTimeout(function(){
-    var panel = $("accountPanel");
-    if(panel) panel.scrollIntoView({behavior:"smooth", block:"start"});
-    $("authEmail").focus({preventScroll:true});
-  }, 60);
-});
-$("presentRulesText").value = presentRulesText();
-$("presentRulesCopyBtn").addEventListener("click", function(){
-  var box = $("presentRulesText");
-  function done(){
-    presentMessage("ルールの文章をコピーしたよ。Firebaseのルール画面で、presentCodes のかたまりをこの文章に置き換えて（まだ無ければ追加で貼って）「公開」を押してね。");
-  }
-  if(navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(box.value).then(done, function(){
-      box.select();
-      presentMessage("コピーできなかったら、文章を長押しして全部コピーしてね。");
-    });
-  }else{
-    box.select();
-    presentMessage("文章を長押しして全部コピーしてね。");
-  }
-});
-$("presentForm").addEventListener("submit", function(e){
-  e.preventDefault();
-  if(presentBusy) return;
-  var canonical = normalizePresentCode($("presentInput").value);
-  if(!canonical){
-    presentMessage("コードの形が違うみたい。DMで送られたコードをそのまま貼り付けてね。");
-    return;
-  }
-  if(!presentLoginReady(presentMessage)) return;
-  presentBusy = true;
-  renderPresentPanel();
-  presentMessage("コードを確認しているよ…");
-  if(canonical.length === 8){
-    /* 8文字コードは遅い計算で照合用の値と証明を作ってから受け取る */
-    derivePresentCode(canonical).then(function(derived){
-      var known = PRESENT_CODE_AMOUNTS[derived.id];
-      if(!known){
-        presentBusy = false;
-        renderPresentPanel();
-        presentMessage("そのコードは見つからなかったよ。文字を間違えていないか確認してね。");
-        return;
-      }
-      redeemPresentCode(derived.id, known.amount, derived.proof);
-    }).catch(function(){
-      presentBusy = false;
-      renderPresentPanel();
-      presentMessage("この環境ではコードを確認できないみたい。ブラウザで開いて、もう一度試してね。コードはまだ使われていないよ。");
-    });
-  }else{
-    /* 前の形（KUREで始まるコード）は登録済みの記録で受け取る */
-    redeemPresentCode(presentCodeHash(canonical), 0, "");
-  }
-});
-function redeemPresentCode(codeHash, knownAmount, proof){
-  var uid = currentUser.uid;
-  var ref = fbDb.collection("presentCodes").doc(codeHash);
-  var result = null;
-  fbDb.runTransaction(function(tx){
-    return tx.get(ref).then(function(snap){
-      var amount = 0;
-      if(snap.exists){
-        var d = snap.data() || {};
-        if(d.status === "used"){
-          var usedErr = new Error("used");
-          usedErr.presentCode = d.usedBy === uid ? "used-by-me" : "used";
-          throw usedErr;
-        }
-        /* 前の形で登録済みの未使用コード */
-        if(d.status !== "unused" || PRESENT_AMOUNTS.indexOf(d.amount) === -1){
-          var badErr = new Error("invalid"); badErr.presentCode = "invalid"; throw badErr;
-        }
-        amount = d.amount;
-        tx.update(ref, {status: "used", usedBy: uid,
-          usedAt: firebase.firestore.FieldValue.serverTimestamp()});
-      }else{
-        /* 8文字コードは登録済みの記録が無くても、表にあるものだけ受け付ける。
-           使用済みの記録を作ること自体が「1回だけ」の印になる */
-        if(!knownAmount){
-          var err = new Error("not-found"); err.presentCode = "not-found"; throw err;
-        }
-        amount = knownAmount;
-        tx.set(ref, {status: "used", amount: amount, usedBy: uid,
-          usedAt: firebase.firestore.FieldValue.serverTimestamp(),
-          proof: proof});
-      }
-      var ts = Date.now();
-      var save = currentSaveData();
-      save.coins = state.coins + amount;
-      tx.set(fbDb.collection("users").doc(uid), {
-        save: save, clientUpdatedAt: ts,
-        updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
-        appVersion: APP_VERSION, email: currentUser.email || null
-      }, {merge: true});
-      result = {ts: ts, amount: amount};
-    });
-  }).then(function(){
-    presentBusy = false;
-    var gotAmount = result && result.amount ? result.amount : 0;
-    state.coins += gotAmount;
-    if(result){ lastCloudTs = result.ts; setCloudMeta(uid, result.ts); }
-    try{ localStorage.setItem(SAVE_KEY, JSON.stringify(currentSaveData())); }catch(err){}
-    $("presentInput").value = "";
-    playCoinSound();
-    var gotPrize = presentPrizeByAmount(gotAmount);
-    presentMessage("プレゼントコードOK！" + (gotPrize ? gotPrize.rank + "の " : "")
-      + gotAmount.toLocaleString() + " CCを受け取ったよ！");
-    notice("プレゼントコードで +" + gotAmount.toLocaleString() + " CC！");
-    rerenderAfterDataChange();
-    renderPresentPanel();
-  }).catch(function(err){
-    presentBusy = false;
-    renderPresentPanel();
-    if(err && err.presentCode === "not-found")
-      presentMessage("そのコードは見つからなかったよ。文字を間違えていないか確認してね。");
-    else if(err && err.presentCode === "used")
-      presentMessage("そのコードはもう使われているよ。コードは1回だけ使えるよ。");
-    else if(err && err.presentCode === "used-by-me")
-      presentMessage("そのコードはもう受け取り済みだよ。CCが増えているか確認してね。");
-    else if(err && err.code === "permission-denied"){
-      presentRulesMissing = true;
-      renderPresentPanel();
-      presentMessage("受け取りがFirestoreのセキュリティルールで止められたよ。下の「Firestoreルールの文章を見る（プレゼントコード用）」の文章で、ルールの presentCodes のかたまりを置き換えて「公開」を押すと受け取れるようになるよ。コードはまだ使われていないよ。");
-    }else if(err && err.code === "unavailable")
-      presentMessage("ネットにつながっていないみたい。接続を確認して、もう一度試してね。コードはまだ使われていないよ。");
-    else
-      presentMessage("うまくいかなかったよ。もう一度試してね。");
-  });
-}
 /* ---- パック対戦 ----
    挑戦費用100 CC、勝ったら200 CC（実質+100 CC）、負けたら-100 CC、
    引き分けは100 CC返却。2人とも同じパックを10枚開けて星の合計で勝敗を決める。
@@ -8618,10 +8703,10 @@ $("downloadBtn").addEventListener("click", function(){
     });
     ["friendSearchResult","incomingRequests","outgoingRequests","friendList","dmList","chatList",
      "incomingGifts","outgoingGifts","incomingTrades","outgoingTrades","blockList",
-     "incomingBattles","outgoingBattles","cpuBattleResult"].forEach(function(id){
+     "incomingBattles","outgoingBattles","cpuBattleResult","boardList","seQuizChoices"].forEach(function(id){
       var el = clone.querySelector("#" + id); if(el) el.innerHTML = "";
     });
-    ["giftFriendSelect","tradeFriendSelect","tradeOfferSelect","tradeRequestSelect","battleFriendSelect"].forEach(function(id){
+    ["giftFriendSelect","tradeFriendSelect","tradeOfferSelect","tradeRequestSelect","battleFriendSelect","boardWantSelect","boardGiveSelect"].forEach(function(id){
       var el = clone.querySelector("#" + id); if(el) el.innerHTML = "";
     });
     var giftBalance = clone.querySelector("#giftBalance"); if(giftBalance) giftBalance.textContent = "";
@@ -8633,15 +8718,16 @@ $("downloadBtn").addEventListener("click", function(){
     var battleBtn = clone.querySelector("#battleSubmitBtn"); if(battleBtn) battleBtn.textContent = "100 CCで挑戦する";
     var rulesText = clone.querySelector("#battleRulesText");
     if(rulesText) rulesText.textContent = $("battleRulesText").value;
-    ["presentMsg"].forEach(function(id){
-      var el = clone.querySelector("#" + id);
-      if(el){ el.hidden = true; el.textContent = ""; }
-    });
     var rulesHelp = clone.querySelector("#battleRulesHelp"); if(rulesHelp) rulesHelp.hidden = true;
-    var presentRulesHelp = clone.querySelector("#presentRulesHelp");
-    if(presentRulesHelp) presentRulesHelp.hidden = true;
-    var presentRulesTextEl = clone.querySelector("#presentRulesText");
-    if(presentRulesTextEl) presentRulesTextEl.textContent = $("presentRulesText").value;
+    var boardRulesText = clone.querySelector("#boardRulesText");
+    if(boardRulesText) boardRulesText.textContent = $("boardRulesText").value;
+    var boardRulesHelp = clone.querySelector("#boardRulesHelp"); if(boardRulesHelp) boardRulesHelp.hidden = true;
+    var boardMsg = clone.querySelector("#boardMsg");
+    if(boardMsg){ boardMsg.hidden = true; boardMsg.textContent = ""; }
+    var seQuizMsg = clone.querySelector("#seQuizMsg");
+    if(seQuizMsg){ seQuizMsg.hidden = true; seQuizMsg.textContent = ""; }
+    var seQuizStatus = clone.querySelector("#seQuizStatus"); if(seQuizStatus) seQuizStatus.textContent = "";
+    var seQuizPlayBtn = clone.querySelector("#seQuizPlayBtn"); if(seQuizPlayBtn) seQuizPlayBtn.hidden = true;
     var chatPanel = clone.querySelector("#chatPanel"); if(chatPanel) chatPanel.hidden = true;
     var chatTitle = clone.querySelector("#chatTitle"); if(chatTitle) chatTitle.textContent = "DM";
     var friendsGuest = clone.querySelector("#friendsGuest"); if(friendsGuest) friendsGuest.hidden = false;
